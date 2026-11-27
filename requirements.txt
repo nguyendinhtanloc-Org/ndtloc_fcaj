@@ -1,0 +1,24 @@
+# ==============================================================================
+# System & Tool Requirements - FCAJ Internship Report (Hugo Site)
+# Author: Nguyen Dinh Tan Loc (HCMUTE - Data Engineering)
+# ==============================================================================
+# Note: This repository is a static documentation website built with Hugo
+# (not a Python application). Install the required CLI tools below to run the
+# site locally or reproduce the AWS Workshop labs.
+# ==============================================================================
+
+# 1. Required to run & build the internship report website locally:
+# - Git >= 2.30
+# - Hugo Extended >= 0.128.0 (tested with v0.139.0)
+#     macOS:   brew install hugo
+#     Windows: winget install Hugo.Hugo.Extended
+#     Linux:   sudo snap install hugo
+#
+# Quick start:
+#     hugo server -D
+#     -> Open http://localhost:1313/
+
+# 2. Optional (required only if reproducing the Workshop 5.1 - 5.11 AWS labs):
+# - AWS CLI >= 2.15
+# - Terraform >= 1.6.0
+# - Telegraf >= 1.30 (installed on target EC2 Linux instance)

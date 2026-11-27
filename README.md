@@ -45,25 +45,50 @@ Website báo cáo tổng kết kỳ thực tập 3 tháng (**01/10/2026 – 23/1
 
 ---
 
-## Hướng Dẫn Chạy Ở Môi Trường Local
+## Hướng Dẫn Cài Đặt & Chạy Local (`hugo server -D`)
 
-### Yêu cầu
-- Đã cài đặt [Hugo Extended](https://gohugo.io/installation/) (khuyến nghị phiên bản `>= 0.128.0`)
+Dự án báo cáo này sử dụng **Hugo** (static site generator). Bất kỳ ai cũng có thể tải về và chạy xem toàn bộ báo cáo song ngữ trên máy cá nhân theo 3 bước sau (chi tiết công cụ xem thêm trong [requirements.txt](./requirements.txt)):
 
-### Các lệnh cơ bản
+### Bước 1: Cài đặt Hugo Extended (khuyến nghị `>= 0.128.0`)
+
+* **macOS (Homebrew):**
+  ```bash
+  brew install hugo
+  ```
+* **Windows (Winget hoặc Chocolatey):**
+  ```powershell
+  winget install Hugo.Hugo.Extended
+  # hoặc: choco install hugo-extended -y
+  ```
+* **Ubuntu / Debian Linux:**
+  ```bash
+  sudo snap install hugo
+  ```
+
+Kiểm tra cài đặt thành công:
 ```bash
-# Clone repository
-git clone git@github.com:nguyendinhtanloc-Org/ndtloc_fcaj.git
-cd ndtloc_fcaj
-
-# Chạy local development server
-hugo server -D
-
-# Build static site cho production
-hugo --minify
+hugo version
 ```
 
-Sau khi chạy `hugo server -D`, mở trình duyệt tại `http://localhost:1313/` để xem trang báo cáo.
+### Bước 2: Clone repository về máy
+
+```bash
+git clone https://github.com/nguyendinhtanloc-Org/ndtloc_fcaj.git
+cd ndtloc_fcaj
+```
+
+### Bước 3: Khởi chạy server local với `hugo server -D`
+
+```bash
+hugo server -D
+```
+
+* Mở trình duyệt và truy cập: **`http://localhost:1313/`** (hoặc `http://localhost:1313/ndtloc_fcaj/` tùy cấu hình).
+* Cờ `-D` (`--buildDrafts`) giúp hiển thị đầy đủ cả các trang nháp (nếu có) và tự động reload trình duyệt ngay khi bạn chỉnh sửa file Markdown.
+* Nếu muốn build bản static hoàn chỉnh vào thư mục `public/`:
+  ```bash
+  hugo --minify
+  ```
 
 ---
 
