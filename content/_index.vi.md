@@ -22,7 +22,6 @@ chapter: true
 | **Chương trình** | Data Engineering |
 | **Công ty** | AWS |
 | **Vị trí** | Thực tập sinh Data Engineering |
-| **Discord** | [TODO - Cần tạo] |
 | **Thời gian** | 01/10/2026 - 23/12/2026 (3 tháng) |
 | **Region AWS** | ap-southeast-1 (Singapore) |
 

@@ -58,7 +58,7 @@ pre: " <b> 5. </b> "
 
 ## AWS Services Sử Dụng
 
-| Service | Purpose | Pricing (估算) |
+| Service | Mục đích | Chi phí ước tính |
 |---------|---------|---------------|
 | EC2 (t2.micro) | Chạy Telegraf agent | ~$10-15/tháng |
 | CloudWatch Metrics | Lưu metrics | ~$0.30/1,000 metrics |

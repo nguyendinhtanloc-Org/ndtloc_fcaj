@@ -22,7 +22,6 @@ chapter: true
 | **Program** | Data Engineering |
 | **Company** | AWS |
 | **Position** | Data Engineering Intern |
-| **Discord** | [TODO - Need to create] |
 | **Period** | 2026-10-01 to 2026-12-23 (3 months) |
 | **AWS Region** | ap-southeast-1 (Singapore) |
 
