@@ -1,228 +1,495 @@
+/* ==========================================================================
+   Modern AWS Documentation & Worklog UI Theme
+   Designed for FCAJ Internship Report - Nguyen Dinh Tan Loc (HCMUTE)
+   ========================================================================== */
+
 :root {
-  --MAIN-TEXT-color: #323235; /* Color of text by default */
-  --MAIN-TITLES-TEXT-color: #778ba5; /* Color of titles h2-h3-h4-h5 */
-  --MAIN-LINK-color: #4881cd; /* Color of links */
-  --MAIN-LINK-HOVER-color: #599af1; /* Color of hovered links */
-  --MAIN-ANCHOR-color: #4881cd; /* color of anchors on titles */
+  /* Core Palette - AWS Squid Ink, AWS Orange & Slate */
+  --MAIN-TEXT-color: #1e293b;
+  --MAIN-TITLES-TEXT-color: #0f172a;
+  --MAIN-LINK-color: #0284c7;
+  --MAIN-LINK-HOVER-color: #ea580c;
+  --MAIN-ANCHOR-color: #ff9900;
 
-  --MENU-HEADER-BG-color: #283e5b; /* Background color of menu header */
-  --MENU-HEADER-BORDER-color: #435c7c; /*Color of menu header border */
+  --AWS-ORANGE: #ff9900;
+  --AWS-ORANGE-DARK: #e07d04;
+  --AWS-NAVY: #232f3e;
+  --AWS-DARK: #0f172a;
 
-  --MENU-SEARCH-BG-color: #202c3c; /* Search field background color (by default borders + icons) */
-  --MENU-SEARCH-BOX-color: #4d6584; /* Override search field border color */
-  --MENU-SEARCH-BOX-ICONS-color: #4d6584; /* Override search field icons color */
+  /* Sidebar Palette */
+  --MENU-HEADER-BG-color: #161e2d;
+  --MENU-HEADER-BORDER-color: #28364e;
 
-  --MENU-SECTIONS-ACTIVE-BG-color: #0a0c0e; /* Background color of the active section and its childs */
-  --MENU-SECTIONS-BG-color: #1c222a; /* Background color of other sections */
-  --MENU-SECTIONS-LINK-color: #ccc; /* Color of links in menu */
-  --MENU-SECTIONS-LINK-HOVER-color: #e6e6e6; /* Color of links in menu, when hovered */
-  --MENU-SECTION-ACTIVE-CATEGORY-color: #777; /* Color of active category text */
-  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #fff; /* Color of background for the active category (only) */
+  --MENU-SEARCH-BG-color: #0f172a;
+  --MENU-SEARCH-BOX-color: #334155;
+  --MENU-SEARCH-BOX-ICONS-color: #94a3b8;
 
-  --MENU-VISITED-color: #33a1ff; /* Color of 'page visited' icons in menu */
-  --MENU-SECTION-HR-color: #20272b; /* Color of <hr> separator in menu */
+  --MENU-SECTIONS-ACTIVE-BG-color: #0f172a;
+  --MENU-SECTIONS-BG-color: #161e2d;
+  --MENU-SECTIONS-LINK-color: #cbd5e1;
+  --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #ff9900;
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: rgba(255, 153, 0, 0.14);
+
+  --MENU-VISITED-color: #38bdf8;
+  --MENU-SECTION-HR-color: #1e293b;
+
+  /* Typography */
+  --FONT-SANS: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --FONT-MONO: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
+/* ==========================================================================
+   1. Base Typography & Page Canvas
+   ========================================================================== */
+
+html,
 body {
   color: var(--MAIN-TEXT-color) !important;
+  font-family: var(--FONT-SANS) !important;
+  font-size: 16px;
+  line-height: 1.75;
+  background-color: #f1f5f9;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-textarea:focus,
-input[type="email"]:focus,
-input[type="number"]:focus,
-input[type="password"]:focus,
-input[type="search"]:focus,
-input[type="tel"]:focus,
-input[type="text"]:focus,
-input[type="url"]:focus,
-input[type="color"]:focus,
-input[type="date"]:focus,
-input[type="datetime"]:focus,
-input[type="datetime-local"]:focus,
-input[type="month"]:focus,
-input[type="time"]:focus,
-input[type="week"]:focus,
-select[multiple="multiple"]:focus {
-  border-color: none;
-  box-shadow: none;
+p,
+li,
+td,
+th,
+span,
+div {
+  font-family: var(--FONT-SANS);
 }
 
+p {
+  margin: 0.85rem 0 1.15rem;
+  color: #334155;
+}
+
+strong,
+b {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Main Content Area & Card Wrapper */
+#body {
+  background-color: #f1f5f9;
+}
+
+#body .padding {
+  padding: 1.75rem 3rem 3.5rem !important;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+#body-inner {
+  background: #ffffff;
+  padding: 2.5rem 3rem 3rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 2.5rem;
+}
+
+/* Neutralize legacy #chapter narrow centering if ever triggered */
+#chapter {
+  display: block !important;
+  max-width: 100% !important;
+}
+
+#chapter #body-inner {
+  max-width: 100% !important;
+  text-align: left !important;
+}
+
+#chapter h1,
+#chapter p {
+  text-align: left !important;
+}
+
+/* ==========================================================================
+   2. Headings & Worklog Daily Timeline Cards
+   ========================================================================== */
+
+h1,
 h2,
 h3,
 h4,
-h5 {
+h5,
+h6 {
+  font-family: var(--FONT-SANS) !important;
   color: var(--MAIN-TITLES-TEXT-color) !important;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
 }
 
+/* Page Main Title (H1) */
+#body-inner h1 {
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  text-align: left !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 1.75rem !important;
+  padding-bottom: 0.9rem !important;
+  border-bottom: 3px solid var(--AWS-ORANGE) !important;
+  position: relative;
+}
+
+/* Section & Daily Worklog Header (H2) - Styled as Modern Banner Card */
+#body-inner h2 {
+  font-size: 1.28rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  background: linear-gradient(90deg, #fff7ed 0%, #f8fafc 100%);
+  border-left: 4px solid var(--AWS-ORANGE);
+  padding: 0.75rem 1.15rem !important;
+  border-radius: 0 10px 10px 0;
+  margin-top: 2.25rem !important;
+  margin-bottom: 1.1rem !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Sub-sections (H3: Công việc đã làm, Kết quả, Vấn đề gặp phải) */
+#body-inner h3 {
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  color: #1e3a8a !important;
+  margin-top: 1.4rem !important;
+  margin-bottom: 0.65rem !important;
+  padding-left: 0.65rem;
+  border-left: 3px solid #3b82f6;
+}
+
+#body-inner h4 {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-top: 1.1rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+/* Horizontal Divider */
+#body-inner hr {
+  border: 0;
+  border-top: 1px dashed #cbd5e1;
+  margin: 2rem 0;
+}
+
+/* Lists inside Worklog & Docs */
+#body-inner ul,
+#body-inner ol {
+  margin-top: 0.5rem;
+  margin-bottom: 1.15rem;
+  padding-left: 1.5rem;
+}
+
+#body-inner li {
+  margin-bottom: 0.45rem;
+  color: #334155;
+  line-height: 1.7;
+}
+
+#body-inner li > ul,
+#body-inner li > ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   3. Tables (Worklog Roadmap, Proposal, Cost & Evaluation Tables)
+   ========================================================================== */
+
+#body-inner table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.35rem 0 1.85rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  background: #ffffff;
+}
+
+#body-inner table th {
+  background-color: var(--AWS-NAVY) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 2px solid var(--AWS-ORANGE);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#body-inner table th:last-child {
+  border-right: none;
+}
+
+#body-inner table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  border-right: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 0.94rem;
+  vertical-align: top;
+}
+
+#body-inner table td:last-child {
+  border-right: none;
+}
+
+#body-inner table tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+
+#body-inner table tr:hover td {
+  background-color: #fff7ed;
+  transition: background-color 0.15s ease;
+}
+
+/* ==========================================================================
+   4. Code Blocks, Terminal & Blockquotes
+   ========================================================================== */
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--FONT-MONO) !important;
+}
+
+/* Inline Code */
+:not(pre) > code {
+  background-color: #f1f5f9 !important;
+  color: #c2410c !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  padding: 2px 7px !important;
+  font-size: 0.86em !important;
+  font-weight: 500;
+}
+
+/* Multi-line Code Blocks */
+pre {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-radius: 10px !important;
+  padding: 1.15rem 1.35rem !important;
+  margin: 1.15rem 0 1.5rem !important;
+  border: 1px solid #1e293b !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  overflow-x: auto;
+  line-height: 1.6;
+  font-size: 0.88rem;
+}
+
+pre code {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 0.88rem !important;
+}
+
+.hljs {
+  background: transparent !important;
+}
+
+/* Blockquotes */
+blockquote {
+  background: #f8fafc;
+  border-left: 4px solid #0284c7 !important;
+  border-radius: 0 10px 10px 0;
+  padding: 0.9rem 1.25rem !important;
+  margin: 1.25rem 0 !important;
+  color: #334155;
+}
+
+blockquote p {
+  margin: 0.35rem 0 !important;
+  color: #334155 !important;
+}
+
+/* Images */
+#body-inner img {
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+  margin: 1.25rem auto;
+  max-width: 100%;
+}
+
+/* Links */
 a {
   color: var(--MAIN-LINK-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--MAIN-LINK-HOVER-color);
+  text-decoration: underline;
 }
 
 .anchor {
   color: var(--MAIN-ANCHOR-color);
 }
 
-a:hover {
-  color: var(--MAIN-LINK-HOVER-color);
+/* ==========================================================================
+   5. Top Bar, Breadcrumbs & Navigation Arrows
+   ========================================================================== */
+
+#top-bar {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.55rem 1.25rem !important;
+  margin-bottom: 1.35rem !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+#breadcrumbs {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+#breadcrumbs a {
+  color: #0284c7;
+  font-weight: 500;
+}
+
+#navigation a.nav-prev,
+#navigation a.nav-next {
+  color: var(--AWS-ORANGE) !important;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+#navigation a.nav-prev:hover,
+#navigation a.nav-next:hover {
+  color: var(--AWS-ORANGE-DARK) !important;
+}
+
+/* ==========================================================================
+   6. Left Sidebar Menu (AWS Console Dark Navy Style)
+   ========================================================================== */
+
+#sidebar {
+  background-color: var(--MENU-SECTIONS-BG-color) !important;
+  border-right: 1px solid #1e293b;
+  font-size: 0.93rem;
+}
+
+#sidebar #header-wrapper {
+  background: linear-gradient(135deg, #161e2d 0%, #232f3e 100%) !important;
+  color: var(--MENU-SEARCH-BOX-color);
+  border-bottom: 2px solid var(--AWS-ORANGE) !important;
+  padding: 1.25rem 1rem !important;
+}
+
+#sidebar .searchbox {
+  border: 1px solid var(--MENU-SEARCH-BOX-color) !important;
+  background: var(--MENU-SEARCH-BG-color) !important;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 0.85rem;
+}
+
+#sidebar .searchbox input {
+  color: #f8fafc !important;
+  font-family: var(--FONT-SANS) !important;
+}
+
+#sidebar .searchbox * {
+  color: var(--MENU-SEARCH-BOX-ICONS-color);
+}
+
+#sidebar ul.topics {
+  padding: 0.5rem 0.4rem;
+}
+
+#sidebar ul.topics > li.parent,
+#sidebar ul.topics > li.active {
+  background: var(--MENU-SECTIONS-ACTIVE-BG-color) !important;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+#sidebar a {
+  color: var(--MENU-SECTIONS-LINK-color);
+  border-radius: 7px;
+  transition: all 0.15s ease;
+  line-height: 1.45;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+#sidebar a:hover {
+  color: var(--MENU-SECTIONS-LINK-HOVER-color) !important;
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+}
+
+#sidebar ul li.active > a {
+  background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color) !important;
+  color: var(--MENU-SECTION-ACTIVE-CATEGORY-color) !important;
+  font-weight: 600 !important;
+  border-left: 3px solid var(--AWS-ORANGE);
 }
 
 #sidebar ul li.visited > a .read-icon {
   color: var(--MENU-VISITED-color);
 }
 
-#sidebar #footer {
-  padding-top: 20px !important;
-}
-
-#sidebar #footer h2.github-title {
-  font-size: 20px;
-  color: #fd9827 !important;
-  margin: 10px 0px 5px;
-  padding: 0px;
-  font-weight: normal !important;
-  margin-top: 10px;
-  padding-top: 30px;
-  border-top: 1px dotted #384657;
-}
-
-#sidebar #footer h3.github-title {
-  font-size: 14px;
-  margin: 10px 0px 5px;
-  padding: 0px;
-  text-transform: uppercase;
-  letter-spacing: 0.15px;
-}
-
-#sidebar #footer h5.copyright,
-#sidebar #footer p.build-number {
-  font-size: 10px;
-  letter-spacing: 0.15px;
-  line-height: 150% !important;
-}
-
-#body a.highlight:after {
-  display: block;
-  content: "";
-  height: 1px;
-  width: 0%;
-  -webkit-transition: width 0.5s ease;
-  -moz-transition: width 0.5s ease;
-  -ms-transition: width 0.5s ease;
-  transition: width 0.5s ease;
-  background-color: var(--MAIN-LINK-HOVER-color);
-}
-#sidebar {
-  background-color: var(--MENU-SECTIONS-BG-color);
-}
-#sidebar #header-wrapper {
-  background: var(--MENU-HEADER-BG-color);
-  color: var(--MENU-SEARCH-BOX-color);
-  border-color: var(--MENU-HEADER-BORDER-color);
-}
-#sidebar .searchbox {
-  border-color: var(--MENU-SEARCH-BOX-color);
-  background: var(--MENU-SEARCH-BG-color);
-}
-#sidebar ul.topics > li.parent,
-#sidebar ul.topics > li.active {
-  background: var(--MENU-SECTIONS-ACTIVE-BG-color);
-}
-#sidebar .searchbox * {
-  color: var(--MENU-SEARCH-BOX-ICONS-color);
-}
-
-#sidebar a {
-  color: var(--MENU-SECTIONS-LINK-color);
-}
-
-#sidebar a:hover {
-  color: var(--MENU-SECTIONS-LINK-HOVER-color);
-}
-
-#sidebar ul li.active > a {
-  background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color);
-  color: var(--MENU-SECTION-ACTIVE-CATEGORY-color) !important;
-}
-
 #sidebar hr {
   border-color: var(--MENU-SECTION-HR-color);
 }
 
-#navigation a.nav-prev,
-#navigation a.nav-next {
-  color: #f19e39 !important;
+#sidebar #footer {
+  padding: 16px 14px !important;
+  border-top: 1px solid #1e293b;
+  font-size: 0.85rem;
+  color: #94a3b8;
 }
 
-#navigation a.nav-prev:hover,
-#navigation a.nav-next:hover {
-  color: #e07d04 !important;
-}
-
+/* Notices / Callout boxes */
 div.notices p:first-child:before {
   position: absolute;
   top: 2px;
   color: #fff;
   font-family: "Font Awesome\ 5 Free";
-  content: #f06a;
-  font-weight: 900; /* Fix version 5.0.9 */
+  content: "\f06a";
+  font-weight: 900;
   left: 10px;
-}
-
-body {
-  color: var(--MAIN-TEXT-color) !important;
-  font-family: "Amazon Ember", "Work Sans", sans-serif;
-  text-align: left;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-  color: var(--MAIN-TITLES-TEXT-color) !important;
-  font-family: "Amazon Ember", "Montserrat", sans-serif;
-}
-
-.ui-state-default,
-.ui-widget-content .ui-state-default,
-.ui-widget-header .ui-state-default,
-.ui-button,
-html .ui-button.ui-state-disabled:hover,
-html .ui-button.ui-state-disabled:active {
-  border: 1px solid #dddddd;
-  font-weight: normal;
-  color: #454545;
-}
-
-.ui-state-active,
-.ui-widget-content .ui-state-active,
-.ui-widget-header .ui-state-active,
-a.ui-button:active,
-.ui-button:active,
-.ui-button.ui-state-active:hover {
-  border: 1px solid var(--MENU-HEADER-BG-color);
-  background: var(--MENU-HEADER-BG-color);
-  font-weight: normal;
-  color: #fff;
-}
-
-.ui-widget.ui-widget-content {
-  border: 1px solid #eeeeee;
-}
-
-.ui-widget-header {
-  border: 1px solid #eeeeee;
-}
-
-.hljs {
-  background-color: none;
-}
-
-pre {
-  background-color: var(--MENU-SECTIONS-BG-color) !important;
 }
 
 div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
+  border-radius: 8px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media only screen and (max-width: 960px) {
+  #body .padding {
+    padding: 1rem 1.15rem 2.5rem !important;
+  }
+
+  #body-inner {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  #body-inner h1 {
+    font-size: 1.55rem !important;
+  }
+
+  #body-inner h2 {
+    font-size: 1.15rem !important;
+  }
 }
