@@ -1,1 +1,74 @@
-# ndtloc_fcaj
+# Báo Cáo Thực Tập AWS First Cloud AI Journey (FCAJ)
+
+[![Deploy Hugo site to Pages](https://github.com/nguyendinhtanloc-Org/ndtloc_fcaj/actions/workflows/hugo.yml/badge.svg)](https://github.com/nguyendinhtanloc-Org/ndtloc_fcaj/actions/workflows/hugo.yml)
+
+Website báo cáo tổng kết kỳ thực tập 3 tháng (**01/10/2026 – 23/12/2026**) tại chương trình **AWS First Cloud AI Journey (FCAJ / FCJ Workforce)**, được xây dựng song ngữ (**Tiếng Việt & Tiếng Anh**) bằng **Hugo** (`hugo-theme-learn`).
+
+- **Xem trực tuyến (GitHub Pages):** [https://nguyendinhtanloc-org.github.io/ndtloc_fcaj/](https://nguyendinhtanloc-org.github.io/ndtloc_fcaj/)
+
+---
+
+## Thông Tin Sinh Viên
+
+| Thông tin | Chi tiết |
+|-----------|----------|
+| **Họ và tên** | Nguyễn Đình Tấn Lộc |
+| **MSSV** | 23133041 |
+| **Email** | 23133041@student.hcmute.edu.vn |
+| **Trường** | Đại học Sư phạm Kỹ thuật TP.HCM (HCMUTE) – Khoa Công Nghệ Thông Tin |
+| **Chuyên ngành** | Data Engineering |
+| **Vị trí thực tập** | Data Engineering Intern – AWS First Cloud AI Journey (FCAJ) |
+| **Thời gian** | 01/10/2026 – 23/12/2026 (12 tuần) |
+| **AWS Region** | `ap-southeast-1` (Singapore) |
+
+---
+
+## Cấu Trúc Báo Cáo (7 Phần)
+
+| Phần | Thư mục | Mô tả nội dung | Trạng thái |
+|------|---------|----------------|------------|
+| **1. Worklog** | `content/1-Worklog/` | Nhật ký công việc 12 tuần (bao gồm 10 buổi học & thảo luận tại văn phòng AWS và hơn 60 bài lab thực hành theo lộ trình FCJ) | ✅ Hoàn thiện |
+| **2. Proposal** | `content/2-Proposal/` | Đề xuất kiến trúc dự án (*Monitoring & Observability*, *GHN Logistics Analytics Platform*, *Real-time Social Media Brand Intelligence*) | ✅ Hoàn thiện |
+| **3. Blogs Posted** | `content/3-BlogsPosted/` | Chuỗi 3 bài blog chuyên đề Data Engineering trên cộng đồng AWS Study Group | ✅ 3/3 |
+| **4. Events Participated** | `content/4-EventParticipated/` | Tổng hợp sự kiện *AWS Cloud and AI Day Hanoi – Watch Party HCMC (24/09/2026)* và các buổi sinh hoạt/review tại văn phòng AWS | ✅ 3/3 |
+| **5. Workshop** | `content/5-Workshop/` | Hướng dẫn thực hành 11 chương: **Hệ thống Monitoring & Observability với Telegraf trên AWS** (EC2, IAM, CloudWatch, S3 Data Lake, SNS, Terraform IaC) | ✅ Hoàn thiện |
+| **6. Self-evaluation** | `content/6-Self-evaluation/` | Tự đánh giá năng lực, điểm mạnh, điểm cần cải thiện và kế hoạch phát triển sau kỳ thực tập | ✅ Hoàn thiện |
+| **7. Feedback** | `content/7-Feedback/` | Phản hồi về chương trình FCAJ và chia sẻ kinh nghiệm học AWS cho các khóa tiếp theo | ✅ Hoàn thiện |
+
+---
+
+## Chuỗi 3 Bài Blog Đã Đăng Trên Cộng Đồng AWS
+
+1. **AWS Glue – ETL dành cho người mới bắt đầu** — [Xem bài đăng Facebook](https://www.facebook.com/share/p/1CkAXpZ1RC/)
+2. **AWS Glue vs AWS Lambda – Chọn cái nào cho công việc ETL của bạn?** — [Xem bài đăng Facebook](https://www.facebook.com/share/p/1MEdvLQcVQ/)
+3. **AWS Glue Bookmarks – Cách xử lý data tăng dần mà không tốn thêm chi phí** — [Xem bài đăng Facebook](https://www.facebook.com/share/p/1K4y4j7XvK/)
+
+---
+
+## Hướng Dẫn Chạy Ở Môi Trường Local
+
+### Yêu cầu
+- Đã cài đặt [Hugo Extended](https://gohugo.io/installation/) (khuyến nghị phiên bản `>= 0.128.0`)
+
+### Các lệnh cơ bản
+```bash
+# Clone repository
+git clone git@github.com:nguyendinhtanloc-Org/ndtloc_fcaj.git
+cd ndtloc_fcaj
+
+# Chạy local development server
+hugo server -D
+
+# Build static site cho production
+hugo --minify
+```
+
+Sau khi chạy `hugo server -D`, mở trình duyệt tại `http://localhost:1313/` để xem trang báo cáo.
+
+---
+
+## Triển Khai Tự Động (GitHub Pages)
+
+Repository đã được tích hợp sẵn GitHub Actions workflow tại `.github/workflows/hugo.yml`. Mỗi khi có commit mới được đẩy lên nhánh `main`, GitHub Actions sẽ tự động build và deploy phiên bản mới nhất lên GitHub Pages.
+
+> **Lưu ý khi bật lần đầu trên GitHub:** Vào **Repository Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**.
