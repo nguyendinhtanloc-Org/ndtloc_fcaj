@@ -2,7 +2,7 @@
 title: "Workshop - Hệ Thống Monitoring & Observability"
 date: 2026-10-01
 weight: 6
-chapter: true
+chapter: false
 pre: " <b> 5. </b> "
 ---
 

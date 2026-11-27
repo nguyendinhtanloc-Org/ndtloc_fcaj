@@ -1,5 +1,5 @@
 ---
-title: "5.5 - S3 Data Lake"
+title: "S3 Data Lake"
 date: 2026-10-01
 weight: 5
 chapter: false

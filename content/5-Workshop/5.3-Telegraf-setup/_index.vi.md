@@ -1,5 +1,5 @@
 ---
-title: "5.3 - Cài Đặt Telegraf"
+title: "Cài Đặt Telegraf"
 date: 2026-10-01
 weight: 3
 chapter: false

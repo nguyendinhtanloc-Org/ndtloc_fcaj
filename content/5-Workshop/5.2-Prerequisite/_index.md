@@ -1,5 +1,5 @@
 ---
-title: "5.2 - Prerequisite"
+title: "Prerequisite"
 date: 2026-10-01
 weight: 2
 chapter: false

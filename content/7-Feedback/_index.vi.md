@@ -2,7 +2,7 @@
 title: "Feedback - Phản Hồi & Chia Sẻ"
 date: 2026-10-01
 weight: 8
-chapter: true
+chapter: false
 pre: " <b> 7. </b> "
 ---
 

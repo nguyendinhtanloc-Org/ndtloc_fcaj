@@ -1,5 +1,5 @@
 ---
-title: "5.11 - Cleanup"
+title: "Cleanup"
 date: 2026-10-01
 weight: 11
 chapter: false

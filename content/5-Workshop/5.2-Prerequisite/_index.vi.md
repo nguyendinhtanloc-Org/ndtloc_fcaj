@@ -1,5 +1,5 @@
 ---
-title: "5.2 - Chuẩn Bị"
+title: "Chuẩn Bị"
 date: 2026-10-01
 weight: 2
 chapter: false

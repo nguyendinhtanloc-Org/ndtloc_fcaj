@@ -1,5 +1,5 @@
 ---
-title: "5.9 - Testing"
+title: "Testing"
 date: 2026-10-01
 weight: 9
 chapter: false

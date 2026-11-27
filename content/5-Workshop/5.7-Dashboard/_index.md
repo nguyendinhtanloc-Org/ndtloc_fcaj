@@ -1,5 +1,5 @@
 ---
-title: "5.7 - Dashboard"
+title: "Dashboard"
 date: 2026-10-01
 weight: 7
 chapter: false

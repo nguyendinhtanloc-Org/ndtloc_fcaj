@@ -1,5 +1,5 @@
 ---
-title: "5.8 - Terraform Infrastructure"
+title: "Terraform Infrastructure"
 date: 2026-10-01
 weight: 8
 chapter: false

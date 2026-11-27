@@ -1,5 +1,5 @@
 ---
-title: "5.1 - Tổng Quan Workshop"
+title: "Tổng Quan Workshop"
 date: 2026-10-01
 weight: 1
 chapter: false

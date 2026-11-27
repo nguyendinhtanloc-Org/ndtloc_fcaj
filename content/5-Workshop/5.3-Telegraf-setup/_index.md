@@ -1,5 +1,5 @@
 ---
-title: "5.3 - Telegraf Setup"
+title: "Telegraf Setup"
 date: 2026-10-01
 weight: 3
 chapter: false

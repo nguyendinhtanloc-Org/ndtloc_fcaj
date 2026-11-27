@@ -1,5 +1,5 @@
 ---
-title: "5.10 - Cost Estimation"
+title: "Cost Estimation"
 date: 2026-10-01
 weight: 10
 chapter: false

@@ -1,5 +1,5 @@
 ---
-title: "5.4 - CloudWatch Integration"
+title: "CloudWatch Integration"
 date: 2026-10-01
 weight: 4
 chapter: false

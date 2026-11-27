@@ -1,5 +1,5 @@
 ---
-title: "5.6 - SNS Alerts"
+title: "SNS Alerts"
 date: 2026-10-01
 weight: 6
 chapter: false
