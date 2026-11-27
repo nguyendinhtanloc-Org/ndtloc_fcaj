@@ -1,5 +1,5 @@
 baseURL = "https://nguyendinhtanloc-org.github.io/ndtloc_fcaj/"
-relativeURLs = true
+relativeURLs = false
 canonifyURLs = false
 defaultContentLanguage = "vi"
 
