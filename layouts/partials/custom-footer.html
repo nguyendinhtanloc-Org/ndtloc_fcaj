@@ -1,1 +1,68 @@
-<!-- Custom footer scripts can be added here -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Independent submenu toggle on sidebar chevron click
+  var toggles = document.querySelectorAll("#sidebar .submenu-toggle");
+  toggles.forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var li = btn.closest("li.dd-item");
+      var icon = btn.querySelector(".category-icon");
+      var subUl = li ? li.querySelector(":scope > ul") : null;
+      if (!li || !subUl) return;
+
+      var isCurrentlyOpen = li.classList.contains("parent") || subUl.style.display === "block";
+      if (isCurrentlyOpen) {
+        li.classList.remove("parent");
+        subUl.style.display = "none";
+        if (icon) {
+          icon.classList.remove("fa-chevron-down", "fa-angle-down");
+          icon.classList.add("fa-chevron-right");
+        }
+      } else {
+        li.classList.add("parent");
+        subUl.style.display = "block";
+        if (icon) {
+          icon.classList.remove("fa-chevron-right", "fa-angle-right");
+          icon.classList.add("fa-chevron-down");
+        }
+      }
+    });
+  });
+
+  // 2. Expand / Collapse All button in sidebar
+  var toggleAllBtn = document.getElementById("toggle-all-sections");
+  var allExpanded = false;
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      allExpanded = !allExpanded;
+      var parentItems = document.querySelectorAll("#sidebar li.has-children");
+      parentItems.forEach(function (li) {
+        var subUl = li.querySelector(":scope > ul");
+        var icon = li.querySelector(":scope > a .category-icon");
+        if (!subUl) return;
+        if (allExpanded) {
+          li.classList.add("parent");
+          subUl.style.display = "block";
+          if (icon) {
+            icon.classList.remove("fa-chevron-right", "fa-angle-right");
+            icon.classList.add("fa-chevron-down");
+          }
+        } else {
+          li.classList.remove("parent");
+          subUl.style.display = "none";
+          if (icon) {
+            icon.classList.remove("fa-chevron-down", "fa-angle-down");
+            icon.classList.add("fa-chevron-right");
+          }
+        }
+      });
+      var btnIcon = toggleAllBtn.querySelector("i");
+      if (btnIcon) {
+        btnIcon.className = allExpanded ? "fas fa-compress-alt" : "fas fa-expand-alt";
+      }
+    });
+  }
+});
+</script>
