@@ -1,15 +1,21 @@
 /* ==========================================================================
-   Modern AWS Documentation & Worklog UI Theme (v2 - Tree Sidebar & Polished UX)
+   Modern AWS Cloudscape / GitBook Pro UI Theme (v3 - 120FPS & Dark Mode)
    Designed for FCAJ Internship Report - Nguyen Dinh Tan Loc (HCMUTE)
    ========================================================================== */
 
 :root {
-  /* Core Palette - AWS Squid Ink, AWS Orange & Slate */
+  /* Core Palette - Light Mode */
   --MAIN-TEXT-color: #1e293b;
   --MAIN-TITLES-TEXT-color: #0f172a;
   --MAIN-LINK-color: #0284c7;
   --MAIN-LINK-HOVER-color: #ea580c;
   --MAIN-ANCHOR-color: #ff9900;
+
+  --BG-CANVAS: #f1f5f9;
+  --BG-CARD: #ffffff;
+  --BG-SUBTLE: #f8fafc;
+  --BORDER-COLOR: #e2e8f0;
+  --TEXT-MUTED: #475569;
 
   --AWS-ORANGE: #ff9900;
   --AWS-ORANGE-DARK: #e07d04;
@@ -17,19 +23,18 @@
   --AWS-DARK: #0f172a;
 
   /* Sidebar Palette */
-  --MENU-HEADER-BG-color: #161e2d;
-  --MENU-HEADER-BORDER-color: #28364e;
-
-  --MENU-SEARCH-BG-color: #0f172a;
+  --MENU-HEADER-BG-color: #0f172a;
+  --MENU-HEADER-BORDER-color: #1e293b;
+  --MENU-SEARCH-BG-color: #1e293b;
   --MENU-SEARCH-BOX-color: #334155;
   --MENU-SEARCH-BOX-ICONS-color: #94a3b8;
 
   --MENU-SECTIONS-ACTIVE-BG-color: rgba(15, 23, 42, 0.55);
-  --MENU-SECTIONS-BG-color: #161e2d;
+  --MENU-SECTIONS-BG-color: #131c2e;
   --MENU-SECTIONS-LINK-color: #cbd5e1;
   --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
   --MENU-SECTION-ACTIVE-CATEGORY-color: #ff9900;
-  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: rgba(255, 153, 0, 0.15);
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: rgba(255, 153, 0, 0.16);
 
   --MENU-VISITED-color: #38bdf8;
   --MENU-SECTION-HR-color: #1e293b;
@@ -39,8 +44,75 @@
   --FONT-MONO: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
+/* Dark Mode Palette */
+body.dark-mode {
+  --MAIN-TEXT-color: #e2e8f0;
+  --MAIN-TITLES-TEXT-color: #f8fafc;
+  --MAIN-LINK-color: #38bdf8;
+  --MAIN-LINK-HOVER-color: #fb923c;
+  --BG-CANVAS: #0b1120;
+  --BG-CARD: #131c2e;
+  --BG-SUBTLE: #1e293b;
+  --BORDER-COLOR: #283548;
+  --TEXT-MUTED: #cbd5e1;
+}
+
 /* ==========================================================================
-   1. Base Typography & Page Canvas (Overrides theme.css 18px !important)
+   0. Eliminate Legacy Theme Lag (Kill 0.5s all transitions & heavy repaints)
+   ========================================================================== */
+
+.default-animation,
+#header #logo-svg,
+#header #logo-svg path,
+#sidebar,
+#sidebar ul,
+#body,
+#body .padding,
+#body .nav {
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  transition: none !important;
+}
+
+/* Native 120fps Hardware-Accelerated Sidebar Scrollbar */
+#sidebar .highlightable {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+#sidebar .highlightable::-webkit-scrollbar {
+  width: 5px;
+}
+
+#sidebar .highlightable::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+#sidebar .ps-scrollbar-x-rail,
+#sidebar .ps-scrollbar-y-rail {
+  display: none !important;
+}
+
+/* Top Reading Progress Bar */
+#reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 300px;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff9900 0%, #f97316 50%, #38bdf8 100%);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   1. Base Typography & Page Canvas
    ========================================================================== */
 
 html,
@@ -49,8 +121,8 @@ html body {
   font-family: var(--FONT-SANS) !important;
   font-size: 15.5px !important;
   font-weight: 400 !important;
-  line-height: 1.72 !important;
-  background-color: #f1f5f9 !important;
+  line-height: 1.74 !important;
+  background-color: var(--BG-CANVAS) !important;
   text-align: left;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -67,55 +139,132 @@ div {
 
 p {
   margin: 0.75rem 0 1.05rem;
-  color: #334155;
+  color: var(--TEXT-MUTED);
 }
 
 strong,
 b {
-  color: #0f172a;
+  color: var(--MAIN-TITLES-TEXT-color);
   font-weight: 600;
 }
 
 /* Main Content Area & Card Wrapper */
 #body {
-  background-color: #f1f5f9 !important;
+  background-color: var(--BG-CANVAS) !important;
   margin-left: 300px;
 }
 
 #body .padding {
-  padding: 1.5rem 2.75rem 3.5rem !important;
-  max-width: 1120px;
+  padding: 1.4rem 2.75rem 3.5rem !important;
+  max-width: 1140px;
   margin: 0 auto;
 }
 
 #body-inner {
-  background: #ffffff;
-  padding: 2.25rem 2.75rem 2.75rem;
-  border-radius: 14px;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
-  border: 1px solid #e2e8f0;
+  background: var(--BG-CARD);
+  padding: 2.35rem 2.85rem 2.85rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--BORDER-COLOR);
   margin-bottom: 2.5rem;
 }
 
-/* Neutralize legacy #chapter narrow centering if ever triggered */
-#chapter {
-  display: block !important;
-  max-width: 100% !important;
-  padding: 0 !important;
+/* ==========================================================================
+   2. Quick 12-Week Switcher Bar & Worklog Metadata Badges
+   ========================================================================== */
+
+.week-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  margin: -0.35rem 0 1.65rem;
+  background: var(--BG-SUBTLE);
+  border: 1px solid var(--BORDER-COLOR);
+  border-radius: 12px;
 }
 
-#chapter #body-inner {
-  max-width: 100% !important;
-  text-align: left !important;
+.week-switcher-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--TEXT-MUTED);
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-#chapter h1,
-#chapter p {
-  text-align: left !important;
+.week-switcher-label i {
+  color: var(--AWS-ORANGE);
+}
+
+.week-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--TEXT-MUTED) !important;
+  background: var(--BG-CARD);
+  border: 1px solid var(--BORDER-COLOR);
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.week-pill:hover {
+  border-color: var(--AWS-ORANGE);
+  color: var(--AWS-ORANGE-DARK) !important;
+  transform: translateY(-1px);
+}
+
+.week-pill.active {
+  background: linear-gradient(135deg, #ff9900 0%, #ea580c 100%);
+  color: #ffffff !important;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(255, 153, 0, 0.35);
+}
+
+/* Worklog Time & Location Metadata Box */
+.worklog-meta-box {
+  background: var(--BG-SUBTLE);
+  border: 1px solid var(--BORDER-COLOR);
+  border-left: 3.5px solid #0284c7;
+  padding: 10px 15px !important;
+  border-radius: 8px;
+  font-size: 0.91rem;
+  margin: 0.65rem 0 1.15rem !important;
+  line-height: 1.65;
+}
+
+/* AWS Office Visit Badge on H2 */
+.office-visit-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: linear-gradient(90deg, rgba(255, 153, 0, 0.14) 0%, var(--BG-SUBTLE) 100%) !important;
+}
+
+.office-visit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff9900 0%, #ea580c 100%);
+  color: #ffffff !important;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(255, 153, 0, 0.3);
 }
 
 /* ==========================================================================
-   2. Headings & Worklog Daily Timeline Cards
+   3. Headings & Worklog Daily Timeline Cards
    ========================================================================== */
 
 h1,
@@ -126,7 +275,7 @@ h5,
 h6 {
   font-family: var(--FONT-SANS) !important;
   color: var(--MAIN-TITLES-TEXT-color) !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.012em !important;
   line-height: 1.35 !important;
   text-transform: none !important;
 }
@@ -135,7 +284,7 @@ h6 {
 #body-inner h1 {
   font-size: 1.85rem !important;
   font-weight: 800 !important;
-  color: #0f172a !important;
+  color: var(--MAIN-TITLES-TEXT-color) !important;
   text-align: left !important;
   margin-top: 0.15rem !important;
   margin-bottom: 1.5rem !important;
@@ -147,35 +296,35 @@ h6 {
   display: none;
 }
 
-/* Section & Daily Worklog Header (H2) - Styled as Modern Banner Card */
+/* Section & Daily Worklog Header (H2) */
 #body-inner h2 {
-  font-size: 1.22rem !important;
+  font-size: 1.2rem !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
-  background: linear-gradient(90deg, #fff7ed 0%, #f8fafc 100%);
+  color: var(--MAIN-TITLES-TEXT-color) !important;
+  background: linear-gradient(90deg, rgba(255, 153, 0, 0.1) 0%, var(--BG-SUBTLE) 100%);
+  border: 1px solid var(--BORDER-COLOR);
   border-left: 4px solid var(--AWS-ORANGE);
-  padding: 0.7rem 1.1rem !important;
-  border-radius: 0 10px 10px 0;
-  margin-top: 2rem !important;
+  padding: 0.7rem 1.15rem !important;
+  border-radius: 10px;
+  margin-top: 2.1rem !important;
   margin-bottom: 1rem !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 /* Sub-sections (H3: Công việc đã làm, Kết quả, Vấn đề gặp phải) */
 #body-inner h3 {
-  font-size: 1.05rem !important;
+  font-size: 1.03rem !important;
   font-weight: 700 !important;
-  color: #1e3a8a !important;
+  color: var(--MAIN-LINK-color) !important;
   margin-top: 1.25rem !important;
   margin-bottom: 0.55rem !important;
   padding-left: 0.65rem;
-  border-left: 3px solid #3b82f6;
+  border-left: 3px solid var(--MAIN-LINK-color);
 }
 
 #body-inner h4 {
-  font-size: 0.98rem !important;
+  font-size: 0.96rem !important;
   font-weight: 600 !important;
-  color: #334155 !important;
+  color: var(--MAIN-TITLES-TEXT-color) !important;
   margin-top: 1rem !important;
   margin-bottom: 0.45rem !important;
 }
@@ -183,7 +332,7 @@ h6 {
 /* Horizontal Divider */
 #body-inner hr {
   border: 0;
-  border-top: 1px dashed #cbd5e1 !important;
+  border-top: 1px dashed var(--BORDER-COLOR) !important;
   border-bottom: none !important;
   margin: 1.75rem 0;
 }
@@ -197,13 +346,13 @@ h6 {
 }
 
 #body-inner li {
-  margin-bottom: 0.4rem;
-  color: #334155;
-  line-height: 1.68;
+  margin-bottom: 0.42rem;
+  color: var(--TEXT-MUTED);
+  line-height: 1.7;
 }
 
 /* ==========================================================================
-   3. Tables (Worklog Roadmap, Proposal, Cost & Evaluation Tables)
+   4. Tables (Worklog Roadmap, Proposal, Cost & Evaluation Tables)
    ========================================================================== */
 
 #body-inner table {
@@ -211,15 +360,15 @@ h6 {
   border-collapse: separate;
   border-spacing: 0;
   margin: 1.2rem 0 1.65rem;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-  background: #ffffff;
+  border: 1px solid var(--BORDER-COLOR);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  background: var(--BG-CARD);
 }
 
 #body-inner table th {
-  background-color: var(--AWS-NAVY) !important;
+  background: linear-gradient(180deg, #232f3e 0%, #1a2432 100%) !important;
   color: #ffffff !important;
   font-weight: 600;
   font-size: 0.88rem;
@@ -235,9 +384,9 @@ h6 {
 
 #body-inner table td {
   padding: 11px 15px;
-  border-bottom: 1px solid #f1f5f9;
-  border-right: 1px solid #f1f5f9;
-  color: #334155;
+  border-bottom: 1px solid var(--BORDER-COLOR);
+  border-right: 1px solid var(--BORDER-COLOR);
+  color: var(--TEXT-MUTED);
   font-size: 0.91rem;
   vertical-align: top;
 }
@@ -247,16 +396,15 @@ h6 {
 }
 
 #body-inner table tr:nth-child(even) td {
-  background-color: #f8fafc;
+  background-color: var(--BG-SUBTLE);
 }
 
 #body-inner table tr:hover td {
-  background-color: #fff7ed;
-  transition: background-color 0.15s ease;
+  background-color: rgba(255, 153, 0, 0.08);
 }
 
 /* ==========================================================================
-   4. Code Blocks, Copy Button & Blockquotes
+   5. Code Blocks (macOS Terminal Dots Style) & Blockquotes
    ========================================================================== */
 
 code,
@@ -266,12 +414,12 @@ samp {
   font-family: var(--FONT-MONO) !important;
 }
 
-/* Inline Code - Allow wrapping inside tables and narrow containers */
+/* Inline Code */
 :not(pre) > code {
-  background-color: #f1f5f9 !important;
-  color: #c2410c !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 5px !important;
+  background-color: var(--BG-SUBTLE) !important;
+  color: #ea580c !important;
+  border: 1px solid var(--BORDER-COLOR) !important;
+  border-radius: 6px !important;
   padding: 2px 6px !important;
   font-size: 0.85em !important;
   font-weight: 500;
@@ -279,24 +427,37 @@ samp {
   word-break: break-word;
 }
 
-/* Hide inline copy button on tiny inline code badges */
 :not(pre) > code + .copy-to-clipboard {
   display: none !important;
 }
 
-/* Multi-line Code Blocks */
+/* Multi-line Code Blocks with macOS Window Header Bar */
 pre {
   position: relative;
   background-color: #0f172a !important;
   color: #f8fafc !important;
-  border-radius: 10px !important;
-  padding: 1.1rem 1.25rem !important;
-  margin: 1rem 0 1.4rem !important;
+  border-radius: 12px !important;
+  padding: 2.35rem 1.25rem 1.15rem !important;
+  margin: 1.15rem 0 1.5rem !important;
   border: 1px solid #1e293b !important;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
   overflow-x: auto;
   line-height: 1.58 !important;
   font-size: 0.86rem;
+}
+
+/* macOS traffic-light dots on top-left of every code block */
+pre::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f56;
+  box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #27c93f;
+  opacity: 0.85;
 }
 
 pre code {
@@ -308,17 +469,15 @@ pre code {
   white-space: pre !important;
 }
 
-/* Position Copy-to-Clipboard icon neatly at top-right of code block */
 pre .copy-to-clipboard {
   position: absolute !important;
-  top: 10px !important;
+  top: 7px !important;
   right: 10px !important;
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
   color: #cbd5e1 !important;
   border-radius: 6px !important;
-  padding: 4px 8px !important;
+  padding: 4px 9px !important;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 pre .copy-to-clipboard:hover {
@@ -332,25 +491,26 @@ pre .copy-to-clipboard:hover {
 
 /* Blockquotes */
 blockquote {
-  background: #f8fafc;
+  background: var(--BG-SUBTLE);
+  border: 1px solid var(--BORDER-COLOR);
   border-left: 4px solid #0284c7 !important;
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
   padding: 0.85rem 1.2rem !important;
   margin: 1.15rem 0 !important;
-  color: #334155;
+  color: var(--TEXT-MUTED);
 }
 
 blockquote p {
   margin: 0.3rem 0 !important;
-  color: #334155 !important;
-  font-size: 0.95rem !important;
+  color: var(--TEXT-MUTED) !important;
+  font-size: 0.94rem !important;
 }
 
 /* Images */
 #body-inner img {
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--BORDER-COLOR);
   margin: 1.25rem auto;
   max-width: 100%;
 }
@@ -360,7 +520,6 @@ a {
   color: var(--MAIN-LINK-color);
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.15s ease;
 }
 
 a:hover {
@@ -369,29 +528,61 @@ a:hover {
 }
 
 /* ==========================================================================
-   5. Top Bar, Breadcrumbs & Floating Next/Prev Buttons
+   6. Top Bar, Theme Toggle, Floating Next/Prev & Back-to-Top
    ========================================================================== */
 
 #top-bar {
-  background: #ffffff !important;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.55rem 1.2rem !important;
+  background: var(--BG-CARD) !important;
+  border: 1px solid var(--BORDER-COLOR);
+  border-radius: 12px;
+  padding: 0.55rem 1.25rem !important;
   margin-bottom: 1.25rem !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 #breadcrumbs {
   font-size: 0.88rem;
-  color: #64748b;
+  color: var(--TEXT-MUTED);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
-#breadcrumbs a {
-  color: #0284c7;
-  font-weight: 500;
+#breadcrumbs .links {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Replace giant 50px full-height sidebars with sleek floating circular buttons */
+/* Light / Dark Theme Toggle Button */
+#theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--BG-SUBTLE);
+  color: var(--MAIN-TITLES-TEXT-color);
+  border: 1px solid var(--BORDER-COLOR);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--FONT-SANS);
+  cursor: pointer;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+#theme-toggle-btn i {
+  color: var(--AWS-ORANGE);
+}
+
+#theme-toggle-btn:hover {
+  border-color: var(--AWS-ORANGE);
+}
+
+/* Floating Next/Prev Circular Buttons */
 #body .nav.nav-prev,
 #body .nav.nav-next {
   position: fixed !important;
@@ -401,17 +592,16 @@ a:hover {
   width: 40px !important;
   height: 40px !important;
   border-radius: 50% !important;
-  background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  background: var(--BG-CARD) !important;
+  border: 1px solid var(--BORDER-COLOR) !important;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
-  font-size: 16px !important;
-  color: #334155 !important;
+  font-size: 15px !important;
+  color: var(--TEXT-MUTED) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   z-index: 50;
   opacity: 0.85;
-  transition: all 0.2s ease !important;
 }
 
 #body .nav.nav-prev {
@@ -434,11 +624,45 @@ a:hover {
   color: #0f172a !important;
   border-color: var(--AWS-ORANGE) !important;
   opacity: 1;
-  transform: translateY(-50%) scale(1.08);
+}
+
+/* Back-to-Top Floating Button */
+#back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--AWS-NAVY);
+  color: #ffffff;
+  border: 1px solid rgba(255, 153, 0, 0.4);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  background: var(--AWS-ORANGE);
+  color: #0f172a;
 }
 
 /* ==========================================================================
-   6. Left Sidebar Menu (Collapsible Tree Accordion Style)
+   7. Left Sidebar Menu (Collapsible Tree Accordion Style)
    ========================================================================== */
 
 #sidebar {
@@ -449,10 +673,10 @@ a:hover {
 }
 
 #sidebar #header-wrapper {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%) !important;
   color: var(--MENU-SEARCH-BOX-color);
   border-bottom: 2px solid var(--AWS-ORANGE) !important;
-  padding: 1.1rem 1rem !important;
+  padding: 1.05rem 1rem !important;
 }
 
 #sidebar .searchbox {
@@ -460,7 +684,7 @@ a:hover {
   background: var(--MENU-SEARCH-BG-color) !important;
   border-radius: 8px;
   overflow: hidden;
-  margin-top: 0.75rem;
+  margin-top: 0.7rem;
 }
 
 #sidebar .searchbox input {
@@ -474,13 +698,13 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem 0.35rem;
+  padding: 0.7rem 1rem 0.35rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: 0.35rem;
 }
 
 .sidebar-nav-label {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #94a3b8;
@@ -497,9 +721,8 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 .sidebar-toggle-all:hover {
@@ -537,15 +760,14 @@ a:hover {
   margin: 0 !important;
   border-radius: 7px;
   color: var(--MENU-SECTIONS-LINK-color);
-  font-size: 0.89rem !important;
+  font-size: 0.88rem !important;
   line-height: 1.38 !important;
-  transition: all 0.15s ease;
   text-decoration: none !important;
 }
 
 #sidebar ul.topics > li > a {
   font-weight: 600;
-  font-size: 0.92rem !important;
+  font-size: 0.91rem !important;
   color: #e2e8f0;
   padding: 8px 10px !important;
 }
@@ -576,8 +798,7 @@ a:hover {
   border-radius: 5px;
   margin-left: 6px;
   color: #94a3b8;
-  background: rgba(255, 255, 255, 0.04);
-  transition: all 0.15s ease;
+  background: rgba(255, 255, 255, 0.05);
   flex-shrink: 0;
 }
 
@@ -649,7 +870,7 @@ a:hover {
 }
 
 #sidebar #shortcuts h3 {
-  font-size: 0.72rem !important;
+  font-size: 0.71rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em;
   color: #94a3b8 !important;
@@ -659,7 +880,7 @@ a:hover {
 }
 
 #sidebar #shortcuts ul li a {
-  font-size: 0.85rem !important;
+  font-size: 0.84rem !important;
   padding: 6px 10px !important;
   border-radius: 6px;
 }
@@ -673,6 +894,10 @@ a:hover {
 
 /* Responsive Mobile View */
 @media only screen and (max-width: 960px) {
+  #reading-progress-bar {
+    left: 0;
+  }
+
   #body {
     margin-left: 0;
   }
