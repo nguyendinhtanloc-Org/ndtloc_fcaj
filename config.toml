@@ -1,0 +1,84 @@
+baseURL = "https://nguyendinhtanloc-org.github.io/ndtloc_fcaj/"
+relativeURLs = false
+canonifyURLs = false
+defaultContentLanguage = "vi"
+
+# Change the default theme to be use when building the site with Hugo
+theme = "hugo-theme-learn"
+
+# For search functionality
+[outputs]
+home = [ "HTML", "RSS", "JSON"]
+
+[params]
+  # Change default color scheme with a variant one. Can be "red", "blue", "green".
+  themeVariant = "workshop"
+  # Git hub repo link
+  editURL = ""
+  description = "Báo cáo thực tập FCAJ - Workshop1 AWS - Nguyễn Đình Tấn Lộc"
+  author = "Nguyễn Đình Tấn Lộc"
+  showVisitedLinks = true
+  disableBreadcrumb = false
+  disableNextPrev = false
+
+  # Student info
+  studentName = "Nguyễn Đình Tấn Lộc"
+  studentId = "23133041"
+  university = "HCMUTE"
+  program = "Data Engineering"
+  startDate = "2026-10-01"
+  endDate = "2026-12-23"
+  awsRegion = "ap-southeast-1"
+  discord = "[TODO]"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[Languages]
+[Languages.vi]
+title = "Báo Cáo Thực Tập FCAJ - Nguyễn Đình Tấn Lộc"
+weight = 1
+languageName = "Tiếng Việt"
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 10
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 20
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> GitHub Repository"
+identifier = "GitHub Repo"
+url = "https://github.com/nguyendinhtanloc-Org/ndtloc_fcaj"
+weight = 30
+
+[Languages.en]
+title = "FCAJ Internship Report - Nguyen Dinh Tan Loc"
+weight = 2
+languageName = "English"
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 10
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 20
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> GitHub Repository"
+identifier = "GitHub Repo"
+url = "https://github.com/nguyendinhtanloc-Org/ndtloc_fcaj"
+weight = 30
