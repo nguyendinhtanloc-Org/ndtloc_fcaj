@@ -2,7 +2,7 @@
 title: "Home"
 date: 2026-10-01
 weight: 1
-chapter: true
+chapter: false
 ---
 
 # FCAJ Internship Report

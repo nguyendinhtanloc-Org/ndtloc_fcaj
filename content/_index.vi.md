@@ -2,7 +2,7 @@
 title: "Trang Chủ"
 date: 2026-10-01
 weight: 1
-chapter: true
+chapter: false
 ---
 
 # Báo Cáo Thực Tập FCAJ

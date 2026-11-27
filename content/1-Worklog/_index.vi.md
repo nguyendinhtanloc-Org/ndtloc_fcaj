@@ -2,7 +2,7 @@
 title: "Nhật Ký Công Việc (Worklog)"
 date: 2026-10-01
 weight: 2
-chapter: true
+chapter: false
 pre: " <b> 1. </b> "
 ---
 
