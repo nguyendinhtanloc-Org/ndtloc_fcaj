@@ -1,5 +1,5 @@
 ---
-title: "2.2 - Proposal: Real-time Social Media Brand Intelligence Platform"
+title: "Proposal: Real-time Social Media Brand Intelligence Platform"
 date: 2026-11-03
 weight: 2
 chapter: false

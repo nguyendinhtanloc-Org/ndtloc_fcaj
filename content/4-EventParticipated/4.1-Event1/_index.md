@@ -1,5 +1,5 @@
 ---
-title: "4.1 - AWS Cloud and AI Day Hanoi - Watch Party HCMC"
+title: "AWS Cloud and AI Day Hanoi - Watch Party HCMC"
 date: 2026-09-24
 weight: 1
 chapter: false

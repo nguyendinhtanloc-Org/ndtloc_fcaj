@@ -1,5 +1,5 @@
 ---
-title: "3.1 - AWS Glue - ETL for Beginners"
+title: "AWS Glue - ETL for Beginners"
 date: 2026-10-28
 weight: 1
 chapter: false

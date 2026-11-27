@@ -1,5 +1,5 @@
 ---
-title: "4.3 - FCJ Workforce Project Review & Data/Observability Sharing"
+title: "FCJ Workforce Project Review & Data/Observability Sharing"
 date: 2026-11-25
 weight: 3
 chapter: false

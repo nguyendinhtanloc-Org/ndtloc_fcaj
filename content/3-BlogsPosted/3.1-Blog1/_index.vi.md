@@ -1,5 +1,5 @@
 ---
-title: "3.1 - AWS Glue - ETL dành cho người mới bắt đầu"
+title: "AWS Glue - ETL dành cho người mới bắt đầu"
 date: 2026-10-28
 weight: 1
 chapter: false

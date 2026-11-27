@@ -1,5 +1,5 @@
 ---
-title: "4.2 - FCJ Workforce Offline Training & Cloud Foundation Session"
+title: "FCJ Workforce Offline Training & Cloud Foundation Session"
 date: 2026-10-16
 weight: 2
 chapter: false

@@ -1,5 +1,5 @@
 ---
-title: "3.2 - AWS Glue vs AWS Lambda - Chọn cái nào cho công việc ETL của bạn?"
+title: "AWS Glue vs AWS Lambda - Chọn cái nào cho công việc ETL của bạn?"
 date: 2026-11-11
 weight: 2
 chapter: false

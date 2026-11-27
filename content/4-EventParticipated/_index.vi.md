@@ -2,7 +2,7 @@
 title: "Events Participated - Các Sự Kiện Đã Tham Gia"
 date: 2026-10-01
 weight: 5
-chapter: true
+chapter: false
 pre: " <b> 4. </b> "
 ---
 

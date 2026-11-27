@@ -2,7 +2,7 @@
 title: "Blogs Posted"
 date: 2026-10-01
 weight: 4
-chapter: true
+chapter: false
 pre: " <b> 3. </b> "
 ---
 

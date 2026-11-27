@@ -1,5 +1,5 @@
 ---
-title: "3.2 - AWS Glue vs AWS Lambda - Which One Should You Choose for Your ETL Workload?"
+title: "AWS Glue vs AWS Lambda - Which One Should You Choose for Your ETL Workload?"
 date: 2026-11-11
 weight: 2
 chapter: false

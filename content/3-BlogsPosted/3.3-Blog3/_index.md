@@ -1,5 +1,5 @@
 ---
-title: "3.3 - AWS Glue Bookmarks - How to Process Incremental Data Without Extra Costs"
+title: "AWS Glue Bookmarks - How to Process Incremental Data Without Extra Costs"
 date: 2026-11-26
 weight: 3
 chapter: false

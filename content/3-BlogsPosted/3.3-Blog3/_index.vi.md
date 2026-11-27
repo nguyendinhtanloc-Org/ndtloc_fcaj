@@ -1,5 +1,5 @@
 ---
-title: "3.3 - AWS Glue Bookmarks - Cách xử lý data tăng dần mà không tốn thêm chi phí"
+title: "AWS Glue Bookmarks - Cách xử lý data tăng dần mà không tốn thêm chi phí"
 date: 2026-11-26
 weight: 3
 chapter: false
