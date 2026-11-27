@@ -1,5 +1,5 @@
 baseURL = "https://nguyendinhtanloc-org.github.io/ndtloc_fcaj/"
-relativeURLs = false
+relativeURLs = true
 canonifyURLs = false
 defaultContentLanguage = "vi"
 
@@ -29,7 +29,6 @@ home = [ "HTML", "RSS", "JSON"]
   startDate = "2026-10-01"
   endDate = "2026-12-23"
   awsRegion = "ap-southeast-1"
-  discord = "[TODO]"
 
 [markup]
   [markup.goldmark]
