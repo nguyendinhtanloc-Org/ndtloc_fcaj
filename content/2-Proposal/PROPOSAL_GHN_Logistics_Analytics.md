@@ -1,3 +1,11 @@
+---
+title: "2.1 - Proposal: GHN Logistics Analytics Platform"
+date: 2026-11-03
+weight: 1
+chapter: false
+pre: " <b> 2.1. </b> "
+---
+
 # PROPOSAL: GHN Logistics Analytics Platform
 
 ---
