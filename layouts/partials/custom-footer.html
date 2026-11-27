@@ -1,6 +1,50 @@
+<!-- Reading Progress Bar & Back-to-Top Button -->
+<div id="reading-progress-bar"></div>
+<button id="back-to-top" title="Back to top" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  // 1. Independent submenu toggle on sidebar chevron click
+  var isVi = document.documentElement.lang === "vi";
+
+  // 0. Kill PerfectScrollbar lag on Sidebar -> Use smooth native 120fps OS scrolling
+  try {
+    if (window.jQuery && jQuery.fn.perfectScrollbar) {
+      jQuery("#sidebar .highlightable").perfectScrollbar("destroy");
+    }
+  } catch (err) {}
+  var highlightable = document.querySelector("#sidebar .highlightable");
+  if (highlightable) {
+    highlightable.style.height = "calc(100vh - 135px)";
+    highlightable.style.overflowY = "auto";
+  }
+
+  // 1. Dark Mode Toggle Button in Top Bar
+  var topBar = document.getElementById("breadcrumbs");
+  var savedTheme = localStorage.getItem("fcaj-theme");
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+  if (topBar) {
+    var themeBtn = document.createElement("button");
+    themeBtn.id = "theme-toggle-btn";
+    themeBtn.type = "button";
+    themeBtn.title = isVi ? "Chuyển giao diện Sáng / Tối" : "Toggle Light / Dark Mode";
+    themeBtn.innerHTML = document.body.classList.contains("dark-mode")
+      ? '<i class="fas fa-sun"></i><span>' + (isVi ? "Sáng" : "Light") + "</span>"
+      : '<i class="fas fa-moon"></i><span>' + (isVi ? "Tối" : "Dark") + "</span>";
+    themeBtn.addEventListener("click", function () {
+      var isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("fcaj-theme", isDark ? "dark" : "light");
+      themeBtn.innerHTML = isDark
+        ? '<i class="fas fa-sun"></i><span>' + (isVi ? "Sáng" : "Light") + "</span>"
+        : '<i class="fas fa-moon"></i><span>' + (isVi ? "Tối" : "Dark") + "</span>";
+    });
+    topBar.appendChild(themeBtn);
+  }
+
+  // 2. Independent submenu toggle on sidebar chevron click
   var toggles = document.querySelectorAll("#sidebar .submenu-toggle");
   toggles.forEach(function (btn) {
     btn.addEventListener("click", function (e) {
@@ -11,7 +55,9 @@ document.addEventListener("DOMContentLoaded", function () {
       var subUl = li ? li.querySelector(":scope > ul") : null;
       if (!li || !subUl) return;
 
-      var isCurrentlyOpen = li.classList.contains("parent") || subUl.style.display === "block";
+      var isCurrentlyOpen =
+        li.classList.contains("parent") ||
+        window.getComputedStyle(subUl).display === "block";
       if (isCurrentlyOpen) {
         li.classList.remove("parent");
         subUl.style.display = "none";
@@ -30,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 2. Expand / Collapse All button in sidebar
+  // 3. Expand / Collapse All button in sidebar
   var toggleAllBtn = document.getElementById("toggle-all-sections");
   var allExpanded = false;
   if (toggleAllBtn) {
@@ -64,5 +110,124 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  // 4. Quick 12-Week Switcher Pill Bar on Worklog pages
+  var worklogMenu = document.querySelector('#sidebar li[data-nav-id*="1-worklog" i] > ul');
+  var bodyInner = document.getElementById("body-inner");
+  if (worklogMenu && bodyInner && window.location.pathname.toLowerCase().indexOf("1-worklog") !== -1) {
+    var weekLinks = worklogMenu.querySelectorAll(":scope > li > a");
+    if (weekLinks.length > 0) {
+      var bar = document.createElement("div");
+      bar.className = "week-switcher-bar";
+      var label = document.createElement("span");
+      label.className = "week-switcher-label";
+      label.innerHTML = '<i class="fas fa-calendar-alt"></i> ' + (isVi ? "Chuyển nhanh:" : "Quick Jump:");
+      bar.appendChild(label);
+
+      weekLinks.forEach(function (a, idx) {
+        var pill = document.createElement("a");
+        pill.href = a.getAttribute("href");
+        pill.className = "week-pill";
+        if (a.parentElement.classList.contains("active")) {
+          pill.classList.add("active");
+        }
+        pill.textContent = (isVi ? "Tuần " : "W") + (idx + 1);
+        pill.title = a.textContent.trim();
+        bar.appendChild(pill);
+      });
+
+      var h1 = bodyInner.querySelector("h1");
+      if (h1 && h1.nextSibling) {
+        h1.parentNode.insertBefore(bar, h1.nextSibling);
+      }
+    }
+  }
+
+  // 5. Enhance Worklog Metadata Paragraphs (Thời gian / Địa điểm / Office Visit Badge)
+  if (bodyInner) {
+    var paragraphs = bodyInner.querySelectorAll("p");
+    paragraphs.forEach(function (p) {
+      var html = p.innerHTML;
+      if (
+        html.indexOf("<strong>Thời gian:</strong>") !== -1 ||
+        html.indexOf("<strong>Time:</strong>") !== -1
+      ) {
+        p.classList.add("worklog-meta-box");
+      }
+    });
+
+    // Add AWS Office Badge to H2 headers that mention Office Visit
+    var h2s = bodyInner.querySelectorAll("h2");
+    h2s.forEach(function (h2) {
+      var text = h2.textContent;
+      if (
+        text.indexOf("Văn Phòng AWS") !== -1 ||
+        text.indexOf("AWS Office Visit") !== -1
+      ) {
+        h2.classList.add("office-visit-header");
+        var badge = document.createElement("span");
+        badge.className = "office-visit-badge";
+        badge.innerHTML = '<i class="fas fa-building"></i> AWS Office';
+        h2.appendChild(badge);
+      }
+    });
+  }
+
+  // 6. Smooth Reading Progress Bar & Back-to-Top visibility (throttled via requestAnimationFrame)
+  var progressBar = document.getElementById("reading-progress-bar");
+  var backToTop = document.getElementById("back-to-top");
+  var ticking = false;
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        window.requestAnimationFrame(function () {
+          var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+          var docHeight =
+            document.documentElement.scrollHeight -
+            document.documentElement.clientHeight;
+          if (progressBar && docHeight > 0) {
+            var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            progressBar.style.width = pct + "%";
+          }
+          if (backToTop) {
+            if (scrollTop > 320) {
+              backToTop.classList.add("visible");
+            } else {
+              backToTop.classList.remove("visible");
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // 7. Instant Page Prefetch on Sidebar Hover (0ms navigation feel)
+  var prefetched = {};
+  document.querySelectorAll("#sidebar a[href], .week-pill[href]").forEach(function (link) {
+    link.addEventListener(
+      "mouseenter",
+      function () {
+        var url = link.href;
+        if (!url || prefetched[url] || url.indexOf("#") !== -1 || url.indexOf("http") !== 0) return;
+        prefetched[url] = true;
+        var pf = document.createElement("link");
+        pf.rel = "prefetch";
+        pf.href = url;
+        document.head.appendChild(pf);
+      },
+      { passive: true }
+    );
+  });
 });
 </script>
