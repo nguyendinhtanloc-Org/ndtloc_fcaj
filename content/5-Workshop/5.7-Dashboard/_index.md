@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-date: 2026-10-01
+date: 2024-10-01
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "

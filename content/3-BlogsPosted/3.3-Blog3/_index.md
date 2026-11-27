@@ -1,6 +1,7 @@
 ---
 title: "AWS Glue Bookmarks - How to Process Incremental Data Without Extra Costs"
-date: 2026-11-26
+menuTitle: "AWS Glue Job Bookmarks"
+date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "

@@ -1,6 +1,7 @@
 ---
 title: "Workshop - Hệ Thống Monitoring & Observability"
-date: 2026-10-01
+menuTitle: "Workshop Telegraf"
+date: 2024-10-01
 weight: 6
 chapter: false
 pre: " <b> 5. </b> "

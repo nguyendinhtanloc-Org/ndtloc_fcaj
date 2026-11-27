@@ -1,6 +1,7 @@
 ---
 title: "Week 4 - Database Migration, Cloud Operations (Operate), Proposal & Blog 1"
-date: 2026-10-22
+menuTitle: "Tuần 4 (22/10 - 28/10)"
+date: 2024-10-01
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "

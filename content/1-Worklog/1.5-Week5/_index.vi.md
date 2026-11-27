@@ -1,6 +1,7 @@
 ---
 title: "Week 5 - Security, Reliability & Chốt Đề Cương Proposal / Workshop"
-date: 2026-10-29
+menuTitle: "Tuần 5 (29/10 - 04/11)"
+date: 2024-10-01
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "

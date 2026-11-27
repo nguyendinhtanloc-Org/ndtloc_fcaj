@@ -1,6 +1,7 @@
 ---
 title: "FCJ Workforce Project Review & Data/Observability Sharing"
-date: 2026-11-25
+menuTitle: "FCJ Project & Data Review"
+date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 4.3. </b> "

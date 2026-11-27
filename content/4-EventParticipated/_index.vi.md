@@ -1,6 +1,7 @@
 ---
 title: "Events Participated - Các Sự Kiện Đã Tham Gia"
-date: 2026-10-01
+menuTitle: "Sự Kiện Tham Gia"
+date: 2024-10-01
 weight: 5
 chapter: false
 pre: " <b> 4. </b> "

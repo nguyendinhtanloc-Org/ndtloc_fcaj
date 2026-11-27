@@ -1,6 +1,7 @@
 ---
 title: "Week 1 - Làm Quen, Thiết Lập Tài Khoản & Quản Lý Chi Phí AWS"
-date: 2026-10-01
+menuTitle: "Tuần 1 (01/10 - 07/10)"
+date: 2024-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "

@@ -1,6 +1,7 @@
 ---
 title: "Week 3 - Storage, Database, High Availability & Thảo Luận Kiến Trúc Project"
-date: 2026-10-15
+menuTitle: "Tuần 3 (15/10 - 21/10)"
+date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "

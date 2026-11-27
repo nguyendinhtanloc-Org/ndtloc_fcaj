@@ -1,6 +1,7 @@
 ---
 title: "Week 10 - Final Office Session, FCJ Workforce Review & End-to-End Project Testing"
-date: 2026-12-03
+menuTitle: "Week 10 (03/12 - 09/12)"
+date: 2024-10-01
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "

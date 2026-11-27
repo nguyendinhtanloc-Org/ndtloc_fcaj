@@ -1,6 +1,7 @@
 ---
 title: "Week 11 - Well-Architected Review, Bilingual Synchronization & Presentation Prep"
-date: 2026-12-10
+menuTitle: "Week 11 (10/12 - 16/12)"
+date: 2024-10-01
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "

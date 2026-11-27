@@ -1,6 +1,7 @@
 ---
 title: "Week 11 - Đánh Giá Well-Architected, Đồng Bộ Song Ngữ & Chuẩn Bị Thuyết Trình"
-date: 2026-12-10
+menuTitle: "Tuần 11 (10/12 - 16/12)"
+date: 2024-10-01
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "

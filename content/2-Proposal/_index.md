@@ -1,6 +1,7 @@
 ---
 title: "Proposal - Project Proposal"
-date: 2026-10-01
+menuTitle: "Project Proposal"
+date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 2. </b> "

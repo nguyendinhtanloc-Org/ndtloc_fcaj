@@ -1,6 +1,6 @@
 ---
 title: "Chuẩn Bị"
-date: 2026-10-01
+date: 2024-10-01
 weight: 2
 chapter: false
 pre: " <b> 5.2. </b> "

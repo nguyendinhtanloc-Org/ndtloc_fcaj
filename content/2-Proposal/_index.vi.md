@@ -1,6 +1,7 @@
 ---
 title: "Proposal - Đề Xuất Dự Án"
-date: 2026-10-01
+menuTitle: "Proposal (Đề Xuất)"
+date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 2. </b> "

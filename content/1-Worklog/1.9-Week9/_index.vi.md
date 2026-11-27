@@ -1,6 +1,7 @@
 ---
 title: "Week 9 - Amazon QuickSight, AI/ML (SageMaker), Blog 3 & Review Báo Cáo"
-date: 2026-11-26
+menuTitle: "Tuần 9 (26/11 - 02/12)"
+date: 2024-10-01
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "

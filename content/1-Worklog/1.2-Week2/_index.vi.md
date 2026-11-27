@@ -1,6 +1,7 @@
 ---
 title: "Week 2 - Nền Tảng AWS: IAM, VPC, EC2 & Khảo Sát Đề Tài Project"
-date: 2026-10-08
+menuTitle: "Tuần 2 (08/10 - 14/10)"
+date: 2024-10-01
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "

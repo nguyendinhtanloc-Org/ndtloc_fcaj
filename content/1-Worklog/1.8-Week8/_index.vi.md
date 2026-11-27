@@ -1,6 +1,7 @@
 ---
 title: "Week 8 - Container Services, Data & Analytics & Hoàn Thiện Workshop (Phần 2)"
-date: 2026-11-19
+menuTitle: "Tuần 8 (19/11 - 25/11)"
+date: 2024-10-01
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "

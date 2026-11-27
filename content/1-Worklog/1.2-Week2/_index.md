@@ -1,6 +1,7 @@
 ---
 title: "Week 2 - AWS Foundations: IAM, VPC, EC2 & Project Topic Exploration"
-date: 2026-10-08
+menuTitle: "Week 2 (08/10 - 14/10)"
+date: 2024-10-01
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "

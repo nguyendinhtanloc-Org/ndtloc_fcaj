@@ -1,6 +1,6 @@
 ---
 title: "Tổng Quan Workshop"
-date: 2026-10-01
+date: 2024-10-01
 weight: 1
 chapter: false
 pre: " <b> 5.1. </b> "

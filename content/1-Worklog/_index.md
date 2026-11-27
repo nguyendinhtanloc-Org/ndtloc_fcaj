@@ -1,6 +1,7 @@
 ---
 title: "Work Journal (Worklog)"
-date: 2026-10-01
+menuTitle: "Worklog (12 Weeks)"
+date: 2024-10-01
 weight: 2
 chapter: false
 pre: " <b> 1. </b> "

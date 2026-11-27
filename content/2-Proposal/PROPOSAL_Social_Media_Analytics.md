@@ -1,6 +1,7 @@
 ---
 title: "Proposal: Real-time Social Media Brand Intelligence Platform"
-date: 2026-11-03
+menuTitle: "Social Media Analytics"
+date: 2024-10-01
 weight: 2
 chapter: false
 pre: " <b> 2.2. </b> "

@@ -1,6 +1,7 @@
 ---
 title: "Week 6 - Performance, Cost Optimization, Telegraf PoC & Blog 2"
-date: 2026-11-05
+menuTitle: "Week 6 (05/11 - 11/11)"
+date: 2024-10-01
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "

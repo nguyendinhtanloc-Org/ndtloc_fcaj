@@ -1,6 +1,7 @@
 ---
 title: "AWS Cloud and AI Day Hanoi - Watch Party HCMC"
-date: 2026-09-24
+menuTitle: "AWS Cloud & AI Day (24/09)"
+date: 2024-10-01
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "

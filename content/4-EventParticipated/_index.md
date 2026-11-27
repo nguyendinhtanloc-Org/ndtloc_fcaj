@@ -1,6 +1,7 @@
 ---
 title: "Events Participated"
-date: 2026-10-01
+menuTitle: "Events Participated"
+date: 2024-10-01
 weight: 5
 chapter: false
 pre: " <b> 4. </b> "

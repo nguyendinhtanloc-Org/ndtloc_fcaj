@@ -1,6 +1,7 @@
 ---
 title: "Feedback - Phản Hồi & Chia Sẻ"
-date: 2026-10-01
+menuTitle: "Phản Hồi & Chia Sẻ"
+date: 2024-10-01
 weight: 8
 chapter: false
 pre: " <b> 7. </b> "

@@ -1,6 +1,7 @@
 ---
 title: "Self-evaluation - Tự Đánh Giá"
-date: 2026-10-01
+menuTitle: "Tự Đánh Giá"
+date: 2024-10-01
 weight: 7
 chapter: false
 pre: " <b> 6. </b> "

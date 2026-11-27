@@ -1,6 +1,7 @@
 ---
 title: "Week 7 - Modernize the Application (Microservices & Serverless) & Workshop Development (Part 1)"
-date: 2026-11-12
+menuTitle: "Week 7 (12/11 - 18/11)"
+date: 2024-10-01
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "

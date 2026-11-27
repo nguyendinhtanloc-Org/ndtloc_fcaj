@@ -1,6 +1,7 @@
 ---
 title: "Week 10 - Buổi Học Văn Phòng Cuối, Tổng Ôn FCJ Workforce & Kiểm Thử End-to-End Project"
-date: 2026-12-03
+menuTitle: "Tuần 10 (03/12 - 09/12)"
+date: 2024-10-01
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
