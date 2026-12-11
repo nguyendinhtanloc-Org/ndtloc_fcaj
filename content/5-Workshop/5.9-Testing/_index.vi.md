@@ -1,102 +1,48 @@
 ---
-title: "Testing"
+title: "Kiểm Thử Tự Động & Chaos Testing"
+menuTitle: "Testing & Chaos Suite"
 date: 2024-10-01
 weight: 9
 chapter: false
 pre: " <b> 5.9. </b> "
 ---
 
-# Testing và Troubleshooting
+# Kiểm Thử Tự Động (69 Unit Tests & 6 Chaos Tests)
 
-## Tổng Quan
+## 1. Kiểm Thử Unit Tests & Lint (Không Cần Mạng / Docker)
 
-Sau khi hoàn tất cấu hình Telegraf, CloudWatch, S3 Data Lake và SNS Alerts, chúng ta thực hiện kiểm thử toàn diện hệ thống (End-to-End Testing), giả lập tải cao (CPU Stress Test) để kiểm chứng cảnh báo tự động và tổng hợp cách xử lý các lỗi thường gặp (Troubleshooting).
+```bash
+ruff check src cdk tests scripts
+pytest -m "not integration and not e2e"
+python3 run_tests.py
+```
+
+Kết quả đạt **69/69 unit test cases PASSED 100%**, bao phủ: chuẩn hóa trạng thái, tính `delivery_attempt` từ mảng `log`, bảo vệ terminal state, chống out-of-order stale, clock skew, retry loop, projection Bronze → Staging và CDK template assertions.
 
 ---
 
-## 1. Kiểm Tra Telegraf
+## 2. Kiểm Thử Lakehouse & Bộ 6 Kịch Bản Chaos Test (`TC-01` → `TC-06`)
 
-### Xem Logs:
-```bash
-sudo journalctl -u telegraf -f
-sudo tail -f /var/log/telegraf/telegraf.log
-```
-
-### Kiểm tra Config:
-```bash
-sudo telegraf --config /etc/telegraf/telegraf.conf --test
-```
-
----
-
-## 2. Kiểm Tra CloudWatch
-
-### List Metrics:
-```bash
-aws cloudwatch list-metrics \
-    --namespace "Telegraf" \
-    --region ap-southeast-1
-```
-
-### Get Metric Statistics:
-```bash
-aws cloudwatch get-metric-statistics \
-    --namespace "Telegraf" \
-    --metric-name "cpu_usage" \
-    --start-time 2026-10-01T00:00:00 \
-    --end-time 2026-10-02T00:00:00 \
-    --period 3600 \
-    --statistics Average
-```
-
----
-
-## 3. Test Stress
-
-### CPU Stress Test:
-```bash
-# Cài stress tool
-sudo yum install stress -y
-
-# Chạy stress test
-stress --cpu 1 --timeout 60s
-```
-
-### Kiểm tra Alarm:
-```bash
-# Trigger alarm
-aws cloudwatch set-alarm-state \
-    --alarm-name "High-CPU-Alarm" \
-    --state-value ALARM \
-    --state-reason "Manual test"
-```
-
----
-
-## 4. Common Issues
-
-| Issue | Solution |
-|-------|----------|
-| Telegraf không gửi được metrics | Kiểm tra IAM Role, credentials |
-| CloudWatch không nhận metrics | Kiểm tra region, namespace |
-| Alarm không trigger | Kiểm tra threshold, period |
-| SNS không gửi email | Confirm subscription |
-
----
-
-## 5. Network Troubleshooting
+Chạy trên môi trường Docker Harness (**Trino 435 + MinIO + Iceberg REST + LocalStack**):
 
 ```bash
-# Kiểm tra kết nối CloudWatch
-nc -zv monitoring.ap-southeast-1.amazonaws.com 443
+# Kiểm thử riêng module Lakehouse & CDK AnalyticsStack
+pytest tests/test_lakehouse_projection.py tests/test_analytics_stack.py -v
 
-# Kiểm tra DNS
-nslookup monitoring.ap-southeast-1.amazonaws.com
+# Nạp bộ dữ liệu mẫu đa trạng thái & kiểm chứng toàn vẹn Staging -> Silver -> Gold
+python3 scripts/demo_lakehouse_dataset.py --date 2026-11-30 --count 12
+python3 scripts/validate_lakehouse.py --order-code <MA_DON> --date 2026-11-30
+
+# Chạy toàn bộ 6 kịch bản Chaos Test & Đối soát MD5 xuyên suốt 3 lớp
+python3 scripts/run_chaos_suite.py
+python3 scripts/reconcile_pipeline.py
 ```
 
----
-
-## References
-
-- [Telegraf Troubleshooting](https://docs.influxdata.com/telegraf/latest/troubleshooting/)
-- [CloudWatch Troubleshooting](https://docs.aws.amazon.com/cloudwatch/)
+| Mã | Kịch bản Chaos Test | Kết quả kỳ vọng |
+|----|---------------------|-----------------|
+| **TC-01** | Webhook FIFO sequencing | 3 event liên tiếp của cùng 1 đơn xử lý đúng thứ tự tuyệt đối |
+| **TC-02** | Vòng lặp giao lại lần 2 | `delivering(1)` → `delivery_fail(1)` → `delivering(2)` → `delivered` → bảng `orders` lưu `delivered (attempt 2)` |
+| **TC-03** | Chống out-of-order stale | `delivered` lúc 11:00 rồi `delivering(1)` lúc 11:05 → `delivered` bất biến |
+| **TC-04** | Idempotent event log | Chạy lại cùng batch → số dòng `order_events` không tăng |
+| **TC-05** | Bung mảng `log` lịch sử | Payload có 5 bước trong `log` → bung đủ 5 dòng vào `order_events` |
+| **TC-06** | Athena/Trino SQL parity & Compaction | `MERGE INTO` và `OPTIMIZE` chạy thành công 100% cú pháp trên Trino |

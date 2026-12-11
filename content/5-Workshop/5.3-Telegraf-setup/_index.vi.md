@@ -1,116 +1,46 @@
 ---
-title: "Cài Đặt Telegraf"
+title: "Khởi Tạo Lakehouse & Bảng Apache Iceberg (DDL)"
+menuTitle: "Iceberg DDL & Catalog"
 date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-# Cài Đặt Telegraf Agent
+# Khởi Tạo Lakehouse & Hệ Thống Bảng Apache Iceberg (DDL)
 
-## Tổng Quan
+## 1. Kiến Trúc Bảng Theo Mô Hình Medallion
 
-Trong bước này, chúng ta sẽ khởi tạo máy chủ **Amazon EC2** được gán sẵn **IAM Role (`Telegraf-EC2-Role`)**, kết nối SSH/Session Manager vào máy chủ và cài đặt **Telegraf Agent** từ repository chính thức của InfluxData để thu thập các chỉ số hệ thống (CPU, RAM, Disk, Network).
+Hệ thống Lakehouse sử dụng 2 schema chính (`bronze_staging` và `ghn_analytics`) với phân vùng theo ngày (`days(created_date)`) và bucketing (`bucket(order_code, 16)`) nhằm tối ưu Partition Pruning cho Athena v3 / Trino:
 
----
-
-## 1. Tạo EC2 Instance
-
-### Chọn AMI:
-- **Amazon Linux 2023** (khuyến nghị)
-- Hoặc Ubuntu 22.04 LTS
-
-### Chọn Instance Type:
-- **t2.micro** (Free Tier eligible)
-- Hoặc **t3.micro**
-
-### Cấu hình:
-- Assign IAM Role: `Telegraf-EC2-Role`
-- Security Group: cho phép SSH (port 22) từ IP cá nhân
-
-### Tạo qua AWS Console:
-1. EC2 Dashboard → Instances → Launch instance
-2. Name: `telegraf-server`
-3. OS: Amazon Linux 2023
-4. Instance type: `t2.micro`
-5. Key pair: tạo mới hoặc chọn existing
-6. Network settings: chọn VPC, Subnet, Security Group
-7. Advanced details → IAM instance profile: chọn `Telegraf-EC2-Role`
-8. Launch instance
-
-### Tạo qua AWS CLI:
-```bash
-aws ec2 run-instances \
-    --image-id ami-0abcdef1234567890 \
-    --instance-type t2.micro \
-    --key-name your-key-pair \
-    --security-group-ids sg-0123456789abcdef0 \
-    --iam-instance-profile Name=Telegraf-EC2-Profile \
-    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=telegraf-server}]'
-```
+| Schema & Bảng | Tầng | Mục đích & Chiến lược phân vùng |
+|---------------|------|----------------------------------|
+| `bronze_staging.ghn_events` | Bronze Metadata | Lưu metadata bất biến của mọi sự kiện nhận được cùng cột cuối `raw_uri` trỏ tới JSON gốc |
+| `bronze_staging.normalized_orders` | Bronze Staging | Dữ liệu phẳng đã ép kiểu chuẩn (`timestamp`, `date`, `decimal`), bổ sung `delivery_attempt`, `phase_rank`, `lead_time_hours` |
+| `bronze_staging.quarantine_records` | Quarantine | Cách ly mọi bản ghi lỗi kiểu dữ liệu hoặc vi phạm luật chất lượng kèm `failed_rules` và `raw_uri` |
+| `ghn_analytics.order_events` | Silver (Log) | Nhật ký chuyển trạng thái append-only, duy nhất theo `(order_code, status, updated_at, created_date)` |
+| `ghn_analytics.orders` | Silver (Current) | Đúng 1 dòng trạng thái hiện hành chuẩn nhất cho mỗi `(order_code, created_date)` |
+| `ghn_analytics.delivery_kpis` | Gold (KPI) | Tổng hợp KPI theo ngày (`total_orders`, `delivered_orders`, `returned_orders`, `avg_lead_time_hours`, `total_cod_amount`), 0 cột PII |
+| `ghn_analytics.dim_shops / dim_provinces / dim_services` | Star Schema | Các bảng chiều (Dimensions) đồng bộ idempotent qua `scripts/sync_dimensions.py` |
 
 ---
 
-## 2. Kết Nối SSH
+## 2. Khởi Tạo Tự Động Qua Script `init_lakehouse_local.py`
+
+Chạy script khởi tạo bảng Iceberg trên Trino local (đọc từ `sql/06_create_local_lakehouse.sql` và tự động `ALTER TABLE` nâng cấp schema an toàn khi có cột mới):
 
 ```bash
-chmod 400 your-key-pair.pem
-ssh -i your-key-pair.pem ec2-user@<ec2-public-ip>
+python3 scripts/init_lakehouse_local.py
+python3 scripts/sync_dimensions.py --target local
 ```
 
----
-
-## 3. Cài Đặt Telegraf
-
-### Trên Amazon Linux / RHEL:
-```bash
-cat << EOF | sudo tee /etc/yum.repos.d/influxdata.repo
-[influxdata]
-name = InfluxData
-baseurl = https://repos.influxdata.com/rhel/\$releasever/\$basearch/stable
-enabled = 1
-gpgcheck = 1
-gpgkey = https://repos.influxdata.com/influxdata-archive.key
-EOF
-
-sudo yum install telegraf -y
+**Kết quả kỳ vọng:**
+```text
+[PASS] Local Iceberg schemas and tables initialized
+  bronze_staging.ghn_events
+  bronze_staging.normalized_orders
+  bronze_staging.quarantine_records
+  ghn_analytics.delivery_kpis
+  ghn_analytics.order_events
+  ghn_analytics.orders
 ```
-
----
-
-## 4. Cấu Hình Cơ Bản Telegraf (`/etc/telegraf/telegraf.conf`)
-
-```toml
-[agent]
-  interval = "60s"
-  round_interval = true
-  flush_interval = "60s"
-
-[[outputs.cloudwatch]]
-  region = "ap-southeast-1"
-  namespace = "Telegraf"
-
-[[inputs.cpu]]
-  percpu = true
-  totalcpu = true
-
-[[inputs.mem]]
-[[inputs.disk]]
-[[inputs.net]]
-```
-
----
-
-## 5. Khởi Động Dịch Vụ Telegraf
-
-```bash
-sudo systemctl enable telegraf
-sudo systemctl start telegraf
-sudo systemctl status telegraf
-```
-
----
-
-## References
-
-- [Telegraf Installation Guide](https://docs.influxdata.com/telegraf/latest/install/)

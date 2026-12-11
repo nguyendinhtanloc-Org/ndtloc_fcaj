@@ -1,68 +1,37 @@
 ---
-title: "CloudWatch Integration"
+title: "Bronze Ingestion & Staging Projection"
+menuTitle: "Bronze & Staging Projection"
 date: 2024-10-01
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-# CloudWatch Integration
+# Immutable Bronze Ingestion & Bronze Staging Projection
 
-## Overview
+## 1. Separating Immutable Bronze from Rebuildable Staging
 
-Once Telegraf is running on EC2, we configure the `[[outputs.cloudwatch]]` output plugin so Telegraf authenticates automatically using the EC2 IAM Instance Profile and publishes custom OS metrics (CPU, Memory, Disk, Network) to **Amazon CloudWatch Metrics** under the `Telegraf` namespace.
-
----
-
-## Architecture
-
-```
-┌─────────────┐      ┌──────────────┐
-│  Telegraf   │──────│ CloudWatch   │
-│  (EC2)      │      │   Metrics    │
-└─────────────┘      └──────────────┘
-```
+A core design principle of our Lakehouse is **preserving complete raw lineage**:
+- `src/lambda/processor/bronze.py` writes raw normalized JSON payloads to `s3://warehouse/bronze_staging/raw/<event_date>_<ingest_time>_<event_id>.json` and commits a metadata record (including `raw_sha256` and `raw_uri`) into `iceberg.bronze_staging.ghn_events`.
+- The `raw_uri` column propagates end-to-end into Silver (`order_events` and `orders`), enabling full data lineage auditing and replayability whenever transformation rules evolve.
 
 ---
 
-## CloudWatch Output Configuration
+## 2. Running the Smoke Pipeline & Staging Projection
 
-### Add to /etc/telegraf/telegraf.conf:
-
-```toml
-[[outputs.cloudwatch]]
-  region = "ap-southeast-1"
-  namespace = "Telegraf"
-  ratelimit_seconds = 1
-  shared_concurrency = 1
-  validation = true
-```
-
----
-
-## Create CloudWatch Alarm
-
+### Step 1: Ingest a sample Webhook event into LocalStack & MinIO Bronze
 ```bash
-aws cloudwatch put-metric-alarm \
-    --alarm-name "High-CPU-Alarm" \
-    --alarm-description "Alert when CPU > 80%" \
-    --metric-name "cpu_usage" \
-    --namespace "Telegraf" \
-    --statistic "Average" \
-    --period 300 \
-    --threshold 80 \
-    --comparison-operator "GreaterThanThreshold" \
-    --evaluation-periods 2
+python3 scripts/smoke_local_pipeline.py --status delivered --minio
 ```
+This script emits a signed GHN webhook event, pushes it through LocalStack SQS FIFO into the Processor, writes simultaneously to DynamoDB and MinIO Bronze, and replays the exact same message to prove deduplication (`duplicate = 1`).
 
----
-
-## Verification
-
-1. Open the **AWS Management Console → CloudWatch → Metrics → All metrics**.
-2. Under **Custom namespaces**, select the **`Telegraf`** namespace.
-3. Browse metrics by `host` or `InstanceId` dimensions to verify `cpu_usage_active`, `mem_used_percent`, and `disk_used_percent` data points arriving every 60 seconds.
-4. Or verify via AWS CLI:
+### Step 2: Project Bronze events into `bronze_staging.normalized_orders`
 ```bash
-aws cloudwatch list-metrics --namespace "Telegraf" --region ap-southeast-1
+python3 scripts/project_bronze_to_staging.py --date $(date -u +%F)
 ```
+
+**Under the hood, the projector executes 4 steps:**
+1. Queries new metadata rows from `iceberg.bronze_staging.ghn_events` and loads each JSON object via `raw_uri`.
+2. Runs data quality checks (`src/glue/lib/quality.py`); malformed rows are routed safely into `iceberg.bronze_staging.quarantine_records` instead of failing the batch.
+3. Reuses `_compute_delivery_attempt()` and `PHASE_RANK` from `transformer.py` to compute `delivery_attempt`, `phase_rank`, `lead_time_hours`, and exact `Decimal` monetary fields.
+4. Executes an idempotent `MERGE INTO iceberg.bronze_staging.normalized_orders ON t.event_id = s.event_id`.

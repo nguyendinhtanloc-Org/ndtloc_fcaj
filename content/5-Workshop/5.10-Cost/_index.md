@@ -1,90 +1,33 @@
 ---
-title: "Cost Estimation"
+title: "System Cost Estimation (~$40/month)"
+menuTitle: "Cost (~$40/month)"
 date: 2024-10-01
 weight: 10
 chapter: false
 pre: " <b> 5.10. </b> "
 ---
 
-# Cost Estimation
+# System Cost Estimation (`ap-southeast-1`)
 
-## Overview
+## 1. Monthly Cost Breakdown (30,000 Orders/Day Target Load)
 
-This section provides a detailed monthly cost estimation for the **Monitoring & Observability System with Telegraf on AWS** in `ap-southeast-1 (Singapore)`, along with practical cost optimization strategies aligned with the **AWS Well-Architected Framework (Cost Optimization Pillar)**.
-
----
-
-## Service Costs
-
-### 1. EC2 Instance (t2.micro)
-
-| Item | Specification | Cost |
-|------|-------------|------|
-| Instance | t2.micro, 750h/month (Free Tier) | $0.00 |
-| Storage | 8GB EBS gp3 | ~$0.80/month |
-
-### 2. CloudWatch Metrics
-
-| Metric Type | Free Tier | Beyond Free |
-|-------------|-----------|------------|
-| Metrics | 10/month | $0.30 per metric |
-| Dashboards | 3 | $3.00 per dashboard |
-| Alarms | 10 | $0.10 per alarm |
-
-### 3. CloudWatch Logs
-
-| Item | Cost |
-|------|------|
-| Ingestion | $0.03 per GB |
-| Storage | $0.03 per GB |
-| Analytics | $0.007 per GB scanned |
-
-### 4. SNS
-
-| Item | Cost |
-|------|------|
-| Publish | $0.50 per million |
-| Email | Free tier: 1M emails/month |
-
-### 5. S3
-
-| Storage | Cost |
-|---------|------|
-| Standard | $0.023 per GB |
+| AWS Service | Estimated Load & Specification | Monthly Cost (USD) |
+|-------------|--------------------------------|--------------------|
+| **API Gateway + Lambda** | Webhook Receiver (~100k req/mo) + Processor + Reconciler | ~$1.20 |
+| **SQS FIFO + DLQ** | Per-order FIFO sequencing queue | ~$0.40 |
+| **Amazon S3** | 10 GB Raw (Glacier after 30d) + 20 GB Silver/Gold Iceberg | ~$1.20 |
+| **Amazon DynamoDB** | On-demand (~1M writes + 2M reads/month) | ~$2.50 |
+| **Amazon Athena v3 Serverless (Lakehouse)** | 24 hourly `MERGE INTO` runs (~50 MB scan/run) + BI queries | **~$1.50** |
+| **Amazon QuickSight** | 1 Author + Reader sessions | ~$29.00 |
+| **KMS, CloudWatch, Secrets Manager** | Key rotation, 14-day log retention, AWS Budgets alerts | ~$4.50 |
+| **Total** | **Full End-to-End Platform with BI Dashboard** | **~$40.30 / month** |
 
 ---
 
-## Total Estimated Cost
+## 2. Five Implemented Cost Optimization Strategies
 
-| Service | Monthly Cost (USD) |
-|---------|------------------|
-| EC2 (t2.micro) | $0.00 - $0.80 |
-| CloudWatch Metrics | $0.00 - $5.00 |
-| CloudWatch Logs | $0.50 - $2.00 |
-| SNS | $0.00 |
-| S3 | $0.50 - $2.00 |
-| **Total** | **$1.00 - $10.00/month** |
-
----
-
-## AWS Pricing Calculator
-
-Use the official [AWS Pricing Calculator](https://calculator.aws/) to model custom metric volumes and EC2 instance counts as your monitored fleet scales.
-
----
-
-## Cost Optimization
-
-1. **Use Free Tier** - t2.micro 750h/month free
-2. **Reduce collection interval** - 60s instead of 10s
-3. **S3 Lifecycle** - Move old data to Glacier after 30 days
-4. **Delete resources after lab** - Stop EC2 when not in use
-5. **CloudWatch Logs retention** - Set 7 days instead of unlimited
-
----
-
-## References
-
-- [AWS Pricing Calculator](https://calculator.aws/)
-- [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/)
-- [EC2 Pricing](https://aws.amazon.com/ec2/pricing/)
+1. **Athena v3 Serverless over Glue PySpark (ADR 005):** Cuts Lakehouse compute from `$30–$60/month` down to **~$1.50/month** (> 90% savings).
+2. **14-Day Rolling Partition Pruning & 10 GB Workgroup Cutoff:** Keeps each `MERGE INTO` scan to tens of megabytes and prevents runaway ad-hoc queries.
+3. **Zero NAT Gateway / Zero Firehose:** Fully serverless architecture eliminates ~$32/month fixed hourly NAT Gateway costs.
+4. **S3 Lifecycle & Buffer Pruning:** Transitions `S3 Raw` to Glacier after 30 days (expires at 365 days) and prunes `bronze_staging` after 7 days.
+5. **AWS Budgets 80% Alerting:** Keeps total spend safely within the `$200` 3-month credit allocation.

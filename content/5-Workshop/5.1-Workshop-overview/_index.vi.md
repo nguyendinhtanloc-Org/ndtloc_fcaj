@@ -1,76 +1,39 @@
 ---
-title: "Tổng Quan Workshop"
+title: "Tổng Quan Kiến Trúc & ADR 005"
+menuTitle: "Tổng Quan & ADR 005"
 date: 2024-10-01
 weight: 1
 chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-# Tổng Quan Workshop
+# Tổng Quan Kiến Trúc & Quyết Định ADR 005
 
-## Giới Thiệu Đề Tài
+## 1. Bối Cảnh & Vai Trò Của Module 03 (Data Lakehouse)
 
-**Hệ thống Monitoring & Observability với Telegraf trên AWS**
+Trong dự án **GHN Logistics Analytics Platform** ([aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/)), dữ liệu vận đơn có 3 đặc điểm khó:
+- **Quy mô:** ~30.000 đơn/ngày (~1.250 bản ghi/giờ), 60.000–90.000 đơn đang mở đồng thời.
+- **Dữ liệu có biến đổi trạng thái (Mutable):** Mỗi đơn chuyển qua 5–7 trạng thái trước khi kết thúc, nên cần khả năng **ACID Upsert theo từng dòng (`MERGE INTO`)** thay vì chỉ ghi file Parquet thuần.
+- **Sự kiện đến lệch thứ tự (Out-of-Order & Clock Skew):** Webhook có thể đến muộn hoặc lặp lại ngoài cửa sổ 5 phút của SQS FIFO.
 
----
-
-## Bối Cảnh
-
-Trong môi trường cloud hiện đại, việc giám sát hệ thống (monitoring) là yếu tố thiết yếu để đảm bảo:
-- **Availability:** Hệ thống luôn sẵn sàng phục vụ
-- **Performance:** Đáp ứng yêu cầu về tốc độ và throughput
-- **Security:** Phát hiện sớm các mối đe dọa bảo mật
-- **Cost Optimization:** Tối ưu chi phí vận hành
-
-**Telegraf** là một agent mã nguồn mở phổ biến để thu thập metrics từ:
-- Hệ điều hành (CPU, Memory, Disk, Network)
-- Databases (MySQL, PostgreSQL, MongoDB, etc.)
-- Application services (Apache, Nginx, Docker, etc.)
-- Custom applications qua plugins
+Với vai trò **Member 3 – Data Lakehouse & Athena Iceberg Engineer**, tôi phụ trách toàn bộ tầng **Medallion Lakehouse** trên chuẩn bảng mở **Apache Iceberg**: chuyển hóa dữ liệu từ **Bronze** → **Bronze Staging** → **Silver** (`order_events`, `orders`) → **Gold** (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`).
 
 ---
 
-## Use Case
+## 2. Quyết Định Kiến Trúc ADR 005: Tại Sao Chọn Athena v3 Serverless Iceberg Thay Cho Glue PySpark?
 
-### Mục tiêu bài lab
-
-Xây dựng hệ thống monitoring hoàn chỉnh với các thành phần:
-
-| Thành phần | AWS Service | Chức năng |
-|------------|-------------|-----------|
-| Agent | Telegraf (EC2) | Thu thập metrics |
-| Metrics Storage | CloudWatch Metrics | Lưu trữ time-series metrics |
-| Logs Storage | CloudWatch Logs | Lưu trữ logs |
-| Long-term Storage | S3 | Data lake cho phân tích dài hạn |
-| Alerting | SNS + CloudWatch Alarms | Gửi cảnh báo |
-| Visualization | CloudWatch Dashboard | Trực quan hóa dữ liệu |
+| Tiêu chí | AWS Glue 5.0 PySpark (Định kỳ) | Amazon Athena Engine v3 + Apache Iceberg (Đã chọn) |
+|----------|-------------------------------|----------------------------------------------------|
+| **Cơ chế tính phí** | Tính theo DPU-giờ (tối thiểu 2 DPUs + thời gian khởi động 2–3 phút) | Tính theo dữ liệu quét (`$5.00 / TB`), kết hợp Partition Pruning |
+| **Chi phí ước tính (30k đơn/ngày)** | `$30 – $60 / tháng` | **`< $2.00 / tháng`** (tiết kiệm > 90% chi phí compute) |
+| **Cold-start** | 2 – 3 phút mỗi lần bật cụm Spark | **0 giây** (Serverless SQL ngay lập tức) |
+| **Tương thích Local Dev** | Phải dựng cụm Spark cục bộ nặng nề | Dùng **Trino 435** trên Docker khớp cú pháp 100% với Athena v3 |
+| **Hỗ trợ ACID & Maintenance** | Hỗ trợ | Hỗ trợ đầy đủ `MERGE INTO`, `UPDATE`, `OPTIMIZE BIN_PACK`, `VACUUM` |
 
 ---
 
-## Lợi Ích Của Kiến Trúc
+## 3. Danh Sách Mã Nguồn Sở Hữu (Member 3)
 
-1. **Serverless-friendly:** Sử dụng CloudWatch (managed service), không cần quản lý server riêng cho monitoring
-2. **Scalable:** Tự động scale theo lượng metrics
-3. **Cost-effective:** Trả theo lượng dùng thực tế
-4. **Integrated:** Tích hợp sẵn với các dịch vụ AWS khác
-5. **Enterprise-ready:** Phù hợp với môi trường doanh nghiệp
-
----
-
-## So Sánh Các Phương Án
-
-| Tiêu chí | Prometheus + Grafana | Datadog | CloudWatch + Telegraf |
-|----------|---------------------|---------|----------------------|
-| Chi phí | Free (self-hosted) | $$ (per host) | $ (pay-per-use) |
-| AWS Native | ❌ | ⚠️ | ✅ |
-| Setup complexity | Cao | Thấp | Trung bình |
-| Custom dashboards | ✅ | ✅ | ⚠️ |
-| Alerting | ✅ | ✅ | ✅ |
-
----
-
-## References
-
-- [Telegraf Official Documentation](https://docs.influxdata.com/telegraf/)
-- [CloudWatch Metrics Documentation](https://docs.aws.amazon.com/cloudwatch/)
-- [AWS Well-Architected Framework - Operational Excellence](https://docs.aws.amazon.com/wellarchitected/)
+- **SQL DDL/DML/Maintenance (`sql/`):** `01_create_iceberg_tables.sql`, `02_merge_order_events.sql`, `03_merge_orders.sql`, `04_maintenance.sql`, `06_create_local_lakehouse.sql`, `07_refresh_gold_kpis.sql`, `09_refresh_shop_daily_kpis.sql`, `10_refresh_route_kpis.sql`.
+- **Runtime & Scripts:** `src/shared/trino_client.py`, `src/lambda/processor/bronze.py`, `scripts/init_lakehouse_local.py`, `scripts/project_bronze_to_staging.py`, `scripts/run_lakehouse_local.py`, `scripts/demo_lakehouse_dataset.py`, `scripts/validate_lakehouse.py`.
+- **Hạ tầng AWS CDK & Kiểm thử:** `cdk/stacks/analytics_stack.py`, `tests/test_lakehouse_projection.py`, `tests/test_analytics_stack.py`.

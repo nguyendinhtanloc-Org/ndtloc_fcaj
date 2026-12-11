@@ -1,76 +1,39 @@
 ---
-title: "Workshop Overview"
+title: "Architecture Overview & ADR 005"
+menuTitle: "Overview & ADR 005"
 date: 2024-10-01
 weight: 1
 chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-# Workshop Overview
+# Architecture Overview & ADR 005
 
-## Topic Introduction
+## 1. Context & Role of Module 03 (Data Lakehouse)
 
-**Monitoring & Observability System with Telegraf on AWS**
+In the **GHN Logistics Analytics Platform** ([aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/)), shipment telemetry introduces three key engineering challenges:
+- **Volume:** ~30,000 orders/day (~1,250 records/hour) with 60,000–90,000 concurrent open orders.
+- **Mutable Order Lifecycle:** Each order transitions 5–7 times, requiring **row-level ACID upserts (`MERGE INTO`)** rather than immutable raw Parquet appends.
+- **Out-of-Order & Clock Skew:** Delayed webhooks or replays beyond SQS FIFO's 5-minute deduplication window must never corrupt terminal states.
 
----
-
-## Background
-
-In modern cloud environments, system monitoring is essential to ensure:
-- **Availability:** Systems are always ready to serve
-- **Performance:** Meet speed and throughput requirements
-- **Security:** Early detection of security threats
-- **Cost Optimization:** Optimize operational costs
-
-**Telegraf** is a popular open-source agent for collecting metrics from:
-- Operating systems (CPU, Memory, Disk, Network)
-- Databases (MySQL, PostgreSQL, MongoDB, etc.)
-- Application services (Apache, Nginx, Docker, etc.)
-- Custom applications via plugins
+As **Member 3 – Data Lakehouse & Athena Iceberg Engineer**, I owned the **Apache Iceberg Medallion Lakehouse** converting data across **Bronze** → **Bronze Staging** → **Silver** (`order_events`, `orders`) → **Gold** (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`).
 
 ---
 
-## Use Case
+## 2. ADR 005: Amazon Athena v3 Serverless Iceberg over Scheduled Glue PySpark
 
-### Lab Objectives
-
-Build a complete monitoring system with components:
-
-| Component | AWS Service | Function |
-|------------|-------------|-----------|
-| Agent | Telegraf (EC2) | Collect metrics |
-| Metrics Storage | CloudWatch Metrics | Store time-series metrics |
-| Logs Storage | CloudWatch Logs | Store logs |
-| Long-term Storage | S3 | Data lake for long-term analysis |
-| Alerting | SNS + CloudWatch Alarms | Send alerts |
-| Visualization | CloudWatch Dashboard | Data visualization |
+| Criterion | Scheduled AWS Glue 5.0 PySpark | Amazon Athena Engine v3 + Apache Iceberg (Selected) |
+|-----------|--------------------------------|-----------------------------------------------------|
+| **Pricing Model** | Billed per DPU-hour (min 2 DPUs + 2–3 min startup overhead) | `$5.00 / TB` scanned with rolling Partition Pruning |
+| **Estimated Cost (30k orders/day)** | `$30 – $60 / month` | **`< $2.00 / month`** (> 90% compute cost savings) |
+| **Cold-Start Latency** | 2 – 3 minutes per job trigger | **Zero cold-start** (instant serverless SQL) |
+| **Local Dev Parity** | Heavy local Spark setup | **Trino 435** in Docker matching Athena v3 SQL dialect |
+| **ACID & Maintenance** | Supported | Native `MERGE INTO`, `UPDATE`, `OPTIMIZE BIN_PACK`, `VACUUM` |
 
 ---
 
-## Architecture Benefits
+## 3. Owned Codebase Artifacts (Member 3)
 
-1. **Serverless-friendly:** Uses CloudWatch (managed service), no need to manage dedicated servers
-2. **Scalable:** Auto-scales based on metrics volume
-3. **Cost-effective:** Pay-per-use pricing
-4. **Integrated:** Native integration with other AWS services
-5. **Enterprise-ready:** Suitable for enterprise environments
-
----
-
-## Solutions Comparison
-
-| Criteria | Prometheus + Grafana | Datadog | CloudWatch + Telegraf |
-|----------|---------------------|---------|----------------------|
-| Cost | Free (self-hosted) | $$ (per host) | $ (pay-per-use) |
-| AWS Native | ❌ | ⚠️ | ✅ |
-| Setup complexity | High | Low | Medium |
-| Custom dashboards | ✅ | ✅ | ⚠️ |
-| Alerting | ✅ | ✅ | ✅ |
-
----
-
-## References
-
-- [Telegraf Official Documentation](https://docs.influxdata.com/telegraf/)
-- [CloudWatch Metrics Documentation](https://docs.aws.amazon.com/cloudwatch/)
-- [AWS Well-Architected Framework - Operational Excellence](https://docs.aws.amazon.com/wellarchitected/)
+- **SQL DDL/DML/Maintenance (`sql/`):** `01_create_iceberg_tables.sql`, `02_merge_order_events.sql`, `03_merge_orders.sql`, `04_maintenance.sql`, `06_create_local_lakehouse.sql`, `07_refresh_gold_kpis.sql`, `09_refresh_shop_daily_kpis.sql`, `10_refresh_route_kpis.sql`.
+- **Runtime & Scripts:** `src/shared/trino_client.py`, `src/lambda/processor/bronze.py`, `scripts/init_lakehouse_local.py`, `scripts/project_bronze_to_staging.py`, `scripts/run_lakehouse_local.py`, `scripts/demo_lakehouse_dataset.py`, `scripts/validate_lakehouse.py`.
+- **AWS CDK & Tests:** `cdk/stacks/analytics_stack.py`, `tests/test_lakehouse_projection.py`, `tests/test_analytics_stack.py`.

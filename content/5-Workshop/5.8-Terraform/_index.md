@@ -1,120 +1,45 @@
 ---
-title: "Terraform Infrastructure"
+title: "AWS CDK (Python) & Step Functions (AnalyticsStack)"
+menuTitle: "AWS CDK & Step Functions"
 date: 2024-10-01
 weight: 8
 chapter: false
 pre: " <b> 5.8. </b> "
 ---
 
-# Terraform Infrastructure as Code
+# AWS CDK (Python) & Step Functions (`AnalyticsStack`)
 
-## Overview
-
-Instead of provisioning resources manually in the AWS Console, we use **Terraform (Infrastructure as Code - IaC)** to automate 100% of the IAM Role, Instance Profile, EC2 Instance, S3 Data Lake, CloudWatch Alarms, and SNS Topic deployment. This guarantees consistent environments and clean one-command teardown via `terraform destroy`.
+> **Current Status:** All 5 AWS CDK stacks (`BaseStack`, `IngestionStack`, `ProcessingStack`, `AnalyticsStack`, `MonitoringStack`) are complete, pass CloudFormation template assertion tests (`tests/test_analytics_stack.py`) and `cdk synth`, and are currently being deployed to AWS Staging.
 
 ---
 
-## Install Terraform
+## 1. Inside `cdk/stacks/analytics_stack.py` (Member 3 Ownership)
+
+`AnalyticsStack` provisions the entire Serverless Lakehouse stack as code:
+1. **AWS Glue Data Catalog:** Registers `ghn_analytics` (Silver/Gold Iceberg) and `bronze_staging`.
+2. **Amazon Athena Engine v3 Workgroup (`ghn-analytics`):**
+   - Enforces `enforce_work_group_configuration = True` and `publish_cloud_watch_metrics_enabled = True`.
+   - Applies a hard cost guardrail: **`bytes_scanned_cutoff_per_query = 10 GB`**.
+   - Automatically converts local Trino SQL to Athena v3 dialect and injects rolling partition pruning (`created_date >= current_date - INTERVAL '14' DAY`) via `_load_athena_sql()`.
+3. **Two Non-Overlapping AWS Step Functions State Machines:**
+   - **`LakehouseCurationStateMachine`:** Triggered hourly (`:15`) by EventBridge to run `BronzeProjector Lambda` → `MERGE order_events` → `MERGE orders` → `Refresh Gold KPIs`.
+   - **`LakehouseMaintenanceStateMachine`:** Triggered daily at `02:00 AM ICT` (`19:00 UTC`) to execute buffer pruning → `OPTIMIZE BIN_PACK` → `VACUUM`.
+
+---
+
+## 2. Build, Synthesize & Deploy Commands
 
 ```bash
-# macOS
-brew install terraform
+# Validate environment variables and package Lambda artifacts
+python3 scripts/validate_env.py
+python3 scripts/build_lambdas.py
 
-# Linux
-wget https://releases.hashicorp.com/terraform/1.6.0/terraform_1.6.0_linux_amd64.zip
-unzip terraform_1.6.0_linux_amd64.zip
-sudo mv terraform /usr/local/bin/
-```
+# Synthesize CloudFormation templates from Python CDK
+cdk synth --app "python cdk/app.py" --quiet
 
----
+# Run CDK template assertions for AnalyticsStack
+pytest tests/test_analytics_stack.py -v
 
-## Project Structure
-
-```
-terraform/
-├── main.tf
-├── variables.tf
-├── outputs.tf
-└── terraform.tfvars
-```
-
----
-
-## main.tf
-
-```hcl
-# AWS Provider
-provider "aws" {
-  region = "ap-southeast-1"
-}
-
-# IAM Role
-resource "aws_iam_role" "telegraf_role" {
-  name = "telegraf-ec2-role"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Action = "sts:AssumeRole"
-      Effect = "Allow"
-      Principal = {
-        Service = "ec2.amazonaws.com"
-      }
-    }]
-  })
-}
-
-# IAM Policy Attachment
-resource "aws_iam_role_policy_attachment" "cloudwatch_policy" {
-  role       = aws_iam_role.telegraf_role.name
-  policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
-}
-
-# EC2 Instance
-resource "aws_instance" "telegraf" {
-  ami           = "ami-0abcdef1234567890"
-  instance_type = "t2.micro"
-  key_name      = var.key_name
-
-  iam_instance_profile = aws_iam_instance_profile.telegraf.name
-
-  tags = {
-    Name = "telegraf-server"
-  }
-}
-```
-
----
-
-## variables.tf
-
-```hcl
-variable "key_name" {
-  description = "SSH key pair name"
-  type        = string
-}
-
-variable "ami_id" {
-  description = "AMI ID for EC2"
-  type        = string
-  default     = "ami-0abcdef1234567890"
-}
-```
-
----
-
-## Deploy Infrastructure
-
-```bash
-terraform init
-terraform plan
-terraform apply
-```
-
----
-
-## Cleanup
-
-```bash
-terraform destroy
+# Deploy all stacks to AWS Staging
+cdk deploy --all --app "python cdk/app.py"
 ```

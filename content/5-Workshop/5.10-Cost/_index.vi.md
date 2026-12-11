@@ -1,90 +1,33 @@
 ---
-title: "Cost Estimation"
+title: "Ước Tính Chi Phí Hệ Thống (~$40/tháng)"
+menuTitle: "Chi Phí (~$40/tháng)"
 date: 2024-10-01
 weight: 10
 chapter: false
 pre: " <b> 5.10. </b> "
 ---
 
-# Ước Tính Chi Phí
+# Ước Tính Chi Phí Hệ Thống (`ap-southeast-1`)
 
-## Tổng Quan
+## 1. Bảng Chi Phí Dự Kiến Hàng Tháng (Tải 30.000 Đơn/Ngày)
 
-Phần này phân tích chi tiết chi phí ước tính hàng tháng cho toàn bộ hệ thống **Monitoring & Observability với Telegraf trên AWS** tại region `ap-southeast-1 (Singapore)`, đồng thời đưa ra các giải pháp tối ưu chi phí theo chuẩn **AWS Well-Architected Framework (Cost Optimization Pillar)**.
-
----
-
-## Chi Phí Các Dịch Vụ
-
-### 1. EC2 Instance (t2.micro)
-
-| Item | Specification | Cost |
-|------|-------------|------|
-| Instance | t2.micro, 750h/month (Free Tier) | $0.00 |
-| Storage | 8GB EBS gp3 | ~$0.80/month |
-
-### 2. CloudWatch Metrics
-
-| Metric Type | Free Tier | Beyond Free |
-|-------------|-----------|------------|
-| Metrics | 10/month | $0.30 per metric |
-| Dashboards | 3 | $3.00 per dashboard |
-| Alarms | 10 | $0.10 per alarm |
-
-### 3. CloudWatch Logs
-
-| Item | Cost |
-|------|------|
-| Ingestion | $0.03 per GB |
-| Storage | $0.03 per GB |
-| Analytics | $0.007 per GB scanned |
-
-### 4. SNS
-
-| Item | Cost |
-|------|------|
-| Publish | $0.50 per million |
-| Email | Free tier: 1M emails/month |
-
-### 5. S3
-
-| Storage | Cost |
-|---------|------|
-| Standard | $0.023 per GB |
+| Dịch vụ AWS | Quy cách & Tải dự kiến | Chi phí / tháng (USD) |
+|-------------|------------------------|-----------------------|
+| **API Gateway + Lambda** | Webhook Receiver (~100k req/tháng) + Processor + Reconciler | ~$1.20 |
+| **SQS FIFO + DLQ** | Hàng đợi đảm bảo thứ tự theo `order_code` | ~$0.40 |
+| **Amazon S3** | 10 GB Raw (chuyển Glacier sau 30 ngày) + 20 GB Silver/Gold Iceberg | ~$1.20 |
+| **Amazon DynamoDB** | On-demand (~1 triệu write + 2 triệu read/tháng) | ~$2.50 |
+| **Amazon Athena v3 Serverless (Lakehouse)** | `MERGE INTO` 24 lần/ngày (~50 MB scan/lần) + truy vấn BI | **~$1.50** |
+| **Amazon QuickSight** | 1 Author + Reader sessions | ~$29.00 |
+| **KMS, CloudWatch, Secrets Manager** | Key rotation, log retention 14 ngày, AWS Budgets alert | ~$4.50 |
+| **Tổng cộng** | **Toàn bộ nền tảng End-to-End có Dashboard BI** | **~$40.30 / tháng** |
 
 ---
 
-## Tổng Hợp Chi Phí Ước Tính
+## 2. Năm Kỹ Thuật Tối Ưu Chi Phí Đã Áp Dụng
 
-| Service | Monthly Cost (USD) |
-|---------|------------------|
-| EC2 (t2.micro) | $0.00 - $0.80 |
-| CloudWatch Metrics | $0.00 - $5.00 |
-| CloudWatch Logs | $0.50 - $2.00 |
-| SNS | $0.00 |
-| S3 | $0.50 - $2.00 |
-| **Total** | **$1.00 - $10.00/month** |
-
----
-
-## AWS Pricing Calculator
-
-Truy cập công cụ ước tính chi phí chính thức của AWS tại: [https://calculator.aws/](https://calculator.aws/) để tùy chỉnh số lượng EC2 instances và số lượng custom metrics theo quy mô hệ thống thực tế.
-
----
-
-## Tối Ưu Chi Phí
-
-1. **Sử dụng Free Tier** - t2.micro 750h/month miễn phí
-2. **Giảm collection interval** - 60s thay vì 10s
-3. **S3 Lifecycle** - Chuyển data cũ sang Glacier sau 30 ngày
-4. **Xóa resources sau lab** - Tắt EC2 khi không sử dụng
-5. **CloudWatch Logs retention** - Set 7 ngày thay vì không giới hạn
-
----
-
-## References
-
-- [AWS Pricing Calculator](https://calculator.aws/)
-- [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/)
-- [EC2 Pricing](https://aws.amazon.com/ec2/pricing/)
+1. **Athena v3 Serverless thay Glue PySpark (ADR 005):** Giảm chi phí compute tầng Lakehouse từ `$30–$60/tháng` xuống **~$1.50/tháng** (tiết kiệm > 90%).
+2. **Rolling Partition Pruning (`14 ngày`) & Workgroup Cutoff (`10 GB`):** Đảm bảo mỗi lần `MERGE INTO` chỉ quét dữ liệu trong cửa sổ 14 ngày (~50 MB) và chặn truy vấn quét nhầm toàn bộ bảng.
+3. **Không dùng NAT Gateway hay Firehose:** Thiết kế Serverless hoàn toàn, triển khai không tốn phí cố định theo giờ của NAT Gateway (`~$32/tháng`).
+4. **S3 Lifecycle Policy:** Chuyển `S3 Raw` sang Glacier sau 30 ngày và tự động xóa sau 365 ngày; cắt buffer `bronze_staging` sau 7 ngày.
+5. **AWS Budgets Alert ở ngưỡng 80%:** Bảo vệ hoàn toàn hạn mức `$200` credit cho 3 tháng thực tập.

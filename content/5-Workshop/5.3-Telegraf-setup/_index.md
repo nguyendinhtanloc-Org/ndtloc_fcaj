@@ -1,86 +1,46 @@
 ---
-title: "Telegraf Setup"
+title: "Lakehouse Initialization & Apache Iceberg DDL"
+menuTitle: "Iceberg DDL & Catalog"
 date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-# Telegraf Agent Installation
+# Lakehouse Initialization & Apache Iceberg Table DDL
 
-## Overview
+## 1. Medallion Table Architecture
 
-In this step, we launch an **Amazon EC2** instance attached to our **IAM Role (`Telegraf-EC2-Role`)**, connect via SSH or Session Manager, and install the **Telegraf Agent** from the official InfluxData repository to collect OS-level metrics (CPU, Memory, Disk, Network).
+The Lakehouse defines two schemas (`bronze_staging` and `ghn_analytics`) partitioned by `days(created_date)` and bucketed by `bucket(order_code, 16)` to maximize Partition Pruning in Athena v3 and Trino:
 
----
-
-## 1. Create EC2 Instance
-
-### Select AMI:
-- **Amazon Linux 2023** (recommended)
-- Or Ubuntu 22.04 LTS
-
-### Create via AWS CLI:
-```bash
-aws ec2 run-instances \
-    --image-id ami-0abcdef1234567890 \
-    --instance-type t2.micro \
-    --key-name your-key-pair \
-    --security-group-ids sg-0123456789abcdef0 \
-    --iam-instance-profile Name=Telegraf-EC2-Profile \
-    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=telegraf-server}]'
-```
+| Schema & Table | Layer | Purpose & Partitioning Strategy |
+|----------------|-------|----------------------------------|
+| `bronze_staging.ghn_events` | Bronze Metadata | Immutable event metadata with trailing `raw_uri` pointing to the raw JSON payload |
+| `bronze_staging.normalized_orders` | Bronze Staging | Flattened, strongly typed records (`timestamp`, `date`, `decimal`) enriched with `delivery_attempt`, `phase_rank`, `lead_time_hours` |
+| `bronze_staging.quarantine_records` | Quarantine | Isolates malformed/invalid rows with `failed_rules`, `error_detail`, and `raw_uri` |
+| `ghn_analytics.order_events` | Silver (Audit Log) | Append-only transition history unique on `(order_code, status, updated_at, created_date)` |
+| `ghn_analytics.orders` | Silver (Current State) | Exactly 1 authoritative current-state row per `(order_code, created_date)` |
+| `ghn_analytics.delivery_kpis` | Gold (KPI) | Daily operational KPIs (`total_orders`, `delivered_orders`, `returned_orders`, `avg_lead_time_hours`, `total_cod_amount`), zero PII |
+| `ghn_analytics.dim_shops / dim_provinces / dim_services` | Star Schema | Dimension tables synced idempotently via `scripts/sync_dimensions.py` |
 
 ---
 
-## 2. Install Telegraf
+## 2. Automated Initialization via `init_lakehouse_local.py`
 
-### On Amazon Linux / RHEL:
-```bash
-cat << EOF | sudo tee /etc/yum.repos.d/influxdata.repo
-[influxdata]
-name = InfluxData
-baseurl = https://repos.influxdata.com/rhel/\$releasever/\$basearch/stable
-enabled = 1
-gpgcheck = 1
-gpgkey = https://repos.influxdata.com/influxdata-archive.key
-EOF
-sudo yum install telegraf -y
-```
-
----
-
-## 3. Configure Telegraf
-
-```toml
-[agent]
-  interval = "60s"
-
-[[outputs.cloudwatch]]
-  region = "ap-southeast-1"
-  namespace = "Telegraf"
-
-[[inputs.cpu]]
-  percpu = true
-  totalcpu = true
-
-[[inputs.mem]]
-[[inputs.disk]]
-[[inputs.net]]
-```
-
----
-
-## 4. Start Telegraf
+Run the idempotent local initializer (executes `sql/06_create_local_lakehouse.sql` via `src/shared/trino_client.py` and applies safe schema migrations):
 
 ```bash
-sudo systemctl enable telegraf
-sudo systemctl start telegraf
-sudo systemctl status telegraf
+python3 scripts/init_lakehouse_local.py
+python3 scripts/sync_dimensions.py --target local
 ```
 
----
-
-## References
-
-- [Telegraf Installation](https://docs.influxdata.com/telegraf/latest/install/)
+**Expected output:**
+```text
+[PASS] Local Iceberg schemas and tables initialized
+  bronze_staging.ghn_events
+  bronze_staging.normalized_orders
+  bronze_staging.quarantine_records
+  ghn_analytics.delivery_kpis
+  ghn_analytics.order_events
+  ghn_analytics.orders
+```

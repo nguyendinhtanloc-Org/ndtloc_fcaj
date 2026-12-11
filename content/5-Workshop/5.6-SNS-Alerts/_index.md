@@ -1,64 +1,52 @@
 ---
-title: "SNS Alerts"
+title: "Gold KPIs & Iceberg Maintenance (OPTIMIZE / VACUUM)"
+menuTitle: "Gold KPIs & Maintenance"
 date: 2024-10-01
 weight: 6
 chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-# SNS Alerts Configuration
+# Gold Layer KPIs & Iceberg Table Maintenance (`OPTIMIZE` / `VACUUM`)
 
-## Overview
+## 1. Zero-PII Gold Layer Aggregation
 
-In this section, we configure proactive threshold alerting by integrating **Amazon CloudWatch Alarms** with **Amazon Simple Notification Service (Amazon SNS)**. Whenever an OS metric collected by Telegraf (such as CPU or Memory utilization) exceeds the defined threshold (e.g., > 80% across 2 consecutive evaluation periods), SNS automatically dispatches an email alert to the administrator.
+Atomic SQL `MERGE INTO` statements (`sql/07_refresh_gold_kpis.sql`, `sql/09_refresh_shop_daily_kpis.sql`, `sql/10_refresh_route_kpis.sql`) compute three BI-ready Gold tables:
+- `ghn_analytics.delivery_kpis`: Daily totals, delivered/returned/failed counts, **FADR** (First-Attempt Delivery Rate), **Return Rate**, **Avg Lead Time (hours)**, total COD, and shipping fees.
+- `ghn_analytics.shop_daily_kpis`: Per-shop operational leaderboard metrics.
+- `ghn_analytics.route_kpis`: Province-to-province route heatmap and SLA attainment metrics.
 
----
-
-## Create SNS Topic
-
+### Run Silver + Gold Curation Locally
 ```bash
-aws sns create-topic --name telegraf-alerts --region ap-southeast-1
+python3 scripts/run_lakehouse_local.py --date $(date -u +%F) --gold
 ```
 
 ---
 
-## Subscribe Email
+## 2. Daily Iceberg Maintenance (`sql/04_maintenance.sql`)
 
-```bash
-aws sns subscribe \
-    --topic-arn arn:aws:sns:ap-southeast-1:123456789012:telegraf-alerts \
-    --protocol email \
-    --notification-endpoint your-email@example.com
+Hourly `MERGE` micro-batches accumulate small Parquet files and historical snapshots. Scheduled maintenance runs daily at **02:00 AM ICT** in a non-overlapping window to avoid **Iceberg Optimistic Concurrency Control (OCC)** commit conflicts:
+
+```sql
+-- 1. Prune rolling Staging (> 7 days) and Quarantine (> 30 days) buffers
+DELETE FROM bronze_staging.normalized_orders
+WHERE ingest_time < current_timestamp - INTERVAL '7' DAY;
+
+DELETE FROM bronze_staging.quarantine_records
+WHERE ingest_time < current_timestamp - INTERVAL '30' DAY;
+
+-- 2. Compact small Parquet files (Bin-pack)
+OPTIMIZE ghn_analytics.orders REWRITE DATA USING BIN_PACK;
+OPTIMIZE ghn_analytics.order_events REWRITE DATA USING BIN_PACK;
+OPTIMIZE ghn_analytics.delivery_kpis REWRITE DATA USING BIN_PACK;
+
+-- 3. Expire snapshots older than 7 days
+VACUUM ghn_analytics.orders;
+VACUUM ghn_analytics.order_events;
+VACUUM ghn_analytics.delivery_kpis;
 ```
 
----
-
-## Create CloudWatch Alarm with SNS
-
+Local Trino equivalent:
 ```bash
-aws cloudwatch put-metric-alarm \
-    --alarm-name "High-CPU-Alarm" \
-    --alarm-description "Alert when CPU > 80%" \
-    --metric-name "cpu_usage" \
-    --namespace "Telegraf" \
-    --statistic "Average" \
-    --period 300 \
-    --threshold 80 \
-    --comparison-operator "GreaterThanThreshold" \
-    --evaluation-periods 2 \
-    --alarm-actions arn:aws:sns:ap-southeast-1:123456789012:telegraf-alerts
-```
-
----
-
-## Test Alarm
-
-After confirming the email subscription in your inbox, manually trigger the alarm state via AWS CLI to verify end-to-end SNS email delivery:
-
-```bash
-aws cloudwatch set-alarm-state \
-    --alarm-name "High-CPU-Alarm" \
-    --state-value ALARM \
-    --state-reason "Testing SNS email alert notification" \
-    --region ap-southeast-1
+python3 scripts/run_lakehouse_local.py --maintain --retention 7d
 ```

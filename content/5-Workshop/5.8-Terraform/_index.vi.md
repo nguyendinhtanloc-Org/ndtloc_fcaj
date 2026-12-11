@@ -1,120 +1,45 @@
 ---
-title: "Terraform Infrastructure"
+title: "Hạ Tầng AWS CDK (Python) & Step Functions (AnalyticsStack)"
+menuTitle: "AWS CDK & Step Functions"
 date: 2024-10-01
 weight: 8
 chapter: false
 pre: " <b> 5.8. </b> "
 ---
 
-# Terraform Infrastructure as Code
+# Hạ Tầng AWS CDK (Python) & Step Functions (`AnalyticsStack`)
 
-## Tổng Quan
-
-Thay vì khởi tạo thủ công từng dịch vụ trên AWS Console, chúng ta sử dụng **Terraform (Infrastructure as Code - IaC)** để tự động hóa 100% quy trình triển khai IAM Role, Instance Profile, EC2 Instance, S3 Data Lake, CloudWatch Alarms và SNS Topic. Điều này giúp môi trường luôn đồng nhất và dễ dàng thu hồi sạch tài nguyên bằng một lệnh `terraform destroy`.
+> **Trạng thái hiện tại:** Toàn bộ 5 CDK Stack (`BaseStack`, `IngestionStack`, `ProcessingStack`, `AnalyticsStack`, `MonitoringStack`) đã hoàn thiện mã nguồn Python, vượt qua bộ kiểm thử template assertion (`tests/test_analytics_stack.py`) và `cdk synth`, hiện đang trong quá trình deploy lên môi trường AWS Staging.
 
 ---
 
-## Cài Đặt Terraform
+## 1. Cấu Trúc `cdk/stacks/analytics_stack.py` (Member 3 Sở Hữu)
+
+`AnalyticsStack` khai báo tự động toàn bộ hạ tầng Lakehouse trên AWS:
+1. **AWS Glue Data Catalog:** Khai báo 2 database `ghn_analytics` (Silver/Gold Iceberg) và `bronze_staging`.
+2. **Amazon Athena Engine v3 Workgroup (`ghn-analytics`):**
+   - Bật `enforce_work_group_configuration = True` và `publish_cloud_watch_metrics_enabled = True`.
+   - Giới hạn cứng chi phí quét **`bytes_scanned_cutoff_per_query = 10 GB`** chống query lỗi quét toàn bộ dữ liệu.
+   - Tự động chuyển đổi câu lệnh SQL từ cú pháp Trino local sang Athena v3 và tiêm cửa sổ Partition Pruning `created_date >= current_date - INTERVAL '14' DAY` qua hàm `_load_athena_sql()`.
+3. **Hai AWS Step Functions State Machines tách biệt khung giờ:**
+   - **`LakehouseCurationStateMachine`:** Chạy mỗi giờ (EventBridge phút `:15`), điều phối tuần tự: `BronzeProjector Lambda` → `MERGE order_events` → `MERGE orders` → `Refresh Gold KPIs`.
+   - **`LakehouseMaintenanceStateMachine`:** Chạy hằng ngày lúc `02:00 AM ICT` (`19:00 UTC`), thực thi `DELETE` buffer cũ → `OPTIMIZE BIN_PACK` → `VACUUM`.
+
+---
+
+## 2. Lệnh Đóng Gói, Kiểm Chứng & Triển Khai AWS CDK
 
 ```bash
-# macOS
-brew install terraform
+# Kiểm tra biến môi trường và đóng gói Lambda
+python3 scripts/validate_env.py
+python3 scripts/build_lambdas.py
 
-# Linux
-wget https://releases.hashicorp.com/terraform/1.6.0/terraform_1.6.0_linux_amd64.zip
-unzip terraform_1.6.0_linux_amd64.zip
-sudo mv terraform /usr/local/bin/
-```
+# Tổng hợp CloudFormation templates từ Python CDK
+cdk synth --app "python cdk/app.py" --quiet
 
----
+# Chạy unit test kiểm chứng cấu hình AnalyticsStack (Workgroup, Step Functions, EventBridge)
+pytest tests/test_analytics_stack.py -v
 
-## Cấu Trúc Project
-
-```
-terraform/
-├── main.tf
-├── variables.tf
-├── outputs.tf
-└── terraform.tfvars
-```
-
----
-
-## main.tf
-
-```hcl
-# AWS Provider
-provider "aws" {
-  region = "ap-southeast-1"
-}
-
-# IAM Role
-resource "aws_iam_role" "telegraf_role" {
-  name = "telegraf-ec2-role"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Action = "sts:AssumeRole"
-      Effect = "Allow"
-      Principal = {
-        Service = "ec2.amazonaws.com"
-      }
-    }]
-  })
-}
-
-# IAM Policy Attachment
-resource "aws_iam_role_policy_attachment" "cloudwatch_policy" {
-  role       = aws_iam_role.telegraf_role.name
-  policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
-}
-
-# EC2 Instance
-resource "aws_instance" "telegraf" {
-  ami           = "ami-0abcdef1234567890"
-  instance_type = "t2.micro"
-  key_name      = var.key_name
-
-  iam_instance_profile = aws_iam_instance_profile.telegraf.name
-
-  tags = {
-    Name = "telegraf-server"
-  }
-}
-```
-
----
-
-## variables.tf
-
-```hcl
-variable "key_name" {
-  description = "SSH key pair name"
-  type        = string
-}
-
-variable "ami_id" {
-  description = "AMI ID for EC2"
-  type        = string
-  default     = "ami-0abcdef1234567890"
-}
-```
-
----
-
-## Deploy Infrastructure
-
-```bash
-terraform init
-terraform plan
-terraform apply
-```
-
----
-
-## Cleanup
-
-```bash
-terraform destroy
+# Triển khai toàn bộ stack lên AWS (khi deploy chính thức)
+cdk deploy --all --app "python cdk/app.py"
 ```

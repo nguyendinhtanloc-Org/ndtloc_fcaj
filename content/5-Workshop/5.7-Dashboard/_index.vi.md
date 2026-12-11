@@ -1,97 +1,38 @@
 ---
-title: "Dashboard"
+title: "Masking View (Luật 91/2025) & QuickSight BI"
+menuTitle: "Masking View & BI KPIs"
 date: 2024-10-01
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-# CloudWatch Dashboard
+# Masking View (Luật 91/2025/QH15) & QuickSight BI Dashboard
 
-## Tổng Quan
+## 1. Che Mờ Dữ Liệu Cá Nhân (PII Masking View)
 
-Trong phần này, chúng ta sẽ xây dựng **Amazon CloudWatch Dashboard** để trực quan hóa tập trung theo thời gian thực toàn bộ các chỉ số hiệu năng hệ thống (CPU, Memory, Disk, Network) do Telegraf Agent thu thập từ máy chủ EC2.
+Để tuân thủ **Luật Bảo vệ Dữ liệu Cá nhân 91/2025/QH15** (Module 04 phối hợp cùng tầng Lakehouse của Module 03), nhóm Analyst / BI không được phép truy vấn trực tiếp bảng gốc `ghn_analytics.orders` mà chỉ truy vấn qua:
+- Các bảng **Gold** (0 cột PII): `delivery_kpis`, `shop_daily_kpis`, `route_kpis`.
+- View che mờ **`ghn_analytics.orders_masked`** (`sql/05_create_masked_views.sql`):
+  - `to_phone` → `090*****89`
+  - `to_name` → `N***`
+  - Giữ nguyên chuỗi `'REDACTED'` đối với các đơn đã thực thi quyền được xóa (`scripts/redact_order.py --apply`).
 
 ---
 
-## Tạo Dashboard
+## 2. Bộ 7 KPI Phân Tích Trên Amazon QuickSight (`quicksight/kpi_queries.sql`)
 
-### AWS Console:
-1. CloudWatch Console → Dashboards → Create dashboard
-2. Đặt tên: `telegraf-monitoring`
-3. Thêm widgets: Line, Number, Gauge
+Kết nối **Amazon Athena v3 Workgroup (`ghn-analytics`)** tới **Amazon QuickSight** để hiển thị 7 nhóm KPI chính:
+1. **First-Attempt Delivery Rate (FADR %)**
+2. **Return Rate (%)** theo cohort 7–10 ngày
+3. **On-Time Delivery Rate (OTDR / SLA %)**
+4. **Pick-to-Delivery Lead Time (giờ)**
+5. **Shop Leaderboard** (hiệu suất giao hàng theo từng Shop)
+6. **Route Heatmap** (tỷ lệ giao thành công và cước phí theo tuyến tỉnh)
+7. **Tổng doanh thu cước phí & COD** theo ngày
 
-### AWS CLI:
+### Kiểm chứng tự động 7 KPI & Quét 0 rò rỉ PII
 ```bash
-aws cloudwatch put-dashboard \
-    --dashboard-name telegraf-monitoring \
-    --dashboard-body '{
-        "widgets": [
-            {
-                "type": "metric",
-                "properties": {
-                    "metrics": [["Telegraf", "cpu_usage", "InstanceId", "i-1234567890"]],
-                    "period": 300,
-                    "stat": "Average",
-                    "region": "ap-southeast-1",
-                    "title": "CPU Usage"
-                }
-            }
-        ]
-    }'
-```
-
----
-
-## Widget Types
-
-| Type | Use Case |
-|------|----------|
-| Line | Trends over time |
-| Stacked Area | Multiple metrics comparison |
-| Number | Current value display |
-| Gauge | Percentage/ratio display |
-
----
-
-## Dashboard JSON Template
-
-```json
-{
-  "widgets": [
-    {
-      "type": "metric",
-      "x": 0,
-      "y": 0,
-      "width": 12,
-      "height": 6,
-      "properties": {
-        "metrics": [
-          [ "Telegraf", "cpu_usage_active", "cpu", "cpu-total" ]
-        ],
-        "period": 60,
-        "stat": "Average",
-        "region": "ap-southeast-1",
-        "title": "EC2 CPU Usage (%)"
-      }
-    },
-    {
-      "type": "metric",
-      "x": 12,
-      "y": 0,
-      "width": 12,
-      "height": 6,
-      "properties": {
-        "metrics": [
-          [ "Telegraf", "mem_used_percent" ],
-          [ "Telegraf", "disk_used_percent" ]
-        ],
-        "period": 60,
-        "stat": "Average",
-        "region": "ap-southeast-1",
-        "title": "Memory & Disk Utilization (%)"
-      }
-    }
-  ]
-}
+python3 scripts/verify_bi_kpis.py
+python3 scripts/scan_pii.py
 ```
