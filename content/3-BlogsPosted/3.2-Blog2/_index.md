@@ -13,6 +13,9 @@ pre: " <b> 3.2. </b> "
 - **Published Date:** 11/11/2026 (Week 6)
 - **AWS Community Post Link:** [https://www.facebook.com/share/p/1MEdvLQcVQ/](https://www.facebook.com/share/p/1MEdvLQcVQ/)
 
+![Blog 2 Screenshot - AWS Glue vs AWS Lambda](/images/blogs/blog2-glue-vs-lambda.png)
+*Published post "AWS Glue vs AWS Lambda" on AWS Study Group Community*
+
 ---
 
 If you are trying to decide between **AWS Glue** and **AWS Lambda** for your data processing workloads, this post is for you. Let's compare both services in a clear, practical way so you can choose the right tool for your architecture.

@@ -13,6 +13,9 @@ pre: " <b> 3.3. </b> "
 - **Published Date:** 26/11/2026 (Week 9)
 - **AWS Community Post Link:** [https://www.facebook.com/share/p/1K4y4j7XvK/](https://www.facebook.com/share/p/1K4y4j7XvK/)
 
+![Blog 3 Screenshot - AWS Glue Bookmarks](/images/blogs/blog3-glue-bookmarks.png)
+*Published post "AWS Glue Bookmarks" on AWS Study Group Community*
+
 ---
 
 If you run daily AWS Glue jobs and notice that your job keeps reprocessing all historical data on every single run, this post is for you. **AWS Glue Job Bookmarks** can help solve that exact problem.

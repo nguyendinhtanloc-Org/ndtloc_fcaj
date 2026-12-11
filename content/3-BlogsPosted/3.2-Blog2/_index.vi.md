@@ -13,6 +13,9 @@ pre: " <b> 3.2. </b> "
 - **Ngày đăng:** 11/11/2026 (Tuần 6)
 - **Link bài viết trên Cộng đồng AWS:** [https://www.facebook.com/share/p/1MEdvLQcVQ/](https://www.facebook.com/share/p/1MEdvLQcVQ/)
 
+![Ảnh minh chứng bài đăng Blog 2 - AWS Glue vs AWS Lambda](/images/blogs/blog2-glue-vs-lambda.png)
+*Ảnh chụp bài đăng "AWS Glue vs AWS Lambda - Chọn cái nào cho công việc ETL của bạn?" trên cộng đồng AWS Study Group*
+
 ---
 
 Bạn đang phân vân giữa **AWS Glue** và **AWS Lambda** khi cần xử lý data, thì bài này dành cho bạn. Mình sẽ so sánh cả hai theo cách dễ hiểu nhất để bạn có thể chọn được công cụ phù hợp.

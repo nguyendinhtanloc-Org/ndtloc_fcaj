@@ -13,6 +13,9 @@ pre: " <b> 3.1. </b> "
 - **Published Date:** 28/10/2026 (Week 4)
 - **AWS Community Post Link:** [https://www.facebook.com/share/p/1CkAXpZ1RC/](https://www.facebook.com/share/p/1CkAXpZ1RC/)
 
+![Blog 1 Screenshot - AWS Glue ETL for Beginners](/images/blogs/blog1-aws-glue-etl.png)
+*Published post "AWS Glue - ETL for Beginners" on AWS Study Group Community*
+
 ---
 
 ## Are You Currently Facing Any of These Challenges?

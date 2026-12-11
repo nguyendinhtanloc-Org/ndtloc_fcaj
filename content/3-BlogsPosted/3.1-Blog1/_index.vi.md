@@ -13,6 +13,9 @@ pre: " <b> 3.1. </b> "
 - **Ngày đăng:** 28/10/2026 (Tuần 4)
 - **Link bài viết trên Cộng đồng AWS:** [https://www.facebook.com/share/p/1CkAXpZ1RC/](https://www.facebook.com/share/p/1CkAXpZ1RC/)
 
+![Ảnh minh chứng bài đăng Blog 1 - AWS Glue ETL](/images/blogs/blog1-aws-glue-etl.png)
+*Ảnh chụp bài đăng "AWS Glue - ETL dành cho người mới bắt đầu" trên cộng đồng AWS Study Group*
+
 ---
 
 ## Hiện tại bạn có đang gặp những vấn đề này không?

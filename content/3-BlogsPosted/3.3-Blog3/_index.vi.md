@@ -13,6 +13,9 @@ pre: " <b> 3.3. </b> "
 - **Ngày đăng:** 26/11/2026 (Tuần 9)
 - **Link bài viết trên Cộng đồng AWS:** [https://www.facebook.com/share/p/1K4y4j7XvK/](https://www.facebook.com/share/p/1K4y4j7XvK/)
 
+![Ảnh minh chứng bài đăng Blog 3 - AWS Glue Bookmarks](/images/blogs/blog3-glue-bookmarks.png)
+*Ảnh chụp bài đăng "AWS Glue Bookmarks - Cách xử lý data tăng dần mà không tốn thêm chi phí" trên cộng đồng AWS Study Group*
+
 ---
 
 Nếu bạn đang dùng Glue để xử lý data mỗi ngày và nhận ra rằng job cứ phải xử lý lại toàn bộ data cũ mỗi lần chạy, thì bài này dành cho bạn. **AWS Glue Job Bookmarks** có thể giúp giải quyết vấn đề đó.
