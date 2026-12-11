@@ -354,6 +354,9 @@ a:hover {
    ========================================================================== */
 
 #top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: #f8fafc !important;
   border-bottom: 1px solid #e5e7eb;
   border-radius: 6px;

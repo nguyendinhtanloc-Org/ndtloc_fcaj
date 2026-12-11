@@ -20,6 +20,7 @@ home = [ "HTML", "RSS", "JSON"]
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false
+  disableAssetsBusting = true
 
   # Student info
   studentName = "Nguyễn Đình Tấn Lộc"
