@@ -28,10 +28,10 @@ Website báo cáo tổng kết kỳ thực tập 3 tháng (**01/10/2026 – 23/1
 | Phần | Thư mục | Mô tả nội dung | Trạng thái |
 |------|---------|----------------|------------|
 | **1. Worklog** | `content/1-Worklog/` | Nhật ký công việc 12 tuần (bao gồm 10 buổi học & thảo luận tại văn phòng AWS và hơn 60 bài lab thực hành theo lộ trình FCJ) | ✅ Hoàn thiện |
-| **2. Proposal** | `content/2-Proposal/` | Đề xuất kiến trúc dự án (*Monitoring & Observability*, *GHN Logistics Analytics Platform*, *Real-time Social Media Brand Intelligence*) | ✅ Hoàn thiện |
-| **3. Blogs Posted** | `content/3-BlogsPosted/` | Chuỗi 3 bài blog chuyên đề Data Engineering trên cộng đồng AWS Study Group | ✅ 3/3 |
-| **4. Events Participated** | `content/4-EventParticipated/` | Tổng hợp sự kiện *AWS Cloud and AI Day Hanoi – Watch Party HCMC (24/09/2026)* và các buổi sinh hoạt/review tại văn phòng AWS | ✅ 3/3 |
-| **5. Workshop** | `content/5-Workshop/` | Hướng dẫn thực hành 11 chương: **Hệ thống Monitoring & Observability với Telegraf trên AWS** (EC2, IAM, CloudWatch, S3 Data Lake, SNS, Terraform IaC) | ✅ Hoàn thiện |
+| **2. Proposal** | `content/2-Proposal/` | Đề xuất kỹ thuật dự án **GHN Logistics Analytics Platform** (Webhook-first + SQS FIFO + DynamoDB + Serverless Apache Iceberg / Athena v3) | ✅ Hoàn thiện |
+| **3. Blogs Posted** | `content/3-BlogsPosted/` | Chuỗi 3 bài blog chuyên đề Data Engineering (AWS Glue & Lambda) trên cộng đồng AWS Study Group | ✅ 3/3 |
+| **4. Events Participated** | `content/4-EventParticipated/` | Sự kiện *AWS Cloud and AI Day Hanoi – Watch Party HCMC (24/09/2026)* | ✅ 1 sự kiện |
+| **5. Workshop** | `content/5-Workshop/` | Hướng dẫn thực hành 11 chương: **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg (Member 3)** — [GitHub Workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/) | ✅ Hoàn thiện |
 | **6. Self-evaluation** | `content/6-Self-evaluation/` | Tự đánh giá năng lực, điểm mạnh, điểm cần cải thiện và kế hoạch phát triển sau kỳ thực tập | ✅ Hoàn thiện |
 | **7. Feedback** | `content/7-Feedback/` | Phản hồi về chương trình FCAJ và chia sẻ kinh nghiệm học AWS cho các khóa tiếp theo | ✅ Hoàn thiện |
 

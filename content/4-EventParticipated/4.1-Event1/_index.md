@@ -91,7 +91,7 @@ By attending the **Watch Party in Ho Chi Minh City** at the AWS office (26th Flo
 3. **Vietnam Cloud Ecosystem:** Learned from Techcombank and Katalon case studies on how cloud-native adoption accelerates product delivery.
 
 ### Application to the FCAJ Internship
-1. **Project & Workshop Design:** Applied event takeaways on data pipelines and proactive observability to our **Proposal** and **Monitoring & Observability with Telegraf on AWS** Workshop.
+1. **Project & Workshop Design:** Applied event takeaways on modern cloud data platforms to our **GHN Logistics Analytics Platform** Proposal and **Apache Iceberg Data Lakehouse** module.
 2. **Community Sharing:** Gained inspiration and technical topics for writing our 3 community blog posts.
 3. **Career Orientation:** Reinforced my commitment to pursuing the **Data Engineering** and Cloud Architecture career path.
 

@@ -11,7 +11,7 @@ pre: " <b> 4. </b> "
 
 ## Tổng Quan
 
-Trong quá trình tham gia chương trình **AWS First Cloud AI Journey (FCAJ)**, bên cạnh việc tự học theo giáo trình online và 10 buổi học trực tiếp tại văn phòng AWS, tôi đã tham gia sự kiện lớn của AWS và các buổi sinh hoạt chuyên đề / meetup tại văn phòng AWS (Bitexco Financial Tower, TP.HCM). Mỗi sự kiện đều mang lại góc nhìn thực tiễn về xu hướng Cloud, Agentic AI, Data Analytics và cơ hội kết nối với các chuyên gia cũng như cộng đồng **AWS Study Group**.
+Trong quá trình tham gia chương trình **AWS First Cloud AI Journey (FCAJ)**, tôi đã tham gia sự kiện cộng đồng AWS sau:
 
 ---
 
@@ -23,17 +23,11 @@ Trong quá trình tham gia chương trình **AWS First Cloud AI Journey (FCAJ)**
 - **Vai trò:** Người tham dự (Attendee)
 - **Nội dung chính:** Theo dõi Keynote của Dr. Werner Vogels (CTO Amazon.com) và Eric Yeo (AWS), tìm hiểu xu hướng Agentic AI, Data Analytics, Cloud Migration và trải nghiệm hoạt động *8-Bit Agents Activation*.
 
-### [4.2 - Event 2: FCJ Workforce Offline Training & Cloud Foundation Session](./4.2-Event2/)
-- **Thời gian:** Tháng 10/2026
-- **Địa điểm:** Văn phòng AWS - Bitexco Financial Tower, số 02 Hải Triều, Quận 1, TP.HCM
-- **Vai trò:** Thực tập sinh tham dự & Thảo luận nhóm
-- **Nội dung chính:** Sinh hoạt định hướng lộ trình **FCJ Workforce Program**, thực hành kiến trúc nền tảng AWS (Budgets, IAM, VPC, EC2, S3, RDS, High Availability) và thảo luận đề tài Project Proposal cùng mentor.
+### [4.2 - Event 2](./4.2-Event2/)
+- *Chưa tham dự.*
 
-### [4.3 - Event 3: FCJ Workforce Project Review & Data/Observability Sharing](./4.3-Event3/)
-- **Thời gian:** Tháng 11/2026
-- **Địa điểm:** Văn phòng AWS - Bitexco Financial Tower, số 02 Hải Triều, Quận 1, TP.HCM
-- **Vai trò:** Thực tập sinh trình bày Project & Thảo luận kỹ thuật
-- **Nội dung chính:** Chia sẻ và review giải pháp kỹ thuật theo 5 trụ cột **AWS Well-Architected Framework**, kiến trúc **Data Lake & Analytics (S3, Glue, Athena, QuickSight)** và demo hệ thống **Monitoring & Observability với Telegraf trên AWS**.
+### [4.3 - Event 3](./4.3-Event3/)
+- *Chưa tham dự.*
 
 ---
 

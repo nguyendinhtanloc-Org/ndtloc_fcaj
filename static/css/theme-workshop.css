@@ -893,7 +893,61 @@ a:hover {
 }
 
 /* Responsive Mobile View */
+.student-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 1.5rem;
+  background: var(--BG-SUBTLE);
+  border: 1px solid var(--BORDER-COLOR);
+  border-left: 4px solid var(--AWS-ORANGE);
+  border-radius: 12px;
+}
+
+.student-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.student-avatar-wrap p {
+  margin: 0 !important;
+}
+
+.student-avatar-wrap img {
+  width: 112px !important;
+  height: 112px !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 3px solid var(--AWS-ORANGE) !important;
+  margin: 0 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+}
+
+.student-info-summary h3 {
+  margin: 0 0 0.25rem !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1.3rem !important;
+  color: var(--MAIN-TITLES-TEXT-color) !important;
+}
+
+.student-role {
+  margin: 0 0 0.5rem !important;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--TEXT-MUTED);
+}
+
+.student-links {
+  margin: 0 !important;
+  font-size: 0.88rem;
+}
+
 @media only screen and (max-width: 960px) {
+  .student-profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
   #reading-progress-bar {
     left: 0;
   }

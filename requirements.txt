@@ -18,7 +18,7 @@
 #     hugo server -D
 #     -> Open http://localhost:1313/
 
-# 2. Optional (required only if reproducing the Workshop 5.1 - 5.11 AWS labs):
-# - AWS CLI >= 2.15
-# - Terraform >= 1.6.0
-# - Telegraf >= 1.30 (installed on target EC2 Linux instance)
+# 2. Optional (required only if reproducing the GHN Lakehouse Workshop labs):
+# - Python >= 3.11
+# - Docker Desktop / Docker Compose (LocalStack, MinIO, Iceberg REST, Trino 435)
+# - AWS CLI >= 2.15 & AWS CDK CLI (for cdk synth / deploy to AWS Staging)
