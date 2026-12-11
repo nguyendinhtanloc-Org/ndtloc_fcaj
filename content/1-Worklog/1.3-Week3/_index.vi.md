@@ -51,7 +51,7 @@ pre: " <b> 1.3. </b> "
    - Tạo S3 Bucket, cấu hình Static Website Hosting, thiết lập Bucket Policy cho phép truy cập đọc công khai có kiểm soát và kiểm thử phân phối nội dung tĩnh.
    - Khởi tạo RDS MySQL/PostgreSQL instance đặt trong Private Subnet, cấu hình Security Group chỉ cho phép kết nối từ tầng EC2 Application Server ở port database.
 3. **Bàn luận về Project cùng Mentor & Nhóm (Buổi chiều):**
-   - Trình bày hai hướng đề tài Proposal: **GHN Logistics Analytics Platform** và **Real-time Social Media Brand Intelligence Platform**.
+   - Trình bày hai hướng đề tài Proposal: **GHN Logistics Analytics Platform** và **Module 03: Data Lakehouse & Apache Iceberg (Member 3)**.
    - Thảo luận về kiến trúc **Medallion Data Lake (Bronze / Silver / Gold)** trên Amazon S3 và cách lựa chọn dịch vụ thu thập dữ liệu (Kinesis / Lambda / EventBridge) sao cho tối ưu chi phí thực tập.
    - Nhận góp ý từ mentor: cần làm rõ bài toán kinh doanh (Business Problem), ước tính chi phí cụ thể bằng AWS Pricing Calculator và tách biệt rõ phần Proposal nhóm với bài Workshop thực hành.
 
@@ -87,7 +87,7 @@ pre: " <b> 1.3. </b> "
 
 ### Kết quả
 - Hiểu rõ cơ chế co giãn tự động (Dynamic Scaling) và cách CloudWatch thu thập metrics hệ thống.
-- Nắm vững nền tảng của Amazon CloudWatch và SNS — hai thành phần cốt lõi trong bài Workshop *Monitoring & Observability với Telegraf trên AWS*.
+- Nắm vững nền tảng của Amazon CloudWatch và SNS — hai thành phần cốt lõi trong bài Workshop *GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg*.
 
 ---
 
@@ -123,13 +123,13 @@ pre: " <b> 1.3. </b> "
    - Kết hợp VPC đa AZ, NAT Gateway, ALB, EC2 Auto Scaling và RDS Multi-AZ để dựng một kiến trúc ứng dụng web có tính sẵn sàng cao (High Availability).
    - Tìm hiểu quy trình đóng gói máy ảo (OVA/VMDK) từ môi trường truyền thống đẩy lên S3 và dùng AWS CLI (`aws ec2 import-image`) chuyển đổi thành AMI trên AWS.
 3. **Bàn luận về Project tại văn phòng (Buổi chiều):**
-   - Thảo luận về việc sử dụng **Telegraf Agent** trên EC2 để thu thập các metrics chi tiết của hệ điều hành (RAM, Disk I/O, Network, Processes) mà CloudWatch mặc định chưa thu thập sẵn.
-   - Thống nhất kiến trúc bài Workshop: `EC2 (Telegraf Agent) -> CloudWatch Metrics & Logs -> S3 (Data Lake lưu trữ dài hạn) + CloudWatch Alarms -> SNS Email Alerts`.
+   - Thảo luận về việc sử dụng **Apache Iceberg & Athena v3 Lakehouse** trên EC2 để thu thập các metrics chi tiết của hệ điều hành (RAM, Disk I/O, Network, Processes) mà CloudWatch mặc định chưa thu thập sẵn.
+   - Thống nhất kiến trúc bài Workshop: `EC2 (Apache Iceberg & Athena v3 Lakehouse) -> CloudWatch Metrics & Logs -> S3 (Data Lake lưu trữ dài hạn) + CloudWatch Alarms -> SNS Email Alerts`.
 
 ### Kết quả
 - Hoàn thành trọn vẹn 16/16 bài lab của học phần **Explore AWS Services - Building Your AWS Foundation**.
 - Nắm được kỹ thuật di chuyển máy chủ ảo lên AWS với VM Import/Export.
-- Chốt được kiến trúc kỹ thuật cho bài **Workshop Monitoring & Observability với Telegraf trên AWS**.
+- Chốt được kiến trúc kỹ thuật cho bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**.
 
 ---
 

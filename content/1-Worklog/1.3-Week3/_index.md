@@ -51,7 +51,7 @@ pre: " <b> 1.3. </b> "
    - Created an S3 Bucket, enabled Static Website Hosting, configured Bucket Policies for controlled public read access, and tested static content delivery.
    - Provisioned an Amazon RDS instance inside a Private Subnet and configured Security Groups to allow database traffic exclusively from the EC2 Application Server Security Group.
 3. **Project Discussion with Mentors & Team (Afternoon):**
-   - Presented two Proposal concepts: **GHN Logistics Analytics Platform** and **Real-time Social Media Brand Intelligence Platform**.
+   - Presented two Proposal concepts: **GHN Logistics Analytics Platform** and **Module 03: Data Lakehouse & Apache Iceberg (Member 3)**.
    - Discussed implementing a **Medallion Data Lake (Bronze / Silver / Gold)** on Amazon S3 and selecting cost-effective data ingestion services (Kinesis / Lambda / EventBridge).
    - Received mentor feedback: clearly define business KPIs, calculate monthly costs using the AWS Pricing Calculator, and separate the Proposal documentation from the hands-on Workshop guide.
 
@@ -87,7 +87,7 @@ pre: " <b> 1.3. </b> "
 
 ### Results
 - Understood dynamic scaling policies and CloudWatch metric collection.
-- Mastered CloudWatch and SNS fundamentals—two core building blocks for the *Monitoring & Observability with Telegraf on AWS* Workshop.
+- Mastered CloudWatch and SNS fundamentals—two core building blocks for the *Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS* Workshop.
 
 ---
 
@@ -123,13 +123,13 @@ pre: " <b> 1.3. </b> "
    - Combined multi-AZ VPCs, NAT Gateways, ALB, EC2 Auto Scaling, and Multi-AZ RDS to deploy a resilient, highly available web application architecture.
    - Learned the workflow for exporting on-premises virtual machines (OVA/VMDK) to S3 and converting them into AWS AMIs using `aws ec2 import-image`.
 3. **Project Discussion at the Office (Afternoon):**
-   - Discussed using the **Telegraf Agent** on EC2 to collect granular OS-level metrics (Memory, Disk I/O, Network, Processes) beyond default CloudWatch hypervisor metrics.
-   - Finalized the Workshop architecture: `EC2 (Telegraf Agent) -> CloudWatch Metrics & Logs -> S3 (Long-term Data Lake) + CloudWatch Alarms -> SNS Email Alerts`.
+   - Discussed using the **Apache Iceberg & Athena v3 Lakehouse** on EC2 to collect granular OS-level metrics (Memory, Disk I/O, Network, Processes) beyond default CloudWatch hypervisor metrics.
+   - Finalized the Workshop architecture: `EC2 (Apache Iceberg & Athena v3 Lakehouse) -> CloudWatch Metrics & Logs -> S3 (Long-term Data Lake) + CloudWatch Alarms -> SNS Email Alerts`.
 
 ### Results
 - Completed all 16/16 modules of **Explore AWS Services - Building Your AWS Foundation**.
 - Learned virtual server migration techniques using AWS VM Import/Export.
-- Finalized the technical architecture for the **Monitoring & Observability with Telegraf on AWS** Workshop.
+- Finalized the technical architecture for the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop.
 
 ---
 

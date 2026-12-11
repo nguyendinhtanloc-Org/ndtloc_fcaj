@@ -29,7 +29,7 @@ pre: " <b> 1.11. </b> "
 **Location:** Home
 
 ### Work Done
-1. Audited the **Monitoring & Observability with Telegraf on AWS** Workshop against the first 3 pillars of the **AWS Well-Architected Framework**:
+1. Audited the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop against the first 3 pillars of the **AWS Well-Architected Framework**:
    - **Operational Excellence:** 100% automated infrastructure provisioning via Terraform (`5.8-Terraform`), centralized observability via CloudWatch Dashboards (`5.7-Dashboard`), and documented runbooks for testing and troubleshooting (`5.9-Testing`).
    - **Security:** Replaced static credentials with EC2 IAM Instance Profiles following Least Privilege principles, enforced S3 Data Lake encryption, and restricted Security Group rules.
    - **Reliability:** Durable long-term metrics archival on Amazon S3 (`99.999999999%` durability) paired with automated real-time threshold notifications via CloudWatch Alarms and Amazon SNS.
@@ -46,7 +46,7 @@ pre: " <b> 1.11. </b> "
 
 ### Work Done
 1. Audited the **Proposal** and **Workshop** designs against the remaining 2 pillars of the **AWS Well-Architected Framework**:
-   - **Performance Efficiency:** Leveraged the lightweight Go-based Telegraf Agent for minimal CPU/RAM overhead on EC2, and used Apache Parquet columnar formatting with `year/month/day` partitioning on S3 for high-speed Amazon Athena queries.
+   - **Performance Efficiency:** Leveraged the lightweight Go-based Apache Iceberg & Athena v3 Lakehouse for minimal CPU/RAM overhead on EC2, and used Apache Parquet columnar formatting with `year/month/day` partitioning on S3 for high-speed Amazon Athena queries.
    - **Cost Optimization:** Maximized AWS Free Tier usage, tuned metric collection intervals (`interval = 60s`), filtered essential fields (`fieldpass`), and configured S3 Lifecycle Policies to transition historical archives to S3 Glacier.
 
 ### Results

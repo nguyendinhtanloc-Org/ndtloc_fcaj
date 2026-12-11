@@ -56,7 +56,7 @@ pre: " <b> 1.9. </b> "
    - Khởi tạo **Amazon SageMaker Notebook Instance / SageMaker Studio**, kết nối tập dữ liệu huấn luyện lưu trên Amazon S3.
    - Thực hành quy trình Machine Learning end-to-end: chuẩn bị dữ liệu (Data Preprocessing), huấn luyện mô hình (Model Training), triển khai Endpoint dự đoán thời gian thực (Real-time Inference Endpoint) và xóa Endpoint sau khi kiểm thử để tiết kiệm chi phí.
 3. **Bàn luận về Project & Rà soát Báo cáo Thực tập tại văn phòng (Buổi chiều):**
-   - Thảo luận với mentor về cách tích hợp tầng AI/ML (Amazon SageMaker cho dự báo thời gian giao hàng trong đề tài *GHN Logistics Analytics*, và Amazon Bedrock / Comprehend cho phân tích cảm xúc trong đề tài *Social Media Brand Intelligence*).
+   - Thảo luận với mentor về cách tích hợp tầng AI/ML (Amazon SageMaker cho dự báo thời gian giao hàng trong đề tài *GHN Logistics Analytics*, và Amazon Bedrock / Comprehend cho phân tích cảm xúc trong đề tài *GHN Data Lakehouse (Apache Iceberg)*).
    - Rà soát lại toàn bộ cấu trúc repo báo cáo thực tập Hugo (`1-Worklog`, `2-Proposal`, `3-BlogsPosted`, `4-EventParticipated`, `5-Workshop`), cập nhật đầy đủ 3 link bài blog cộng đồng và lịch trình các buổi học tại văn phòng.
 
 ### Kết quả
@@ -80,7 +80,7 @@ pre: " <b> 1.9. </b> "
 **Địa điểm:** Nhà
 
 ### Công việc đã làm
-1. Kiểm tra và chuẩn hóa toàn bộ nội dung mục `2-Proposal` trên Hugo site, liên kết rõ hai bản đề xuất chi tiết ([GHN Logistics Analytics Platform](../../2-Proposal/PROPOSAL_GHN_Logistics_Analytics.md) và [Real-time Social Media Brand Intelligence Platform](../../2-Proposal/PROPOSAL_Social_Media_Analytics.md)).
+1. Kiểm tra và chuẩn hóa toàn bộ nội dung mục `2-Proposal` trên Hugo site, liên kết rõ hai bản đề xuất chi tiết ([GHN Logistics Analytics Platform](../../2-Proposal/../2-Proposal/) và [Module 03: Data Lakehouse & Apache Iceberg (Member 3)](../../2-Proposal/../2-Proposal/)).
 2. Rà soát lại các sơ đồ kiến trúc và bảng ước tính chi phí trong Proposal.
 
 ### Kết quả
@@ -94,8 +94,8 @@ pre: " <b> 1.9. </b> "
 **Địa điểm:** Nhà
 
 ### Công việc đã làm
-1. Kiểm tra lại toàn bộ 11 phần của mục `5-Workshop` (**Hệ thống Monitoring & Observability với Telegraf trên AWS**).
-2. Đối chiếu các đoạn mã cấu hình `telegraf.conf`, JSON policy của IAM Role và script Terraform trong bài viết để đảm bảo tính chính xác và nhất quán giữa bản Tiếng Việt (`_index.vi.md`) và bản Tiếng Anh (`_index.md`).
+1. Kiểm tra lại toàn bộ 11 phần của mục `5-Workshop` (**GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**).
+2. Đối chiếu các file SQL `MERGE INTO`, script projection (`project_bronze_to_staging.py`) và hạ tầng AWS CDK Python (`cdk/stacks/analytics_stack.py`) để đảm bảo tính chính xác giữa mã nguồn trên [aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/) và tài liệu báo cáo.
 
 ### Kết quả
 - Tài liệu Workshop đạt độ hoàn thiện cao, dễ theo dõi cho người thực hành.

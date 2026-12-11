@@ -29,7 +29,7 @@ pre: " <b> 1.11. </b> "
 **Địa điểm:** Nhà
 
 ### Công việc đã làm
-1. Đối chiếu thiết kế của bài **Workshop Monitoring & Observability với Telegraf trên AWS** với 3 trụ cột đầu của **AWS Well-Architected Framework**:
+1. Đối chiếu thiết kế của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** với 3 trụ cột đầu của **AWS Well-Architected Framework**:
    - **Operational Excellence:** Tự động hóa triển khai hạ tầng 100% bằng Terraform (`5.8-Terraform`), cấu hình giám sát tập trung qua CloudWatch Dashboard (`5.7-Dashboard`) và tài liệu hóa quy trình kiểm thử / xử lý sự cố (`5.9-Testing`).
    - **Security:** Sử dụng IAM Role gắn vào EC2 Instance Profile thay vì hard-code Access Key, giới hạn quyền theo nguyên tắc Least Privilege, mã hóa S3 Data Lake và khóa chặt Security Group.
    - **Reliability:** Lưu trữ bền vững dữ liệu metrics dài hạn trên Amazon S3 (độ bền `99.999999999%`) kết hợp cảnh báo tự động theo thời gian thực qua CloudWatch Alarms & Amazon SNS.
@@ -46,7 +46,7 @@ pre: " <b> 1.11. </b> "
 
 ### Công việc đã làm
 1. Đối chiếu thiết kế của **Proposal** và **Workshop** với 2 trụ cột còn lại của **AWS Well-Architected Framework**:
-   - **Performance Efficiency:** Lựa chọn Telegraf Agent viết bằng Go có mức tiêu thụ CPU/RAM cực thấp trên EC2, sử dụng định dạng lưu trữ cột Parquet và phân vùng (partitioning) theo `year/month/day` trên S3 để tăng tốc truy vấn Athena.
+   - **Performance Efficiency:** Lựa chọn Apache Iceberg & Athena v3 Lakehouse viết bằng Go có mức tiêu thụ CPU/RAM cực thấp trên EC2, sử dụng định dạng lưu trữ cột Parquet và phân vùng (partitioning) theo `year/month/day` trên S3 để tăng tốc truy vấn Athena.
    - **Cost Optimization:** Tận dụng tối đa gói AWS Free Tier, tinh chỉnh chu kỳ thu thập metrics (`interval = 60s`), lọc chỉ các chỉ số cần thiết (`fieldpass`) và áp dụng S3 Lifecycle Policy chuyển dữ liệu cũ sang S3 Glacier.
 
 ### Kết quả

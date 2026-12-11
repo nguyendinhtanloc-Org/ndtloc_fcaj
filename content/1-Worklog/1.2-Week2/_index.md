@@ -37,7 +37,7 @@ pre: " <b> 1.2. </b> "
 
 ### Results
 - Clearly understood the distinctions between IAM Users, IAM Groups, and IAM Roles.
-- Successfully attached an IAM Role to an EC2 instance—laying the groundwork for configuring the Telegraf Agent to push metrics to CloudWatch and S3 in the Workshop.
+- Successfully attached an IAM Role to an EC2 instance—laying the groundwork for configuring the Apache Iceberg & Athena v3 Lakehouse to push metrics to CloudWatch and S3 in the Workshop.
 
 ### Issues Encountered
 - Initial JSON policy missed a required action, resulting in an `AccessDenied` error during testing (Solved using IAM Policy Simulator and verifying resource ARNs).
@@ -121,8 +121,8 @@ pre: " <b> 1.2. </b> "
 1. **Project Brainstorming & Research (Online Team Sync):**
    - Evaluated two practical business use cases for the **Proposal**:
      1. **GHN Logistics Analytics Platform**: Analyzing delivery data from GHN APIs to improve delivery success rates and optimize shipping costs.
-     2. **Real-time Social Media Brand Intelligence Platform**: Real-time ingestion and sentiment analysis of social media streams.
-   - Outlined the individual **Workshop** topic: Building a **Monitoring & Observability System with Telegraf Agent on AWS** (integrating EC2, IAM Roles, CloudWatch, S3 Data Lake, SNS, and Terraform).
+     2. **Module 03: Data Lakehouse & Apache Iceberg (Member 3)**: Designing the Bronze → Staging → Silver → Gold Lakehouse on Apache Iceberg with Trino/Athena v3 SQL `MERGE INTO`.
+   - Outlined the individual **Workshop** topic: Building a **Monitoring & Observability System with Apache Iceberg & Athena v3 Lakehouse on AWS** (integrating EC2, IAM Roles, CloudWatch, S3 Data Lake, SNS, and Terraform).
 2. Compiled proposed AWS services and questions to review with mentors during the office visit on 16/10.
 
 ### Results

@@ -58,8 +58,8 @@ pre: " <b> 1.4. </b> "
    - Integrated **Amazon CloudWatch** with **Grafana** to visualize infrastructure metrics on unified dashboards.
    - Implemented a **Tagging Strategy** (`Environment`, `Project`, `Owner`), organized assets with **AWS Resource Groups**, and enforced **Attribute-Based Access Control (ABAC)** in IAM policies based on resource tags.
 3. **Project Discussion at the Office (Afternoon):**
-   - Discussed with mentors how to apply lessons from `000029` (CloudWatch Monitoring) and `000027` (Resource Tagging) to the **Monitoring & Observability with Telegraf on AWS** Workshop.
-   - Reviewed data ingestion flows and S3 Parquet partitioning strategies for the **Proposal (GHN Logistics Analytics & Social Media Brand Intelligence)**.
+   - Discussed with mentors how to apply lessons from `000029` (CloudWatch Monitoring) and `000027` (Resource Tagging) to the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop.
+   - Reviewed data ingestion flows and S3 Parquet partitioning strategies for the **Proposal (GHN Logistics Analytics Platform (Webhook-first + SQS FIFO + Apache Iceberg))**.
 
 ### Results
 - Mastered operational automation with Lambda, tag-based governance (ABAC), and observability dashboards with CloudWatch and Grafana.
@@ -90,7 +90,7 @@ pre: " <b> 1.4. </b> "
 
 ### Results
 - Eliminated the need for public SSH ports and Bastion Hosts by adopting AWS Systems Manager Session Manager.
-- Learned how to automate agent deployment (such as Telegraf or CloudWatch Agent) across EC2 fleets using SSM Run Command.
+- Learned how to automate agent deployment (such as GHN Lakehouse (Apache Iceberg) or CloudWatch Agent) across EC2 fleets using SSM Run Command.
 
 ---
 

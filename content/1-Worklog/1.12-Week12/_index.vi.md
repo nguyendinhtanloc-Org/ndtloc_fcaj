@@ -89,7 +89,7 @@ pre: " <b> 1.12. </b> "
    - `2. Proposal`: Đề xuất dự án Data Analytics Platform.
    - `3. Blogs Posted`: Đủ 3/3 bài blog đăng trên cộng đồng AWS.
    - `4. Events Participated`: Ghi nhận sự kiện AWS đã tham dự.
-   - `5. Workshop`: Đủ 11 chương hướng dẫn *Hệ thống Monitoring & Observability với Telegraf trên AWS*.
+   - `5. Workshop`: Đủ 11 chương hướng dẫn *GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg*.
    - `6. Self-evaluation` & `7. Feedback`: Đầy đủ thông tin tổng kết.
 
 ### Kết quả
@@ -116,7 +116,7 @@ pre: " <b> 1.12. </b> "
 ### Kết quả đạt được sau 12 tuần
 - **Lên văn phòng AWS:** Tham gia đầy đủ 10 buổi học và thảo luận trực tiếp tại văn phòng AWS (`06/10`, `16/10`, `21/10`, `23/10`, `30/10`, `03/11`, `10/11`, `25/11`, `27/11` và buổi tổng kết Tuần 10) cùng sự kiện cộng đồng AWS (`24/09`).
 - **Kiến thức & Thực hành Lab:** Hoàn thành toàn bộ hơn 60 bài lab thực hành trải dài qua 7 chuyên đề của **FCJ Workforce** (Explore AWS Services, Migrate to AWS, Optimizing the System 5 trụ cột, Modernize the Application, Container Services, Data & Analytics, và AI/ML với SageMaker).
-- **Dự án & Workshop:** Hoàn thành tài liệu **Proposal** chuyên ngành Data Engineering và xây dựng trọn vẹn 11 chương của bài **Workshop: Hệ thống Monitoring & Observability với Telegraf trên AWS** (kết hợp EC2, IAM, CloudWatch, S3 Data Lake, SNS và Terraform IaC).
+- **Dự án & Workshop:** Hoàn thành tài liệu **Proposal** chuyên ngành Data Engineering và xây dựng trọn vẹn 11 chương của bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (kết hợp EC2, IAM, CloudWatch, S3 Data Lake, SNS và Terraform IaC).
 - **Đóng góp cộng đồng:** Viết và đăng thành công **3 bài blog kỹ thuật** chia sẻ lên cộng đồng AWS.
 
 ---

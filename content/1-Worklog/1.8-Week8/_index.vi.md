@@ -18,7 +18,7 @@ pre: " <b> 1.8. </b> "
 ## Mục Tiêu Tuần 8
 
 - Hoàn thành toàn bộ 5 bài lab trong học phần **Container Services - Container Orchestration Mastery** (Lightsail Containers, Amazon EKS, AWS Fargate, CI/CD với CodePipeline & GitHub).
-- Hoàn thiện 5 phần còn lại của bài **Workshop Monitoring & Observability với Telegraf trên AWS** (từ **Mục 5.7 đến Mục 5.11**: Dashboard, Terraform IaC, Testing, Cost Estimation, Clean-up).
+- Hoàn thiện 5 phần còn lại của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (từ **Mục 5.7 đến Mục 5.11**: Dashboard, Terraform IaC, Testing, Cost Estimation, Clean-up).
 - Lên văn phòng AWS ngày **25/11** để học chuyên đề trọng tâm **Data & Analytics** (Data Lake & Analytics Services trên AWS) và demo/review dự án cùng mentor.
 
 ---
@@ -75,7 +75,7 @@ pre: " <b> 1.8. </b> "
 
 ### Công việc đã làm
 1. **Triển khai và biên soạn nội dung Workshop (Mục 5.7 – 5.8)** trong thư mục `content/5-Workshop/`:
-   - [5.7 - Dashboard](../../5-Workshop/5.7-Dashboard/): Xây dựng **CloudWatch Dashboard** trực quan hóa theo thời gian thực các chỉ số CPU Usage, Memory Utilization, Disk Usage và Network Traffic do Telegraf thu thập.
+   - [5.7 - Dashboard](../../5-Workshop/5.7-Dashboard/): Xây dựng **CloudWatch Dashboard** trực quan hóa theo thời gian thực các chỉ số CPU Usage, Memory Utilization, Disk Usage và Network Traffic do GHN Lakehouse (Apache Iceberg) thu thập.
    - [5.8 - IaC Terraform](../../5-Workshop/5.8-Terraform/): Viết bộ code **Terraform** (`main.tf`, `variables.tf`, `outputs.tf`) để tự động hóa 100% việc khởi tạo EC2, Security Group, IAM Role, S3 Bucket, SNS Topic và CloudWatch Alarms chỉ với `terraform apply`.
 
 ### Kết quả
@@ -95,7 +95,7 @@ pre: " <b> 1.8. </b> "
    - [5.11 - Clean-up](../../5-Workshop/5.11-Cleanup/): Viết hướng dẫn dọn dẹp sạch tài nguyên qua AWS Console, AWS CLI và lệnh `terraform destroy` để tránh phát sinh chi phí ngoài ý muốn.
 
 ### Kết quả
-- Hoàn thành bản thảo đầy đủ cả 11/11 mục của bài **Workshop: Hệ thống Monitoring & Observability với Telegraf trên AWS** để sẵn sàng mang lên văn phòng review vào ngày mai (25/11).
+- Hoàn thành bản thảo đầy đủ cả 11/11 mục của bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** để sẵn sàng mang lên văn phòng review vào ngày mai (25/11).
 
 ---
 
@@ -114,7 +114,7 @@ pre: " <b> 1.8. </b> "
    - Thực hành đưa tập dữ liệu riêng lên **Amazon S3 Data Lake**, phân chia các tầng dữ liệu (Raw / Processed / Curated) và chuẩn hóa định dạng lưu trữ cột (Apache Parquet).
    - Sử dụng **AWS Glue Studio / PySpark ETL Jobs** để làm sạch, biến đổi dữ liệu, cập nhật metadata vào **AWS Glue Data Catalog** và phân tích dữ liệu lớn bằng **Amazon Athena** và **Amazon EMR / Redshift**.
 3. **Bàn luận & Review Project với Mentor tại văn phòng (Buổi chiều):**
-   - Trình bày và demo toàn bộ 11 phần của bài **Workshop Monitoring & Observability với Telegraf trên AWS** cùng kiến trúc Data Pipeline của **Proposal** cho mentor xem.
+   - Trình bày và demo toàn bộ 11 phần của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** cùng kiến trúc Data Pipeline của **Proposal** cho mentor xem.
    - Thảo luận cách kết nối dữ liệu metrics logs đã đẩy về S3 Data Lake (Mục 5.5 của Workshop) với **AWS Glue + Amazon Athena + Amazon QuickSight** để phân tích xu hướng hạ tầng dài hạn.
    - Nhận nhận xét từ mentor: cấu trúc 11 phần của Workshop rất đầy đủ, có cả Terraform IaC, Testing và Cost Estimation; cần rà soát kỹ lại song ngữ (VI/EN) và hoàn thiện thêm bài blog chia sẻ thứ 3.
 

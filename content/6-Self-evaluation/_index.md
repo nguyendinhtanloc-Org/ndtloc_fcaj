@@ -11,7 +11,7 @@ pre: " <b> 6. </b> "
 
 ## Overview
 
-During my 3-month internship in the **AWS First Cloud AI Journey (FCAJ)** program from **01/10/2026** to **23/12/2026** as a **Data Engineering Intern**, I had the opportunity to systematically master the AWS cloud ecosystem, attend 10 on-site learning and review sessions at the AWS office (Bitexco Financial Tower, HCMC), complete over 60 hands-on labs, author Data Platform **Proposals**, build a comprehensive 11-chapter **Workshop (Monitoring & Observability System with Telegraf on AWS)**, and publish **3 technical blog posts** to the AWS community.
+During my 3-month internship in the **AWS First Cloud AI Journey (FCAJ)** program from **01/10/2026** to **23/12/2026** as a **Data Engineering Intern**, I systematically mastered the AWS cloud ecosystem, attended 10 on-site sessions at the AWS office (Bitexco Financial Tower, HCMC), completed over 60 hands-on labs, served as **Member 3 (Data Lakehouse & Apache Iceberg Engineer)** for the **GHN Logistics Analytics Platform** ([aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/)), verified the Lakehouse end-to-end on Local Docker (Trino 435 + MinIO + Iceberg REST + LocalStack) with AWS CDK Python stacks currently being deployed to AWS Staging, and published **3 technical blog posts** on AWS Glue & Lambda to the AWS community.
 
 ---
 
@@ -34,7 +34,7 @@ During my 3-month internship in the **AWS First Cloud AI Journey (FCAJ)** progra
 
 1. **Strong Self-Learning & Hands-on Execution:** Consistently progressed from foundational labs to advanced modules (Data Lakes, Serverless, Containers, Terraform IaC) on a personal AWS account.
 2. **Security-First & FinOps Mindset:** Established AWS Budgets alerts from Day 1, enforced Least-Privilege IAM Roles, and automated resource cleanup using `terraform destroy`.
-3. **Bridging Data Engineering & Cloud Operations:** Effectively combined S3 Data Lake storage patterns with system observability (Telegraf + CloudWatch + SNS) and Infrastructure as Code (Terraform).
+3. **Bridging Data Lakehouse Engineering & AWS CDK IaC:** Designed the **Apache Iceberg** Medallion Lakehouse (`Bronze` → `Staging` → `Silver` → `Gold`) using **Athena v3 Serverless `MERGE INTO`**, Two-Level State Machine logic, and **AWS CDK (Python)** (`AnalyticsStack` + Step Functions).
 
 ---
 

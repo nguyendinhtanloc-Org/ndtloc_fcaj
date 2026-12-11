@@ -18,7 +18,7 @@ pre: " <b> 1.7. </b> "
 ## Week 7 Objectives
 
 - Complete all 17 labs in **Modernize the Application - Cloud-Native Application Transformation** (Monolith to Microservices decomposition, Event-Driven Architecture, AWS Step Functions, and the comprehensive Serverless lab series).
-- Implement and write bilingual documentation for the first half of the **Monitoring & Observability with Telegraf on AWS** Workshop (**Sections 5.1 through 5.6**).
+- Implement and write bilingual documentation for the first half of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop (**Sections 5.1 through 5.6**).
 
 ---
 
@@ -113,9 +113,9 @@ pre: " <b> 1.7. </b> "
 
 ### Work Done
 1. **Implemented and authored Workshop Documentation (Sections 5.1 – 5.6)** in `content/5-Workshop/`:
-   - [5.1 - Workshop Overview](../../5-Workshop/5.1-Workshop-overview/): Defined system architecture, use cases, and Telegraf Agent capabilities on AWS.
-   - [5.2 - Prerequisites](../../5-Workshop/5.2-Prerequisite/): Documented VPC, Security Group, IAM Role (`TelegrafCloudWatchS3Role`), and EC2 provisioning steps.
-   - [5.3 - Telegraf Setup](../../5-Workshop/5.3-Telegraf-setup/): Detailed Linux package installation and input plugin configuration for OS metrics.
+   - [5.1 - Workshop Overview](../../5-Workshop/5.1-Workshop-overview/): Defined system architecture, use cases, and Apache Iceberg & Athena v3 Lakehouse capabilities on AWS.
+   - [5.2 - Prerequisites](../../5-Workshop/5.2-Prerequisite/): Documented VPC, Security Group, IAM Role (`GHN Lakehouse (Apache Iceberg)CloudWatchS3Role`), and EC2 provisioning steps.
+   - [5.3 - GHN Lakehouse (Apache Iceberg) Setup](../../5-Workshop/5.3-GHN Lakehouse (Apache Iceberg)-setup/): Detailed Linux package installation and input plugin configuration for OS metrics.
    - [5.4 - CloudWatch Integration](../../5-Workshop/5.4-CloudWatch/): Configured `[[outputs.cloudwatch]]` to publish custom metrics into a dedicated CloudWatch namespace.
    - [5.5 - S3 Data Lake](../../5-Workshop/5.5-S3-Datalake/): Configured long-term metrics log archiving to Amazon S3 with time partitioning and Lifecycle Policies.
    - [5.6 - SNS Alerts](../../5-Workshop/5.6-SNS-Alerts/): Set up SNS Topics, Email Subscriptions, and CloudWatch Alarms for proactive threshold notifications.
@@ -129,7 +129,7 @@ pre: " <b> 1.7. </b> "
 
 ### Results Achieved
 - Completed all 17 labs in **Modernize the Application** (`000047`, `000050`–`000056`, `000078`–`000086`).
-- Completed the first 6 chapters (`5.1` to `5.6`) of the **Workshop: Monitoring & Observability System with Telegraf on AWS**.
+- Completed the first 6 chapters (`5.1` to `5.6`) of the **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS**.
 
 ### Week 8 Plan
 - Complete the **Container Services** module (Lightsail Containers, Amazon EKS, AWS Fargate, CI/CD on EKS).

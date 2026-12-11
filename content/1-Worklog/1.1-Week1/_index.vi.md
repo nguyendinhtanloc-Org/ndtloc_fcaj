@@ -110,7 +110,7 @@ pre: " <b> 1.1. </b> "
    - Tìm hiểu thêm về **AWS Cost Anomaly Detection** và các khuyến nghị tối ưu chi phí (Right-sizing, Reserved Instances).
 4. **Thảo luận về Project cuối kỳ (Buổi chiều):**
    - Trao đổi với mentor và nhóm về định hướng đề tài project cho chuyên ngành Data Engineering.
-   - Thảo luận hai hướng tiếp cận: xây dựng nền tảng phân tích dữ liệu (Data Analytics Platform cho bài toán Logistics/Social Media) và xây dựng bài **Workshop về Hệ thống Monitoring & Observability trên AWS**.
+   - Thảo luận định hướng xây dựng **Nền tảng Dữ liệu Logistics cho GHN (GHN Logistics Analytics Platform)** trên AWS, trong đó tập trung vào thiết kế tầng **Data Lakehouse (Apache Iceberg + Athena v3)**.
 
 ### Kết quả
 - Hoàn thành thiết lập AWS Budgets và Billing Alerts trên tài khoản AWS cá nhân để kiểm soát chi phí dưới ngưỡng cho phép.

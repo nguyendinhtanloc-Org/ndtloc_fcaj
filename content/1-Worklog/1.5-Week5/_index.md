@@ -19,7 +19,7 @@ pre: " <b> 1.5. </b> "
 
 - Complete all modules in the **Security** pillar (6 labs) and **Reliability** pillar (3 labs) of **Optimizing the System - Mastering Cloud Excellence**.
 - Attend 2 on-site sessions at the AWS office (**30/10** and **03/11**) for hands-on security and multi-VPC networking practice as well as mentor reviews.
-- Finalize the security architecture, reliability design, **Proposal** documents, and the 11-part outline for the **Monitoring & Observability with Telegraf on AWS** Workshop.
+- Finalize the security architecture, reliability design, **Proposal** documents, and the 11-part outline for the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop.
 
 ---
 
@@ -59,7 +59,7 @@ pre: " <b> 1.5. </b> "
    - Configured **AWS WAF** Web ACLs to mitigate SQL Injection, XSS, and volumetric attacks, and created Customer Managed Keys (CMKs) in **AWS KMS** to encrypt S3 and EBS storage.
 3. **Project Discussion at the Office (Afternoon):**
    - Reviewed security architecture for the Proposal and Workshop with mentors:
-     - Scoped the Telegraf Agent IAM Role strictly to `cloudwatch:PutMetricData`, `logs:PutLogEvents`, and `s3:PutObject` on specific bucket prefixes.
+     - Scoped the Apache Iceberg & Athena v3 Lakehouse IAM Role strictly to `cloudwatch:PutMetricData`, `logs:PutLogEvents`, and `s3:PutObject` on specific bucket prefixes.
      - Enforced Server-Side Encryption (SSE-S3 / SSE-KMS) and S3 Block Public Access across all Data Lake buckets.
 
 ### Results
@@ -109,9 +109,9 @@ pre: " <b> 1.5. </b> "
    - Deployed **AWS Transit Gateway** in a Hub-and-Spoke topology to simplify multi-VPC routing compared to full-mesh VPC Peering.
 3. **Project Discussion at the Office (Afternoon):**
    - Finalized the two Proposal documents in `content/2-Proposal/`:
-     - [PROPOSAL: GHN Logistics Analytics Platform](../../2-Proposal/PROPOSAL_GHN_Logistics_Analytics.md)
-     - [PROPOSAL: Real-time Social Media Brand Intelligence Platform](../../2-Proposal/PROPOSAL_Social_Media_Analytics.md)
-   - Approved the 11-section structure for the **Workshop: Monitoring & Observability System with Telegraf on AWS** (Sections 5.1 Overview through 5.11 Clean-up) with mentors.
+     - [PROPOSAL: GHN Logistics Analytics Platform](../../2-Proposal/../2-Proposal/)
+     - [PROPOSAL: Module 03: Data Lakehouse & Apache Iceberg (Member 3)](../../2-Proposal/../2-Proposal/)
+   - Approved the 11-section structure for the **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS** (Sections 5.1 Overview through 5.11 Clean-up) with mentors.
 
 ### Results
 - Completed all 3/3 labs in the **Reliability** pillar.
@@ -144,7 +144,7 @@ pre: " <b> 1.5. </b> "
 ### Week 6 Plan
 - Attend the on-site session at the AWS office on **10/11**.
 - Complete the final two pillars of *Optimizing the System*: **Performance** (Docker, ECS, CodePipeline, Storage Gateway, FSx, Data Lake, DynamoDB) and **Optimizing Costs** (Savings Plans/RI, EC2 Right-sizing, Cost Visualization, Glue & Athena Cost Analysis).
-- Prototype the Telegraf Agent setup on EC2 and publish **Blog Post 2** to the AWS community.
+- Prototype the Apache Iceberg & Athena v3 Lakehouse setup on EC2 and publish **Blog Post 2** to the AWS community.
 
 ---
 

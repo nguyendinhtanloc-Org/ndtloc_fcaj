@@ -18,7 +18,7 @@ pre: " <b> 1.10. </b> "
 ## Week 10 Objectives
 
 - Attend the **10th on-site session at the AWS office** (scheduled during Week 10) to synthesize the **FCJ Workforce Program** curriculum and conduct the final mentor review of the Project Proposal and Workshop.
-- Execute an End-to-End (E2E) verification of the **Monitoring & Observability with Telegraf on AWS** Workshop in a clean environment to validate every step.
+- Execute an End-to-End (E2E) verification of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop in a clean environment to validate every step.
 - Refine technical documentation based on mentor feedback.
 
 ---
@@ -54,7 +54,7 @@ pre: " <b> 1.10. </b> "
    - Reviewed **FCJ Workforce** project standards with mentors and peers (Junior/Middle benchmarks: custom metrics monitoring & alerting, 100% Infrastructure as Code with rollback capability, and CIS AWS Foundations security practices).
    - Discussed post-internship career development: building a strong cloud engineering portfolio, preparing for AWS Certifications (SAA-C03 / DEA-C01), and contributing to the **AWS Study Group / AWS Community Builder** program.
 2. **Final Project & Workshop Review with Mentors (Afternoon):**
-   - Presented the finalized **Proposal** and **Workshop: Monitoring & Observability System with Telegraf on AWS** (incorporating custom metrics & SNS alerting, S3 Data Lake archiving, and 100% Terraform IaC).
+   - Presented the finalized **Proposal** and **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS** (incorporating custom metrics & SNS alerting, S3 Data Lake archiving, and 100% Terraform IaC).
    - Collected final mentor feedback prior to packaging the internship report.
 
 ### Results
@@ -78,13 +78,13 @@ pre: " <b> 1.10. </b> "
 **Location:** Home
 
 ### Work Done
-1. Executed **End-to-End Verification (Part 1 - Infrastructure & Telegraf Ingestion)**:
+1. Executed **End-to-End Verification (Part 1 - Infrastructure & GHN Lakehouse (Apache Iceberg) Ingestion)**:
    - Deployed the Terraform scripts in `5.8-Terraform` to provision the VPC, Security Group, IAM Role, EC2 instance, S3 Bucket, and SNS Topic from scratch.
-   - Verified the Telegraf service health on EC2 (`sudo systemctl status telegraf` and `telegraf --test`).
+   - Verified end-to-end Lakehouse invariants on Local Docker (`validate_lakehouse.py`, `run_chaos_suite.py`, `reconcile_pipeline.py`) and ran `cdk synth --app "python cdk/app.py"` to prepare the AWS Staging deployment.
    - Confirmed custom metrics delivery in CloudWatch Metrics and periodic log archiving into partitioned prefixes in the S3 Data Lake.
 
 ### Results
-- Terraform provisioning and Telegraf metrics ingestion ran cleanly end-to-end without configuration issues.
+- Terraform provisioning and GHN Lakehouse (Apache Iceberg) metrics ingestion ran cleanly end-to-end without configuration issues.
 
 ---
 
@@ -122,7 +122,7 @@ pre: " <b> 1.10. </b> "
 
 ### Results Achieved
 - Completed the 10th office session at AWS and wrapped up the **FCJ Workforce Program** curriculum review.
-- Successfully verified the entire **Monitoring & Observability with Telegraf on AWS** Workshop end-to-end.
+- Successfully verified the entire **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop end-to-end.
 
 ### Week 11 Plan
 - Audit the Project & Workshop architecture against the **AWS Well-Architected Framework**.
@@ -133,5 +133,6 @@ pre: " <b> 1.10. </b> "
 ## References
 
 - [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
-- [Telegraf Documentation](https://docs.influxdata.com/telegraf/)
+- [GHN Logistics Analytics Platform (aws-workshop)](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
 - [Terraform AWS Provider Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)

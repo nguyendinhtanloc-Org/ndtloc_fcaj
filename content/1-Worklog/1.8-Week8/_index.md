@@ -18,7 +18,7 @@ pre: " <b> 1.8. </b> "
 ## Week 8 Objectives
 
 - Complete all 5 labs in **Container Services - Container Orchestration Mastery** (Lightsail Containers, Amazon EKS, AWS Fargate, CI/CD with CodePipeline & GitHub).
-- Complete the remaining 5 chapters of the **Monitoring & Observability with Telegraf on AWS** Workshop (**Sections 5.7 through 5.11**: Dashboard, Terraform IaC, Testing, Cost Estimation, Clean-up).
+- Complete the remaining 5 chapters of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop (**Sections 5.7 through 5.11**: Dashboard, Terraform IaC, Testing, Cost Estimation, Clean-up).
 - Attend the on-site session at the AWS office on **25/11** to study **Data & Analytics** (Data Lakes & Analytics Services on AWS) and demo the Workshop to mentors.
 
 ---
@@ -75,7 +75,7 @@ pre: " <b> 1.8. </b> "
 
 ### Work Done
 1. **Implemented and authored Workshop Documentation (Sections 5.7 – 5.8)** in `content/5-Workshop/`:
-   - [5.7 - Dashboard](../../5-Workshop/5.7-Dashboard/): Built a real-time **CloudWatch Dashboard** visualizing CPU Usage, Memory Utilization, Disk Usage, and Network Traffic metrics collected by Telegraf.
+   - [5.7 - Dashboard](../../5-Workshop/5.7-Dashboard/): Built a real-time **CloudWatch Dashboard** visualizing CPU Usage, Memory Utilization, Disk Usage, and Network Traffic metrics collected by GHN Lakehouse (Apache Iceberg).
    - [5.8 - IaC Terraform](../../5-Workshop/5.8-Terraform/): Authored **Terraform** configuration files (`main.tf`, `variables.tf`, `outputs.tf`) to automate 100% of the EC2, Security Group, IAM Role, S3 Bucket, SNS Topic, and CloudWatch Alarm provisioning via `terraform apply`.
 
 ### Results
@@ -95,7 +95,7 @@ pre: " <b> 1.8. </b> "
    - [5.11 - Clean-up](../../5-Workshop/5.11-Cleanup/): Documented step-by-step resource teardown instructions using the AWS Console, AWS CLI, and `terraform destroy` to prevent unexpected billing.
 
 ### Results
-- Completed all 11/11 chapters of the **Workshop: Monitoring & Observability System with Telegraf on AWS** ahead of tomorrow's mentor review at the office (25/11).
+- Completed all 11/11 chapters of the **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS** ahead of tomorrow's mentor review at the office (25/11).
 
 ---
 
@@ -114,7 +114,7 @@ pre: " <b> 1.8. </b> "
    - Ingested custom datasets into an **Amazon S3 Data Lake**, organized multi-zone storage (Raw / Processed / Curated), and converted records into columnar Apache Parquet format.
    - Used **AWS Glue ETL Jobs** to clean and transform data, updated schemas in the **AWS Glue Data Catalog**, and executed analytical queries using **Amazon Athena**.
 3. **Project Demo & Review with Mentors at the Office (Afternoon):**
-   - Demonstrated all 11 sections of the **Monitoring & Observability with Telegraf on AWS** Workshop and reviewed the **Proposal** Data Lake architecture with mentors.
+   - Demonstrated all 11 sections of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop and reviewed the **Proposal** Data Lake architecture with mentors.
    - Discussed extending the Workshop's S3 Data Lake archive (Section 5.5) with **AWS Glue + Amazon Athena + Amazon QuickSight** for long-term historical trend analysis.
    - Received positive mentor feedback on the completeness of the 11 Workshop chapters (including Terraform IaC, Testing, and Cost Estimation) and noted next steps: polish bilingual pages and publish the 3rd community blog post.
 

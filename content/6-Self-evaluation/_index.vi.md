@@ -11,7 +11,7 @@ pre: " <b> 6. </b> "
 
 ## Tổng Quan
 
-Trong suốt thời gian thực tập 3 tháng tại chương trình **AWS First Cloud AI Journey (FCAJ)** từ **01/10/2026** đến **23/12/2026** với vị trí **Thực tập sinh Data Engineering**, tôi đã có cơ hội học tập bài bản hệ sinh thái điện toán đám mây AWS, tham gia 10 buổi học và thảo luận trực tiếp tại văn phòng AWS (Bitexco Financial Tower, TP.HCM), hoàn thành hơn 60 bài lab thực hành, xây dựng đề xuất kiến trúc dữ liệu (**Proposal**), biên soạn trọn vẹn 11 chương bài hướng dẫn thực hành (**Workshop: Hệ thống Monitoring & Observability với Telegraf trên AWS**) và đóng góp **3 bài blog kỹ thuật** cho cộng đồng AWS.
+Trong suốt thời gian thực tập 3 tháng tại chương trình **AWS First Cloud AI Journey (FCAJ)** từ **01/10/2026** đến **23/12/2026** với vị trí **Thực tập sinh Data Engineering**, tôi đã có cơ hội học tập bài bản hệ sinh thái điện toán đám mây AWS, tham gia 10 buổi học và thảo luận trực tiếp tại văn phòng AWS (Bitexco Financial Tower, TP.HCM), hoàn thành hơn 60 bài lab thực hành, đảm nhận vai trò **Member 3 (Data Lakehouse & Apache Iceberg Engineer)** trong dự án **GHN Logistics Analytics Platform** ([aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/)), hoàn thiện kiểm thử Local Docker (Trino 435 + MinIO + Iceberg REST + LocalStack), sẵn sàng hạ tầng AWS CDK Python (`AnalyticsStack`) đang trong quá trình deploy lên AWS, và đóng góp **3 bài blog kỹ thuật** về AWS Glue & Lambda cho cộng đồng AWS.
 
 ---
 
@@ -34,7 +34,7 @@ Trong suốt thời gian thực tập 3 tháng tại chương trình **AWS First
 
 1. **Tinh thần tự học (Self-learning) và thực hành thực tế cao:** Kiên trì hoàn thành từ các bài lab nền tảng đến các chuyên đề nâng cao (Data Lake, Serverless, Containers, Terraform IaC) trên tài khoản AWS cá nhân.
 2. **Tư duy kiểm soát chi phí và bảo mật tốt:** Luôn thiết lập AWS Budgets, sử dụng IAM Role theo nguyên tắc Least Privilege và chủ động `terraform destroy` / dọn dẹp tài nguyên sau mỗi buổi thực hành.
-3. **Kết hợp tốt giữa Data Engineering và Cloud Operations:** Biết cách tổ chức dữ liệu dài hạn trên S3 Data Lake kết hợp với hệ thống thu thập metrics (Telegraf), giám sát (CloudWatch) và tự động hóa hạ tầng (Terraform).
+3. **Kết hợp tốt giữa Data Engineering Lakehouse và Cloud IaC:** Tự tay thiết kế tầng Medallion trên **Apache Iceberg** (`Bronze` → `Staging` → `Silver` → `Gold`), áp dụng **Athena v3 Serverless `MERGE INTO`**, Two-Level State Machine và đóng gói hạ tầng bằng **AWS CDK (Python)** (`AnalyticsStack` + Step Functions).
 
 ---
 

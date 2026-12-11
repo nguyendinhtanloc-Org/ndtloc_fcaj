@@ -110,7 +110,7 @@ pre: " <b> 1.1. </b> "
    - Reviewed **AWS Cost Anomaly Detection** and cost optimization recommendations.
 4. **Project Discussion (Afternoon):**
    - Discussed internship project directions with mentors and teammates focusing on Data Engineering.
-   - Explored two key directions: designing a Data Analytics Platform Proposal (Logistics / Social Media analytics) and building a hands-on **Workshop on Monitoring & Observability on AWS**.
+   - Discussed building the **GHN Logistics Analytics Platform** on AWS, focusing on the **Apache Iceberg + Amazon Athena v3 Data Lakehouse** layer.
 
 ### Results
 - Configured AWS Budgets and Billing Alerts on the personal AWS account to prevent unexpected charges.

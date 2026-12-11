@@ -58,8 +58,8 @@ pre: " <b> 1.4. </b> "
    - Tích hợp **Amazon CloudWatch** làm data source cho **Grafana** để trực quan hóa metrics hệ thống trên dashboard chuyên nghiệp.
    - Áp dụng chiến lược gắn thẻ (**Tagging Strategy**: `Environment`, `Project`, `Owner`), gom nhóm tài nguyên với **AWS Resource Groups** và áp dụng **ABAC (Attribute-Based Access Control)** trong IAM để chỉ cho phép user thao tác trên EC2 có tag tương ứng.
 3. **Bàn luận về Project tại văn phòng (Buổi chiều):**
-   - Trao đổi với mentor về cách áp dụng kiến thức bài lab `000029` (CloudWatch & Monitoring) và chiến lược gắn Tag (`000027`) vào bài **Workshop Monitoring & Observability với Telegraf trên AWS**.
-   - Thảo luận chi tiết về luồng xử lý dữ liệu và cấu trúc lưu trữ Parquet/Partitioning trên S3 cho bản **Proposal (GHN Logistics Analytics & Social Media Brand Intelligence)**.
+   - Trao đổi với mentor về cách áp dụng kiến thức bài lab `000029` (CloudWatch & Monitoring) và chiến lược gắn Tag (`000027`) vào bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**.
+   - Thảo luận chi tiết về luồng xử lý dữ liệu và cấu trúc lưu trữ Parquet/Partitioning trên S3 cho bản **Proposal (GHN Logistics Analytics Platform (Webhook-first + SQS FIFO + Apache Iceberg))**.
 
 ### Kết quả
 - Nắm vững cách tự động hóa vận hành bằng AWS Lambda, quản trị tài nguyên theo Tag/ABAC và xây dựng hệ thống giám sát với CloudWatch + Grafana.
@@ -90,7 +90,7 @@ pre: " <b> 1.4. </b> "
 
 ### Kết quả
 - Hiểu cách loại bỏ rủi ro lộ port SSH và Bastion Host bằng AWS Systems Manager Session Manager.
-- Biết cách dùng SSM Run Command để cài đặt agent (như Telegraf hoặc CloudWatch Agent) đồng loạt lên nhiều máy chủ.
+- Biết cách dùng SSM Run Command để cài đặt agent (như GHN Lakehouse (Apache Iceberg) hoặc CloudWatch Agent) đồng loạt lên nhiều máy chủ.
 
 ---
 

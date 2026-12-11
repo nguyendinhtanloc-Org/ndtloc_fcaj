@@ -18,7 +18,7 @@ pre: " <b> 1.7. </b> "
 ## Mục Tiêu Tuần 7
 
 - Hoàn thành toàn bộ 17 bài lab trong học phần **Modernize the Application - Cloud-Native Application Transformation** (chuyển đổi Monolith sang Microservices, Event-Driven Architecture, AWS Step Functions và chuỗi bài thực hành chuyên sâu về Serverless).
-- Triển khai thực tế và biên soạn tài liệu song ngữ cho nửa đầu của bài **Workshop Monitoring & Observability với Telegraf trên AWS** (từ **Mục 5.1 đến Mục 5.6**).
+- Triển khai thực tế và biên soạn tài liệu song ngữ cho nửa đầu của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (từ **Mục 5.1 đến Mục 5.6**).
 
 ---
 
@@ -113,9 +113,9 @@ pre: " <b> 1.7. </b> "
 
 ### Công việc đã làm
 1. **Triển khai và biên soạn nội dung Workshop (Mục 5.1 – 5.6)** trong thư mục `content/5-Workshop/`:
-   - [5.1 - Tổng quan Workshop](../../5-Workshop/5.1-Workshop-overview/): Mô tả kiến trúc, use-case và lợi ích của Telegraf Agent trên AWS.
-   - [5.2 - Chuẩn bị (Prerequisite)](../../5-Workshop/5.2-Prerequisite/): Hướng dẫn chi tiết tạo VPC, Security Group, IAM Role (`TelegrafCloudWatchS3Role`) và khởi tạo EC2 instance.
-   - [5.3 - Cài đặt Telegraf](../../5-Workshop/5.3-Telegraf-setup/): Hướng dẫn cài đặt Telegraf repository trên Linux và cấu hình các input plugins thu thập metrics hệ thống.
+   - [5.1 - Tổng quan Workshop](../../5-Workshop/5.1-Workshop-overview/): Mô tả kiến trúc, use-case và lợi ích của Apache Iceberg & Athena v3 Lakehouse trên AWS.
+   - [5.2 - Chuẩn bị (Prerequisite)](../../5-Workshop/5.2-Prerequisite/): Hướng dẫn chi tiết tạo VPC, Security Group, IAM Role (`GHN Lakehouse (Apache Iceberg)CloudWatchS3Role`) và khởi tạo EC2 instance.
+   - [5.3 - Cài đặt GHN Lakehouse (Apache Iceberg)](../../5-Workshop/5.3-GHN Lakehouse (Apache Iceberg)-setup/): Hướng dẫn cài đặt GHN Lakehouse (Apache Iceberg) repository trên Linux và cấu hình các input plugins thu thập metrics hệ thống.
    - [5.4 - CloudWatch Integration](../../5-Workshop/5.4-CloudWatch/): Cấu hình `[[outputs.cloudwatch]]` để đẩy custom metrics vào namespace riêng trên CloudWatch.
    - [5.5 - S3 Data Lake](../../5-Workshop/5.5-S3-Datalake/): Cấu hình xuất metrics logs dài hạn về Amazon S3 Data Lake kèm phân vùng thời gian và S3 Lifecycle Policy.
    - [5.6 - SNS Alerts](../../5-Workshop/5.6-SNS-Alerts/): Tạo SNS Topic, đăng ký Email Subscription và thiết lập CloudWatch Alarms tự động bắn cảnh báo khi CPU/Memory vượt ngưỡng.
@@ -129,7 +129,7 @@ pre: " <b> 1.7. </b> "
 
 ### Kết quả đạt được
 - Hoàn thành toàn bộ 17 bài lab trong học phần **Modernize the Application** (`000047`, `000050`–`000056`, `000078`–`000086`).
-- Hoàn thiện 6 phần đầu (`5.1` đến `5.6`) của bài **Workshop: Hệ thống Monitoring & Observability với Telegraf trên AWS**.
+- Hoàn thiện 6 phần đầu (`5.1` đến `5.6`) của bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**.
 
 ### Kế hoạch Tuần 8
 - Học học phần **Container Services** (Lightsail Containers, Amazon EKS, Fargate, CI/CD trên EKS).

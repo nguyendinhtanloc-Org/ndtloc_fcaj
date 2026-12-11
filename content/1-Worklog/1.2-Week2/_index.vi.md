@@ -37,7 +37,7 @@ pre: " <b> 1.2. </b> "
 
 ### Kết quả
 - Nắm vững sự khác biệt giữa IAM User, IAM Group và IAM Role.
-- Thực hành gán IAM Role cho EC2 thành công, tạo tiền đề quan trọng cho việc cấu hình Telegraf Agent gửi metrics lên CloudWatch và S3 trong bài Workshop sau này.
+- Thực hành gán IAM Role cho EC2 thành công, tạo tiền đề quan trọng cho việc cấu hình Apache Iceberg Lakehouse với AWS Glue Data Catalog & Athena v3 trong bài Workshop sau này.
 
 ### Vấn đề gặp phải
 - Ban đầu gán thiếu quyền trong JSON policy dẫn đến lỗi `AccessDenied` khi kiểm thử (Đã giải quyết bằng cách kiểm tra lại ARN và dùng IAM Policy Simulator).
@@ -121,8 +121,8 @@ pre: " <b> 1.2. </b> "
 1. **Bàn luận & Khảo sát đề tài Project (Online cùng nhóm):**
    - Tìm hiểu hai bài toán thực tế cho phần **Proposal**:
      1. **GHN Logistics Analytics Platform**: Phân tích dữ liệu vận chuyển từ GHN API để tối ưu tỷ lệ giao hàng thành công và dự báo chi phí vận chuyển.
-     2. **Real-time Social Media Brand Intelligence Platform**: Thu thập và phân tích cảm xúc (Sentiment Analysis) dữ liệu mạng xã hội theo thời gian thực.
-   - Tìm hiểu song song đề tài **Workshop cá nhân**: Xây dựng hệ thống **Monitoring & Observability sử dụng Telegraf Agent trên AWS** (kết hợp EC2, IAM Role, CloudWatch, S3 Data Lake, SNS và Terraform).
+     2. **Module 03: Data Lakehouse & Apache Iceberg (Member 3)**: Thu thập và phân tích cảm xúc (Sentiment Analysis) dữ liệu mạng xã hội theo thời gian thực.
+   - Tìm hiểu song song đề tài **Workshop cá nhân**: Xây dựng hệ thống **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (kết hợp EC2, IAM Role, CloudWatch, S3 Data Lake, SNS và Terraform).
 2. Tổng hợp danh sách các dịch vụ AWS dự kiến sử dụng và chuẩn bị tài liệu để lên văn phòng ngày 16/10 trao đổi trực tiếp với mentor.
 
 ### Kết quả

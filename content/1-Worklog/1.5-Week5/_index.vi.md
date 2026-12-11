@@ -19,7 +19,7 @@ pre: " <b> 1.5. </b> "
 
 - Hoàn thành trọn vẹn trụ cột **Security** (6 bài lab) và trụ cột **Reliability** (3 bài lab) trong học phần **Optimizing the System - Mastering Cloud Excellence**.
 - Lên văn phòng AWS 2 buổi (**30/10** và **03/11**) để thực hành chuyên sâu về bảo mật, kết nối mạng đa VPC và thảo luận với mentor.
-- Rà soát kiến trúc bảo mật, độ tin cậy và chốt đề cương chính thức cho **Proposal** cùng 11 phần của bài **Workshop Monitoring & Observability với Telegraf trên AWS**.
+- Rà soát kiến trúc bảo mật, độ tin cậy và chốt đề cương chính thức cho **Proposal** cùng 11 phần của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**.
 
 ---
 
@@ -59,7 +59,7 @@ pre: " <b> 1.5. </b> "
    - Cấu hình **AWS WAF** Web ACL bảo vệ ứng dụng trước các cuộc tấn công phổ biến (SQL Injection, XSS, Rate-limiting) và sử dụng **AWS KMS** để tạo Customer Managed Key (CMK) mã hóa dữ liệu trên S3 và EBS.
 3. **Bàn luận về Project tại văn phòng (Buổi chiều):**
    - Cùng mentor rà soát khía cạnh bảo mật cho Project Proposal và Workshop:
-     - Áp dụng IAM Role với quyền tối thiểu (chỉ cho phép `cloudwatch:PutMetricData`, `logs:PutLogEvents` và `s3:PutObject` vào đúng prefix của bucket) cho Telegraf Agent.
+     - Áp dụng IAM Role với quyền tối thiểu (chỉ cho phép `cloudwatch:PutMetricData`, `logs:PutLogEvents` và `s3:PutObject` vào đúng prefix của bucket) cho Apache Iceberg & Athena v3 Lakehouse.
      - Bổ sung mã hóa Server-Side Encryption (SSE-S3 / SSE-KMS) và chặn toàn bộ Public Access trên S3 Data Lake.
 
 ### Kết quả
@@ -109,9 +109,9 @@ pre: " <b> 1.5. </b> "
    - Khi số lượng VPC tăng lên (mô hình Hub-and-Spoke), triển khai **AWS Transit Gateway** để quản lý định tuyến tập trung thay vì phải tạo lưới kết nối phức tạp (full-mesh VPC Peering).
 3. **Bàn luận về Project tại văn phòng (Buổi chiều):**
    - Hoàn thiện và chốt 2 bản tài liệu Proposal trong thư mục `content/2-Proposal/`:
-     - [PROPOSAL: GHN Logistics Analytics Platform](../../2-Proposal/PROPOSAL_GHN_Logistics_Analytics.md)
-     - [PROPOSAL: Real-time Social Media Brand Intelligence Platform](../../2-Proposal/PROPOSAL_Social_Media_Analytics.md)
-   - Thống nhất với mentor cấu trúc 11 phần cho bài **Workshop: Hệ thống Monitoring & Observability với Telegraf trên AWS** (từ 5.1 Tổng quan đến 5.11 Clean-up).
+     - [PROPOSAL: GHN Logistics Analytics Platform](../../2-Proposal/../2-Proposal/)
+     - [PROPOSAL: Module 03: Data Lakehouse & Apache Iceberg (Member 3)](../../2-Proposal/../2-Proposal/)
+   - Thống nhất với mentor cấu trúc 11 phần cho bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (từ 5.1 Tổng quan đến 5.11 Clean-up).
 
 ### Kết quả
 - Hoàn thành trọn vẹn 3/3 bài lab thuộc trụ cột **Reliability**.
@@ -144,7 +144,7 @@ pre: " <b> 1.5. </b> "
 ### Kế hoạch Tuần 6
 - Lên văn phòng AWS vào ngày **10/11**.
 - Hoàn thành 2 trụ cột cuối của *Optimizing the System*: **Performance** (Docker, ECS, CodePipeline, Storage Gateway, FSx, Data Lake, DynamoDB) và **Optimizing Costs** (Savings Plans/RI, EC2 Right-sizing, Cost Visualization, Glue & Athena Cost Analysis).
-- Thử nghiệm thực tế Telegraf Agent trên EC2 và viết **Bài Blog 2** chia sẻ lên cộng đồng AWS.
+- Thử nghiệm thực tế Apache Iceberg & Athena v3 Lakehouse trên EC2 và viết **Bài Blog 2** chia sẻ lên cộng đồng AWS.
 
 ---
 

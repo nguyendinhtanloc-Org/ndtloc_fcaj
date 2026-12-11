@@ -1,5 +1,5 @@
 ---
-title: "Week 6 - Performance, Cost Optimization, Telegraf PoC & Blog 2"
+title: "Week 6 - Performance, Cost Optimization, GHN Lakehouse (Apache Iceberg) PoC & Blog 2"
 menuTitle: "Week 6 (05/11 - 11/11)"
 date: 2024-10-01
 weight: 6
@@ -7,7 +7,7 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-# Week 6 - Performance, Cost Optimization, Telegraf PoC & Blog 2
+# Week 6 - Performance, Cost Optimization, GHN Lakehouse (Apache Iceberg) PoC & Blog 2
 
 ## Time Period
 
@@ -19,7 +19,7 @@ pre: " <b> 1.6. </b> "
 
 - Complete the final two pillars of **Optimizing the System**: **Performance** (8 labs) and **Optimizing Costs** (4 labs).
 - Attend the on-site session at the AWS office on **10/11** to practice advanced cost analysis using **AWS Glue & Amazon Athena** and discuss Workshop cost optimization with mentors.
-- Build a Proof of Concept (PoC) of the Telegraf Agent on EC2 and publish **Blog Post 2** to the AWS community.
+- Build a Proof of Concept (PoC) of the Apache Iceberg & Athena v3 Lakehouse on EC2 and publish **Blog Post 2** to the AWS community.
 
 ---
 
@@ -102,12 +102,12 @@ pre: " <b> 1.6. </b> "
    - Analyzed commitment discounts using **Savings Plans** and **Reserved Instances (RIs)**, and evaluated instance right-sizing with **AWS Compute Optimizer**.
    - Exported the **AWS Cost and Usage Report (CUR)** to Amazon S3, cataloged it with **AWS Glue**, and executed granular SQL cost queries in **Amazon Athena**.
 3. **Project Discussion & PoC Testing at the Office (Afternoon):**
-   - Built a working Proof of Concept (PoC) for the Workshop at the office: provisioned a `t2.micro` EC2 instance, installed the **Telegraf Agent**, configured `/etc/telegraf/telegraf.conf` with system input plugins (`cpu`, `mem`, `disk`, `net`), and pushed custom metrics to **Amazon CloudWatch**.
+   - Built a working Proof of Concept (PoC) for Module 03 (Lakehouse) at the office: started the Docker Compose harness (Trino 435 + MinIO + Iceberg REST + LocalStack), initialized Apache Iceberg tables (`sql/06_create_local_lakehouse.sql`), and tested `MERGE INTO` from `bronze_staging` into `silver.orders`.
    - Discussed CloudWatch Custom Metrics cost optimization with mentors: setting `interval = "60s"` instead of `10s`, filtering only essential metrics (`fieldpass`) to reduce custom metric charges, and archiving raw logs to S3 with Lifecycle Policies transitioning to Glacier.
 
 ### Results
 - Completed the entire **Optimizing the System - Mastering Cloud Excellence** module across all 5 pillars (Operate, Security, Reliability, Performance, Optimizing Costs).
-- Verified the end-to-end Telegraf-to-CloudWatch PoC and gathered mentor insights for **Section 5.10 - Cost Estimation** of the Workshop.
+- Verified the end-to-end GHN Lakehouse (Apache Iceberg)-to-CloudWatch PoC and gathered mentor insights for **Section 5.10 - Cost Estimation** of the Workshop.
 
 ---
 
@@ -117,13 +117,13 @@ pre: " <b> 1.6. </b> "
 **Location:** Home
 
 ### Work Done
-1. Documented the installation commands, `telegraf.conf` templates, and IAM Role policies validated during yesterday's office PoC.
+1. Documented the SQL DDL/DML scripts (`sql/01`–`sql/04`) and `init_lakehouse_local.py` workflow validated during yesterday's office PoC.
 2. **Published Blog Post 2 to the AWS Community:**
    - Authored and shared the second Data Engineering blog post: **"AWS Glue vs AWS Lambda - Which One Should You Choose for Your ETL Workload?"** with the AWS Study Group community.
    - **Post Link:** [AWS Glue vs AWS Lambda - Which One Should You Choose for Your ETL Workload?](https://www.facebook.com/share/p/1MEdvLQcVQ/)
 
 ### Results
-- Prepared production-ready Telegraf configuration snippets for the Workshop guide.
+- Prepared production-ready GHN Lakehouse (Apache Iceberg) configuration snippets for the Workshop guide.
 - Successfully published **Blog Post 2 (2/3)** on the AWS community.
 
 ---
@@ -133,7 +133,7 @@ pre: " <b> 1.6. </b> "
 ### Results Achieved
 - Attended Session 7 at the AWS office (10/11/2026).
 - Completed 12 labs across the **Performance** (`000015`, `000016`, `000017`, `000023`, `000024`, `000025`, `000035`, `000039`) and **Optimizing Costs** (`000042`, `000032`, `000034`, `000040`) pillars.
-- Validated the technical PoC for the *Monitoring & Observability with Telegraf on AWS* Workshop and published **Blog Post 2/3**.
+- Validated the technical PoC for the *Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS* Workshop and published **Blog Post 2/3**.
 
 ### Week 7 Plan
 - Study **Modernize the Application - Cloud-Native Application Transformation** (17 labs covering Microservices, Step Functions, and Serverless architectures with Lambda, API Gateway, SAM, Cognito, SQS/SNS, X-Ray, and AppSync).

@@ -18,7 +18,7 @@ pre: " <b> 1.10. </b> "
 ## Mục Tiêu Tuần 10
 
 - Tham gia **buổi lên văn phòng AWS thứ 10** (dự kiến đăng ký lịch trong tuần 10) để tổng ôn toàn bộ lộ trình **FCJ Workforce Program** và báo cáo tổng duyệt Project Proposal & Workshop với mentor.
-- Thực hiện kiểm thử End-to-End (E2E) toàn bộ bài **Workshop Monitoring & Observability với Telegraf trên AWS** trên tài khoản AWS sạch để kiểm chứng tính chính xác của từng bước hướng dẫn.
+- Thực hiện kiểm thử End-to-End (E2E) toàn bộ bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** trên tài khoản AWS sạch để kiểm chứng tính chính xác của từng bước hướng dẫn.
 - Chỉnh sửa và bổ sung các chi tiết kỹ thuật theo góp ý tổng duyệt của mentor.
 
 ---
@@ -54,7 +54,7 @@ pre: " <b> 1.10. </b> "
    - Cùng mentor và các bạn thực tập sinh nhìn lại các yêu cầu năng lực của chương trình **FCJ Workforce** (từ mức Junior/Middle: Serverless, CI/CD, Monitoring với custom metrics & alerts, 100% IaC với khả năng rollback, bảo mật theo CIS Benchmark).
    - Trao đổi về lộ trình phát triển nghề nghiệp sau kỳ thực tập: hoàn thiện portfolio dự án, định hướng thi chứng chỉ AWS (SAA-C03 / DEA-C01) và cơ hội tham gia cộng đồng **AWS Study Group / AWS Community Builder**.
 2. **Bàn luận & Tổng duyệt Project / Workshop với Mentor (Buổi chiều):**
-   - Trình bày bản hoàn chỉnh của **Proposal** và **Workshop: Hệ thống Monitoring & Observability với Telegraf trên AWS** (đã đáp ứng đầy đủ các tiêu chí của Junior/Middle Project: Monitoring system với custom metrics & alerts, S3 Data Lake, và 100% Infrastructure as Code bằng Terraform).
+   - Trình bày bản hoàn chỉnh của **Proposal** và **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (đã đáp ứng đầy đủ các tiêu chí của Junior/Middle Project: Monitoring system với custom metrics & alerts, S3 Data Lake, và 100% Infrastructure as Code bằng Terraform).
    - Nhận góp ý chi tiết từ mentor cho bước hoàn thiện cuối cùng trước khi đóng gói báo cáo thực tập.
 
 ### Kết quả
@@ -78,13 +78,13 @@ pre: " <b> 1.10. </b> "
 **Địa điểm:** Nhà
 
 ### Công việc đã làm
-1. Thực hiện **Kiểm thử End-to-End (Phần 1 - Triển khai hạ tầng & Telegraf)**:
+1. Thực hiện **Kiểm thử End-to-End (Phần 1 - Triển khai hạ tầng & GHN Lakehouse (Apache Iceberg))**:
    - Chạy bộ script Terraform trong mục `5.8-Terraform` để tự động dựng VPC, Security Group, IAM Role, EC2 instance, S3 Bucket và SNS Topic.
-   - Kiểm tra trạng thái hoạt động của dịch vụ Telegraf trên EC2 (`sudo systemctl status telegraf` và `telegraf --test`).
+   - Kiểm tra toàn vẹn luồng dữ liệu trên môi trường Local Docker (`validate_lakehouse.py`, `run_chaos_suite.py`, `reconcile_pipeline.py`) và chạy `cdk synth --app "python cdk/app.py"` chuẩn bị triển khai lên AWS Staging.
    - Xác nhận custom metrics xuất hiện đầy đủ trên CloudWatch Metrics và raw logs được đẩy định kỳ vào đúng phân vùng trên S3 Data Lake.
 
 ### Kết quả
-- Quy trình khởi tạo hạ tầng bằng Terraform và thu thập dữ liệu qua Telegraf hoạt động mượt mà, không phát sinh lỗi cấu hình.
+- Quy trình khởi tạo hạ tầng bằng Terraform và thu thập dữ liệu qua GHN Lakehouse (Apache Iceberg) hoạt động mượt mà, không phát sinh lỗi cấu hình.
 
 ---
 
@@ -122,7 +122,7 @@ pre: " <b> 1.10. </b> "
 
 ### Kết quả đạt được
 - Hoàn thành buổi học thứ 10 tại văn phòng AWS và tổng kết lộ trình **FCJ Workforce Program**.
-- Kiểm thử End-to-End thành công toàn bộ hệ thống **Workshop Monitoring & Observability với Telegraf trên AWS**.
+- Kiểm thử End-to-End thành công toàn bộ hệ thống **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**.
 
 ### Kế hoạch Tuần 11
 - Đánh giá lại kiến trúc Project & Workshop theo bộ tiêu chuẩn **AWS Well-Architected Framework**.
@@ -133,5 +133,6 @@ pre: " <b> 1.10. </b> "
 ## References
 
 - [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
-- [Telegraf Documentation](https://docs.influxdata.com/telegraf/)
+- [GHN Logistics Analytics Platform (aws-workshop)](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
 - [Terraform AWS Provider Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)

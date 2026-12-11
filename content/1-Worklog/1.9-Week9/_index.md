@@ -56,7 +56,7 @@ pre: " <b> 1.9. </b> "
    - Provisioned an **Amazon SageMaker Notebook Instance / SageMaker Studio** environment connected to training data stored in Amazon S3.
    - Practiced the end-to-end machine learning lifecycle: data preprocessing, model training, deploying a real-time inference endpoint, and cleaning up endpoints after testing to avoid idle compute charges.
 3. **Project Discussion & Internship Report Review at the Office (Afternoon):**
-   - Discussed with mentors how AI/ML services integrate into the Proposal architectures (Amazon SageMaker for delivery time prediction in *GHN Logistics Analytics*, and Amazon Bedrock / Comprehend for sentiment classification in *Social Media Brand Intelligence*).
+   - Discussed with mentors how AI/ML services integrate into the Proposal architectures (Amazon SageMaker for delivery time prediction in *GHN Logistics Analytics*, and Amazon Bedrock / Comprehend for sentiment classification in *GHN Data Lakehouse (Apache Iceberg)*).
    - Reviewed the complete Hugo report structure (`1-Worklog`, `2-Proposal`, `3-BlogsPosted`, `4-EventParticipated`, `5-Workshop`), integrating the 3 published community blog links and office session logs.
 
 ### Results
@@ -80,7 +80,7 @@ pre: " <b> 1.9. </b> "
 **Location:** Home
 
 ### Work Done
-1. Standardized the `2-Proposal` overview pages on the Hugo site, linking both detailed proposals ([GHN Logistics Analytics Platform](../../2-Proposal/PROPOSAL_GHN_Logistics_Analytics.md) and [Real-time Social Media Brand Intelligence Platform](../../2-Proposal/PROPOSAL_Social_Media_Analytics.md)).
+1. Standardized the `2-Proposal` overview pages on the Hugo site, linking both detailed proposals ([GHN Logistics Analytics Platform](../../2-Proposal/../2-Proposal/) and [Module 03: Data Lakehouse & Apache Iceberg (Member 3)](../../2-Proposal/../2-Proposal/)).
 2. Verified architecture diagrams and cost estimation tables across the Proposal documentation.
 
 ### Results
@@ -94,8 +94,8 @@ pre: " <b> 1.9. </b> "
 **Location:** Home
 
 ### Work Done
-1. Reviewed all 11 chapters of `5-Workshop` (**Monitoring & Observability System with Telegraf on AWS**).
-2. Cross-checked `telegraf.conf` snippets, IAM Role JSON policies, and Terraform code blocks for consistency between the Vietnamese (`_index.vi.md`) and English (`_index.md`) guides.
+1. Reviewed all 11 chapters of `5-Workshop` (**Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS**).
+2. Cross-checked the `MERGE INTO` SQL scripts, projection logic (`project_bronze_to_staging.py`), and AWS CDK Python (`cdk/stacks/analytics_stack.py`) against the [aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/) repository for full accuracy.
 
 ### Results
 - Ensured technical accuracy and bilingual consistency across the entire Workshop guide.
