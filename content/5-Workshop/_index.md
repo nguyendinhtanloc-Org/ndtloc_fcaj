@@ -42,3 +42,11 @@ The platform ingests, processes in real time, and analyzes **Giao Hang Nhanh (GH
 9. [5.9 - Automated Unit & Chaos Testing](./5.9-Testing/) — Running 69 Unit Tests, `validate_lakehouse.py`, `verify_webhook_replay.py` & 6 Chaos Tests
 10. [5.10 - Cost Estimation (~$40/month)](./5.10-Cost/) — Full cost breakdown & keeping Lakehouse compute under $2/month
 11. [5.11 - Resource Clean-up](./5.11-Cleanup/) — Stopping local Docker containers and tearing down AWS CDK stacks
+
+---
+
+## System & Lakehouse Architecture
+
+![GHN Logistics Analytics Platform Architecture](/images/2-Proposal/ghn_platform_architecture.svg)
+
+![Module 03 Apache Iceberg Medallion Lakehouse Architecture](/images/2-Proposal/ghn_lakehouse_medallion.svg)

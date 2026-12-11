@@ -45,30 +45,8 @@ Hệ thống thu thập, xử lý thời gian thực và phân tích dữ liệu
 
 ---
 
-## Luồng Dữ Liệu Tổng Thể
+## Luồng Dữ Liệu & Kiến Trúc Chi Tiết
 
-```text
-GHN Webhook ──► API Gateway (HMAC-SHA256) ──► Webhook Receiver Lambda
-                                                    │
-                    ┌───────────────────────────────┼───────────────────────────────┐
-                    ▼                               ▼                               ▼
-             S3 Raw (30d→Glacier)          DynamoDB Watchlist                   SQS FIFO
-                                                                                    │
-                                                                                    ▼
-                                                                            Lambda Processor
-                                                                   ┌────────────────┴────────────────┐
-                                                                   ▼                                 ▼
-                                                           DynamoDB Orders               S3 Bronze JSON + Iceberg
-                                                           (< 15ms lookup)               (iceberg.bronze_staging)
-                                                                                                     │
-                                                                                       Athena v3 / Trino MERGE INTO
-                                                                                                     ▼
-                                                                                      Silver: order_events & orders
-                                                                                      (Two-Level State Machine)
-                                                                                                     │
-                                                                                                     ▼
-                                                                                      Gold: delivery_kpis (0 PII)
-                                                                                                     │
-                                                                                                     ▼
-                                                                                          Amazon QuickSight BI
-```
+![Kiến trúc Tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/ghn_platform_architecture.svg)
+
+![Kiến trúc Module 03 – Apache Iceberg Medallion Lakehouse](/images/2-Proposal/ghn_lakehouse_medallion.svg)
