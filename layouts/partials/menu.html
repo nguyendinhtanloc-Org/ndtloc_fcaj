@@ -10,24 +10,7 @@
   </div>
 
   <div class="highlightable">
-    <div class="sidebar-nav-header">
-      <span class="sidebar-nav-label">
-        {{ if eq .Page.Lang "vi" }}MỤC LỤC BÁO CÁO{{ else }}REPORT SECTIONS{{ end }}
-      </span>
-      <button type="button" id="toggle-all-sections" class="sidebar-toggle-all" title="{{ if eq .Page.Lang "vi" }}Mở rộng / Thu gọn tất cả{{ else }}Expand / Collapse All{{ end }}">
-        <i class="fas fa-compress-alt"></i>
-      </button>
-    </div>
-
     <ul class="topics">
-      <li data-nav-id="{{ .Site.Home.RelPermalink }}" class="dd-item home-item {{ if .IsHome }}active{{ end }}">
-        <a href="{{ .Site.Home.RelPermalink }}">
-          <span class="menu-item-text">
-            <i class="fas fa-home fa-fw" style="margin-right:6px; color:#ff9900;"></i>
-            {{ if eq .Page.Lang "vi" }}Trang Chủ{{ else }}Home{{ end }}
-          </span>
-        </a>
-      </li>
       {{if eq .Site.Params.ordersectionsby "title"}}
         {{range .Site.Home.Sections.ByTitle}}
           {{ template "section-tree-nav" dict "sect" . "currentnode" $currentNode "showvisitedlinks" $showvisitedlinks}}

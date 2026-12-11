@@ -1,118 +1,49 @@
 /* ==========================================================================
-   Modern AWS Cloudscape / GitBook Pro UI Theme (v3 - 120FPS & Dark Mode)
-   Designed for FCAJ Internship Report - Nguyen Dinh Tan Loc (HCMUTE)
+   AWS First Cloud Journey (FCJ) Workshop Theme - Authentic & Refined
+   Faithful to the official FCJ template palette with clean Vietnamese typography
    ========================================================================== */
 
 :root {
-  /* Core Palette - Light Mode */
-  --MAIN-TEXT-color: #1e293b;
-  --MAIN-TITLES-TEXT-color: #0f172a;
-  --MAIN-LINK-color: #0284c7;
-  --MAIN-LINK-HOVER-color: #ea580c;
-  --MAIN-ANCHOR-color: #ff9900;
+  /* Official FCJ Workshop Template Palette */
+  --MAIN-TEXT-color: #2d3748;
+  --MAIN-TITLES-TEXT-color: #1f2937;
+  --MAIN-LINK-color: #4881cd;
+  --MAIN-LINK-HOVER-color: #2b6cb0;
+  --MAIN-ANCHOR-color: #4881cd;
 
-  --BG-CANVAS: #f1f5f9;
-  --BG-CARD: #ffffff;
-  --BG-SUBTLE: #f8fafc;
-  --BORDER-COLOR: #e2e8f0;
-  --TEXT-MUTED: #475569;
+  --MENU-HEADER-BG-color: #283e5b;
+  --MENU-HEADER-BORDER-color: #435c7c;
 
-  --AWS-ORANGE: #ff9900;
-  --AWS-ORANGE-DARK: #e07d04;
-  --AWS-NAVY: #232f3e;
-  --AWS-DARK: #0f172a;
+  --MENU-SEARCH-BG-color: #202c3c;
+  --MENU-SEARCH-BOX-color: #4d6584;
+  --MENU-SEARCH-BOX-ICONS-color: #9bb0c9;
 
-  /* Sidebar Palette */
-  --MENU-HEADER-BG-color: #0f172a;
-  --MENU-HEADER-BORDER-color: #1e293b;
-  --MENU-SEARCH-BG-color: #1e293b;
-  --MENU-SEARCH-BOX-color: #334155;
-  --MENU-SEARCH-BOX-ICONS-color: #94a3b8;
-
-  --MENU-SECTIONS-ACTIVE-BG-color: rgba(15, 23, 42, 0.55);
-  --MENU-SECTIONS-BG-color: #131c2e;
-  --MENU-SECTIONS-LINK-color: #cbd5e1;
+  --MENU-SECTIONS-ACTIVE-BG-color: #12171d;
+  --MENU-SECTIONS-BG-color: #1c222a;
+  --MENU-SECTIONS-LINK-color: #d1d5db;
   --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
-  --MENU-SECTION-ACTIVE-CATEGORY-color: #ff9900;
-  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: rgba(255, 153, 0, 0.16);
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #283e5b;
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #ffffff;
 
-  --MENU-VISITED-color: #38bdf8;
-  --MENU-SECTION-HR-color: #1e293b;
+  --MENU-VISITED-color: #33a1ff;
+  --MENU-SECTION-HR-color: #2a333f;
 
-  /* Typography */
-  --FONT-SANS: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --FONT-MONO: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --FONT-SANS: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --FONT-MONO: "JetBrains Mono", Consolas, Menlo, monospace;
 }
 
-/* Dark Mode Palette */
-body.dark-mode {
-  --MAIN-TEXT-color: #e2e8f0;
-  --MAIN-TITLES-TEXT-color: #f8fafc;
-  --MAIN-LINK-color: #38bdf8;
-  --MAIN-LINK-HOVER-color: #fb923c;
-  --BG-CANVAS: #0b1120;
-  --BG-CARD: #131c2e;
-  --BG-SUBTLE: #1e293b;
-  --BORDER-COLOR: #283548;
-  --TEXT-MUTED: #cbd5e1;
-}
-
-/* ==========================================================================
-   0. Eliminate Legacy Theme Lag (Kill 0.5s all transitions & heavy repaints)
-   ========================================================================== */
-
+/* Remove heavy 0.5s transitions from legacy theme.css to prevent scroll lag */
 .default-animation,
-#header #logo-svg,
-#header #logo-svg path,
 #sidebar,
 #sidebar ul,
 #body,
 #body .padding,
 #body .nav {
-  -webkit-transition: none !important;
-  -moz-transition: none !important;
   transition: none !important;
 }
 
-/* Native 120fps Hardware-Accelerated Sidebar Scrollbar */
-#sidebar .highlightable {
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
-}
-
-#sidebar .highlightable::-webkit-scrollbar {
-  width: 5px;
-}
-
-#sidebar .highlightable::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
-}
-
-#sidebar .ps-scrollbar-x-rail,
-#sidebar .ps-scrollbar-y-rail {
-  display: none !important;
-}
-
-/* Top Reading Progress Bar */
-#reading-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 300px;
-  height: 3px;
-  width: 0%;
-  background: linear-gradient(90deg, #ff9900 0%, #f97316 50%, #38bdf8 100%);
-  z-index: 9999;
-  pointer-events: none;
-  transition: width 0.08s linear;
-}
-
 /* ==========================================================================
-   1. Base Typography & Page Canvas
+   1. Base Typography & Clean White Documentation Canvas
    ========================================================================== */
 
 html,
@@ -121,11 +52,10 @@ html body {
   font-family: var(--FONT-SANS) !important;
   font-size: 15.5px !important;
   font-weight: 400 !important;
-  line-height: 1.74 !important;
-  background-color: var(--BG-CANVAS) !important;
+  line-height: 1.72 !important;
+  background-color: #ffffff !important;
   text-align: left;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 p,
@@ -138,133 +68,34 @@ div {
 }
 
 p {
-  margin: 0.75rem 0 1.05rem;
-  color: var(--TEXT-MUTED);
+  margin: 0.75rem 0 1rem;
+  color: #374151;
 }
 
 strong,
 b {
-  color: var(--MAIN-TITLES-TEXT-color);
+  color: #111827;
   font-weight: 600;
 }
 
-/* Main Content Area & Card Wrapper */
 #body {
-  background-color: var(--BG-CANVAS) !important;
+  background-color: #ffffff !important;
   margin-left: 300px;
 }
 
 #body .padding {
-  padding: 1.4rem 2.75rem 3.5rem !important;
-  max-width: 1140px;
+  padding: 1.5rem 3.5rem 3.5rem !important;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
 #body-inner {
-  background: var(--BG-CARD);
-  padding: 2.35rem 2.85rem 2.85rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
-  border: 1px solid var(--BORDER-COLOR);
-  margin-bottom: 2.5rem;
+  padding: 0.5rem 0 2rem;
+  margin-bottom: 2rem;
 }
 
 /* ==========================================================================
-   2. Quick 12-Week Switcher Bar & Worklog Metadata Badges
-   ========================================================================== */
-
-.week-switcher-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  margin: -0.35rem 0 1.65rem;
-  background: var(--BG-SUBTLE);
-  border: 1px solid var(--BORDER-COLOR);
-  border-radius: 12px;
-}
-
-.week-switcher-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--TEXT-MUTED);
-  margin-right: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.week-switcher-label i {
-  color: var(--AWS-ORANGE);
-}
-
-.week-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 10px;
-  border-radius: 7px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--TEXT-MUTED) !important;
-  background: var(--BG-CARD);
-  border: 1px solid var(--BORDER-COLOR);
-  text-decoration: none !important;
-  transition: all 0.15s ease;
-}
-
-.week-pill:hover {
-  border-color: var(--AWS-ORANGE);
-  color: var(--AWS-ORANGE-DARK) !important;
-  transform: translateY(-1px);
-}
-
-.week-pill.active {
-  background: linear-gradient(135deg, #ff9900 0%, #ea580c 100%);
-  color: #ffffff !important;
-  border-color: transparent;
-  box-shadow: 0 2px 8px rgba(255, 153, 0, 0.35);
-}
-
-/* Worklog Time & Location Metadata Box */
-.worklog-meta-box {
-  background: var(--BG-SUBTLE);
-  border: 1px solid var(--BORDER-COLOR);
-  border-left: 3.5px solid #0284c7;
-  padding: 10px 15px !important;
-  border-radius: 8px;
-  font-size: 0.91rem;
-  margin: 0.65rem 0 1.15rem !important;
-  line-height: 1.65;
-}
-
-/* AWS Office Visit Badge on H2 */
-.office-visit-header {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: linear-gradient(90deg, rgba(255, 153, 0, 0.14) 0%, var(--BG-SUBTLE) 100%) !important;
-}
-
-.office-visit-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #ff9900 0%, #ea580c 100%);
-  color: #ffffff !important;
-  letter-spacing: 0.02em;
-  box-shadow: 0 2px 6px rgba(255, 153, 0, 0.3);
-}
-
-/* ==========================================================================
-   3. Headings & Worklog Daily Timeline Cards
+   2. Clean Headings (Minimalist Technical Documentation Style)
    ========================================================================== */
 
 h1,
@@ -275,634 +106,84 @@ h5,
 h6 {
   font-family: var(--FONT-SANS) !important;
   color: var(--MAIN-TITLES-TEXT-color) !important;
-  letter-spacing: -0.012em !important;
-  line-height: 1.35 !important;
+  letter-spacing: -0.01em !important;
   text-transform: none !important;
+  line-height: 1.35 !important;
 }
 
-/* Page Main Title (H1) */
 #body-inner h1 {
-  font-size: 1.85rem !important;
-  font-weight: 800 !important;
-  color: var(--MAIN-TITLES-TEXT-color) !important;
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
   text-align: left !important;
-  margin-top: 0.15rem !important;
-  margin-bottom: 1.5rem !important;
-  padding-bottom: 0.85rem !important;
-  border-bottom: 3px solid var(--AWS-ORANGE) !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 1.25rem !important;
+  padding-bottom: 0.65rem !important;
+  border-bottom: 2px solid #e5e7eb !important;
 }
 
 #body h1 + hr {
   display: none;
 }
 
-/* Section & Daily Worklog Header (H2) */
 #body-inner h2 {
-  font-size: 1.2rem !important;
+  font-size: 1.3rem !important;
   font-weight: 700 !important;
-  color: var(--MAIN-TITLES-TEXT-color) !important;
-  background: linear-gradient(90deg, rgba(255, 153, 0, 0.1) 0%, var(--BG-SUBTLE) 100%);
-  border: 1px solid var(--BORDER-COLOR);
-  border-left: 4px solid var(--AWS-ORANGE);
-  padding: 0.7rem 1.15rem !important;
-  border-radius: 10px;
-  margin-top: 2.1rem !important;
-  margin-bottom: 1rem !important;
+  color: #283e5b !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.85rem !important;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-/* Sub-sections (H3: Công việc đã làm, Kết quả, Vấn đề gặp phải) */
 #body-inner h3 {
-  font-size: 1.03rem !important;
-  font-weight: 700 !important;
-  color: var(--MAIN-LINK-color) !important;
-  margin-top: 1.25rem !important;
-  margin-bottom: 0.55rem !important;
-  padding-left: 0.65rem;
-  border-left: 3px solid var(--MAIN-LINK-color);
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  margin-top: 1.35rem !important;
+  margin-bottom: 0.5rem !important;
 }
 
 #body-inner h4 {
-  font-size: 0.96rem !important;
+  font-size: 0.98rem !important;
   font-weight: 600 !important;
-  color: var(--MAIN-TITLES-TEXT-color) !important;
+  color: #374151 !important;
   margin-top: 1rem !important;
-  margin-bottom: 0.45rem !important;
+  margin-bottom: 0.4rem !important;
 }
 
-/* Horizontal Divider */
 #body-inner hr {
   border: 0;
-  border-top: 1px dashed var(--BORDER-COLOR) !important;
+  border-top: 1px solid #e5e7eb !important;
   border-bottom: none !important;
   margin: 1.75rem 0;
 }
 
-/* Lists inside Worklog & Docs */
 #body-inner ul,
 #body-inner ol {
-  margin-top: 0.45rem;
-  margin-bottom: 1.05rem;
-  padding-left: 1.45rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
 }
 
 #body-inner li {
-  margin-bottom: 0.42rem;
-  color: var(--TEXT-MUTED);
-  line-height: 1.7;
-}
-
-/* ==========================================================================
-   4. Tables (Worklog Roadmap, Proposal, Cost & Evaluation Tables)
-   ========================================================================== */
-
-#body-inner table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin: 1.2rem 0 1.65rem;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--BORDER-COLOR);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  background: var(--BG-CARD);
-}
-
-#body-inner table th {
-  background: linear-gradient(180deg, #232f3e 0%, #1a2432 100%) !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  font-size: 0.88rem;
-  text-align: left;
-  padding: 12px 15px;
-  border-bottom: 2px solid var(--AWS-ORANGE);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-#body-inner table th:last-child {
-  border-right: none;
-}
-
-#body-inner table td {
-  padding: 11px 15px;
-  border-bottom: 1px solid var(--BORDER-COLOR);
-  border-right: 1px solid var(--BORDER-COLOR);
-  color: var(--TEXT-MUTED);
-  font-size: 0.91rem;
-  vertical-align: top;
-}
-
-#body-inner table td:last-child {
-  border-right: none;
-}
-
-#body-inner table tr:nth-child(even) td {
-  background-color: var(--BG-SUBTLE);
-}
-
-#body-inner table tr:hover td {
-  background-color: rgba(255, 153, 0, 0.08);
-}
-
-/* ==========================================================================
-   5. Code Blocks (macOS Terminal Dots Style) & Blockquotes
-   ========================================================================== */
-
-code,
-kbd,
-pre,
-samp {
-  font-family: var(--FONT-MONO) !important;
-}
-
-/* Inline Code */
-:not(pre) > code {
-  background-color: var(--BG-SUBTLE) !important;
-  color: #ea580c !important;
-  border: 1px solid var(--BORDER-COLOR) !important;
-  border-radius: 6px !important;
-  padding: 2px 6px !important;
-  font-size: 0.85em !important;
-  font-weight: 500;
-  white-space: normal !important;
-  word-break: break-word;
-}
-
-:not(pre) > code + .copy-to-clipboard {
-  display: none !important;
-}
-
-/* Multi-line Code Blocks with macOS Window Header Bar */
-pre {
-  position: relative;
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-  border-radius: 12px !important;
-  padding: 2.35rem 1.25rem 1.15rem !important;
-  margin: 1.15rem 0 1.5rem !important;
-  border: 1px solid #1e293b !important;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-  overflow-x: auto;
-  line-height: 1.58 !important;
-  font-size: 0.86rem;
-}
-
-/* macOS traffic-light dots on top-left of every code block */
-pre::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ff5f56;
-  box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #27c93f;
-  opacity: 0.85;
-}
-
-pre code {
-  background: transparent !important;
-  color: #e2e8f0 !important;
-  border: none !important;
-  padding: 0 !important;
-  font-size: 0.86rem !important;
-  white-space: pre !important;
-}
-
-pre .copy-to-clipboard {
-  position: absolute !important;
-  top: 7px !important;
-  right: 10px !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #cbd5e1 !important;
-  border-radius: 6px !important;
-  padding: 4px 9px !important;
-  cursor: pointer;
-}
-
-pre .copy-to-clipboard:hover {
-  background: var(--AWS-ORANGE) !important;
-  color: #0f172a !important;
-}
-
-.hljs {
-  background: transparent !important;
-}
-
-/* Blockquotes */
-blockquote {
-  background: var(--BG-SUBTLE);
-  border: 1px solid var(--BORDER-COLOR);
-  border-left: 4px solid #0284c7 !important;
-  border-radius: 10px;
-  padding: 0.85rem 1.2rem !important;
-  margin: 1.15rem 0 !important;
-  color: var(--TEXT-MUTED);
-}
-
-blockquote p {
-  margin: 0.3rem 0 !important;
-  color: var(--TEXT-MUTED) !important;
-  font-size: 0.94rem !important;
-}
-
-/* Images */
-#body-inner img {
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  border: 1px solid var(--BORDER-COLOR);
-  margin: 1.25rem auto;
-  max-width: 100%;
-}
-
-/* Links */
-a {
-  color: var(--MAIN-LINK-color);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-a:hover {
-  color: var(--MAIN-LINK-HOVER-color);
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   6. Top Bar, Theme Toggle, Floating Next/Prev & Back-to-Top
-   ========================================================================== */
-
-#top-bar {
-  background: var(--BG-CARD) !important;
-  border: 1px solid var(--BORDER-COLOR);
-  border-radius: 12px;
-  padding: 0.55rem 1.25rem !important;
-  margin-bottom: 1.25rem !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
-#breadcrumbs {
-  font-size: 0.88rem;
-  color: var(--TEXT-MUTED);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-#breadcrumbs .links {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Light / Dark Theme Toggle Button */
-#theme-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--BG-SUBTLE);
-  color: var(--MAIN-TITLES-TEXT-color);
-  border: 1px solid var(--BORDER-COLOR);
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-family: var(--FONT-SANS);
-  cursor: pointer;
-  margin-left: 12px;
-  flex-shrink: 0;
-}
-
-#theme-toggle-btn i {
-  color: var(--AWS-ORANGE);
-}
-
-#theme-toggle-btn:hover {
-  border-color: var(--AWS-ORANGE);
-}
-
-/* Floating Next/Prev Circular Buttons */
-#body .nav.nav-prev,
-#body .nav.nav-next {
-  position: fixed !important;
-  top: 50% !important;
-  bottom: auto !important;
-  transform: translateY(-50%);
-  width: 40px !important;
-  height: 40px !important;
-  border-radius: 50% !important;
-  background: var(--BG-CARD) !important;
-  border: 1px solid var(--BORDER-COLOR) !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
-  font-size: 15px !important;
-  color: var(--TEXT-MUTED) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  z-index: 50;
-  opacity: 0.85;
-}
-
-#body .nav.nav-prev {
-  left: 314px !important;
-}
-
-#body .nav.nav-next {
-  right: 14px !important;
-}
-
-#body .nav.nav-prev > i,
-#body .nav.nav-next > i {
-  display: block !important;
-  line-height: 1 !important;
-}
-
-#body .nav.nav-prev:hover,
-#body .nav.nav-next:hover {
-  background: var(--AWS-ORANGE) !important;
-  color: #0f172a !important;
-  border-color: var(--AWS-ORANGE) !important;
-  opacity: 1;
-}
-
-/* Back-to-Top Floating Button */
-#back-to-top {
-  position: fixed;
-  bottom: 24px;
-  right: 22px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--AWS-NAVY);
-  color: #ffffff;
-  border: 1px solid rgba(255, 153, 0, 0.4);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  cursor: pointer;
-  z-index: 90;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease;
-}
-
-#back-to-top.visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-#back-to-top:hover {
-  background: var(--AWS-ORANGE);
-  color: #0f172a;
-}
-
-/* ==========================================================================
-   7. Left Sidebar Menu (Collapsible Tree Accordion Style)
-   ========================================================================== */
-
-#sidebar {
-  background-color: var(--MENU-SECTIONS-BG-color) !important;
-  border-right: 1px solid #1e293b;
-  font-size: 0.89rem !important;
-  width: 300px;
-}
-
-#sidebar #header-wrapper {
-  background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%) !important;
-  color: var(--MENU-SEARCH-BOX-color);
-  border-bottom: 2px solid var(--AWS-ORANGE) !important;
-  padding: 1.05rem 1rem !important;
-}
-
-#sidebar .searchbox {
-  border: 1px solid var(--MENU-SEARCH-BOX-color) !important;
-  background: var(--MENU-SEARCH-BG-color) !important;
-  border-radius: 8px;
-  overflow: hidden;
-  margin-top: 0.7rem;
-}
-
-#sidebar .searchbox input {
-  color: #f8fafc !important;
-  font-family: var(--FONT-SANS) !important;
-  font-size: 0.86rem !important;
-}
-
-/* Section Header & Expand/Collapse All button */
-.sidebar-nav-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.7rem 1rem 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: 0.35rem;
+  color: #374151;
 }
 
-.sidebar-nav-label {
-  font-size: 0.71rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-  text-transform: uppercase;
-}
+/* ==========================================================================
+   3. Student Profile Card on Homepage (Clean & Natural)
+   ========================================================================== */
 
-.sidebar-toggle-all {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  border-radius: 6px;
-  width: 26px;
-  height: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.74rem;
-  cursor: pointer;
-}
-
-.sidebar-toggle-all:hover {
-  background: var(--AWS-ORANGE);
-  color: #0f172a;
-  border-color: var(--AWS-ORANGE);
-}
-
-/* Topics Tree List */
-#sidebar ul.topics {
-  margin: 0 !important;
-  padding: 0.25rem 0.6rem !important;
-}
-
-#sidebar ul.topics > li {
-  margin-bottom: 3px;
-  border-radius: 8px;
-}
-
-#sidebar ul.topics > li.parent,
-#sidebar ul.topics > li.active {
-  background: var(--MENU-SECTIONS-ACTIVE-BG-color) !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-/* Menu Item Link Row */
-#sidebar ul.topics li > a {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 10px !important;
-  margin: 0 !important;
-  border-radius: 7px;
-  color: var(--MENU-SECTIONS-LINK-color);
-  font-size: 0.88rem !important;
-  line-height: 1.38 !important;
-  text-decoration: none !important;
-}
-
-#sidebar ul.topics > li > a {
-  font-weight: 600;
-  font-size: 0.91rem !important;
-  color: #e2e8f0;
-  padding: 8px 10px !important;
-}
-
-#sidebar ul.topics > li > a b {
-  color: var(--AWS-ORANGE);
-  opacity: 1 !important;
-  font-weight: 700 !important;
-  margin-right: 3px;
-}
-
-#sidebar ul.topics li > a .menu-item-text {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  display: block;
-}
-
-/* Chevron Toggle Button */
-#sidebar .submenu-toggle {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 5px;
-  margin-left: 6px;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.05);
-  flex-shrink: 0;
-}
-
-#sidebar .submenu-toggle:hover {
-  background: rgba(255, 153, 0, 0.25);
-  color: var(--AWS-ORANGE);
-}
-
-#sidebar .submenu-toggle i {
-  font-size: 0.72rem;
-  margin: 0 !important;
-}
-
-/* Submenu Indentation & Vertical Guide Line */
-#sidebar ul.topics ul {
-  padding: 3px 0 6px 0.45rem !important;
-  margin: 2px 0 4px 1.05rem !important;
-  border-left: 1.5px solid #334155;
-}
-
-#sidebar ul.topics ul li {
-  padding-left: 0 !important;
-  text-indent: 0 !important;
-  margin-bottom: 2px;
-}
-
-#sidebar ul.topics ul li > a {
-  font-size: 0.84rem !important;
-  font-weight: 400;
-  padding: 5px 9px !important;
-  color: #cbd5e1;
-}
-
-#sidebar ul.topics ul li > a b {
-  color: #94a3b8;
-  font-weight: 600;
-  margin-right: 2px;
-}
-
-/* Hover & Active States */
-#sidebar ul.topics li > a:hover {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.07) !important;
-}
-
-#sidebar ul.topics li.active > a {
-  background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color) !important;
-  color: var(--AWS-ORANGE) !important;
-  font-weight: 600 !important;
-  border-left: 3px solid var(--AWS-ORANGE);
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-
-#sidebar ul.topics li.active > a b {
-  color: var(--AWS-ORANGE) !important;
-}
-
-#sidebar ul li.visited > a .read-icon {
-  color: var(--MENU-VISITED-color);
-  font-size: 0.72rem;
-  margin-left: 5px;
-  flex-shrink: 0;
-}
-
-/* Shortcuts & Footer in Sidebar */
-#sidebar #shortcuts {
-  padding: 0.5rem 0.6rem;
-}
-
-#sidebar #shortcuts h3 {
-  font-size: 0.71rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.08em;
-  color: #94a3b8 !important;
-  text-transform: uppercase;
-  padding: 0 0.5rem;
-  margin-bottom: 0.35rem;
-}
-
-#sidebar #shortcuts ul li a {
-  font-size: 0.84rem !important;
-  padding: 6px 10px !important;
-  border-radius: 6px;
-}
-
-#sidebar #footer {
-  padding: 14px !important;
-  border-top: 1px solid #1e293b;
-  font-size: 0.82rem;
-  color: #94a3b8;
-}
-
-/* Responsive Mobile View */
 .student-profile-card {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  margin: 1rem 0 1.5rem;
-  background: var(--BG-SUBTLE);
-  border: 1px solid var(--BORDER-COLOR);
-  border-left: 4px solid var(--AWS-ORANGE);
-  border-radius: 12px;
+  gap: 1.4rem;
+  padding: 1.15rem 1.35rem;
+  margin: 1rem 0 1.4rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
 }
 
 .student-avatar-wrap {
@@ -914,28 +195,24 @@ a:hover {
 }
 
 .student-avatar-wrap img {
-  width: 112px !important;
-  height: 112px !important;
+  width: 96px !important;
+  height: 96px !important;
   object-fit: cover;
   border-radius: 50% !important;
-  border: 3px solid var(--AWS-ORANGE) !important;
+  border: 2px solid #cbd5e1 !important;
   margin: 0 !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
 }
 
 .student-info-summary h3 {
-  margin: 0 0 0.25rem !important;
-  padding: 0 !important;
-  border: none !important;
-  font-size: 1.3rem !important;
-  color: var(--MAIN-TITLES-TEXT-color) !important;
+  margin: 0 0 0.2rem !important;
+  font-size: 1.2rem !important;
+  color: #1e293b !important;
 }
 
 .student-role {
-  margin: 0 0 0.5rem !important;
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--TEXT-MUTED);
+  margin: 0 0 0.45rem !important;
+  font-size: 0.92rem;
+  color: #4b5563;
 }
 
 .student-links {
@@ -943,28 +220,361 @@ a:hover {
   font-size: 0.88rem;
 }
 
-@media only screen and (max-width: 960px) {
-  .student-profile-card {
-    flex-direction: column;
-    text-align: center;
-  }
-  #reading-progress-bar {
-    left: 0;
-  }
+/* ==========================================================================
+   4. Tables, Code Blocks, Images & Links
+   ========================================================================== */
 
+#body-inner table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem 0 1.5rem;
+  border: 1px solid #e5e7eb;
+  font-size: 0.92rem;
+}
+
+#body-inner table th {
+  background-color: #283e5b !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid #365173;
+}
+
+#body-inner table td {
+  padding: 9px 14px;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+  vertical-align: top;
+}
+
+#body-inner table tr:nth-child(even) td {
+  background-color: #f9fafb;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--FONT-MONO) !important;
+}
+
+:not(pre) > code {
+  background-color: #f3f4f6 !important;
+  color: #c2410c !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+  font-size: 0.86em !important;
+  white-space: normal !important;
+  word-break: break-word;
+}
+
+:not(pre) > code + .copy-to-clipboard {
+  display: none !important;
+}
+
+pre {
+  position: relative;
+  background-color: #1c222a !important;
+  color: #f3f4f6 !important;
+  border-radius: 6px !important;
+  padding: 1rem 1.2rem !important;
+  margin: 1rem 0 1.35rem !important;
+  border: 1px solid #2a333f !important;
+  overflow-x: auto;
+  line-height: 1.55 !important;
+  font-size: 0.86rem;
+}
+
+pre code {
+  background: transparent !important;
+  color: #e5e7eb !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 0.86rem !important;
+  white-space: pre !important;
+}
+
+pre .copy-to-clipboard {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #d1d5db !important;
+  border-radius: 4px !important;
+  padding: 3px 8px !important;
+  cursor: pointer;
+}
+
+pre .copy-to-clipboard:hover {
+  background: #f19e39 !important;
+  color: #111827 !important;
+}
+
+.hljs {
+  background: transparent !important;
+}
+
+blockquote {
+  background: #f8fafc;
+  border-left: 4px solid #4881cd !important;
+  padding: 0.75rem 1.15rem !important;
+  margin: 1rem 0 !important;
+  color: #4b5563;
+}
+
+blockquote p {
+  margin: 0.25rem 0 !important;
+  font-size: 0.94rem !important;
+  color: #4b5563 !important;
+}
+
+#body-inner img {
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  margin: 1.15rem auto;
+  max-width: 100%;
+}
+
+a {
+  color: var(--MAIN-LINK-color);
+}
+
+a:hover {
+  color: var(--MAIN-LINK-HOVER-color);
+}
+
+.anchor {
+  color: var(--MAIN-ANCHOR-color);
+}
+
+/* ==========================================================================
+   5. Top Bar, Breadcrumbs & Classic FCJ Navigation Arrows
+   ========================================================================== */
+
+#top-bar {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.45rem 1rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+#breadcrumbs {
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+#navigation a.nav-prev,
+#navigation a.nav-next {
+  color: #f19e39 !important;
+  width: 3rem !important;
+  font-size: 30px !important;
+}
+
+#navigation a.nav-prev:hover,
+#navigation a.nav-next:hover {
+  color: #e07d04 !important;
+  background: rgba(241, 158, 57, 0.08) !important;
+}
+
+/* ==========================================================================
+   6. Left Sidebar Menu (Official FCJ Palette + Clean Collapsible Chevrons)
+   ========================================================================== */
+
+#sidebar {
+  background-color: var(--MENU-SECTIONS-BG-color) !important;
+  font-size: 0.89rem !important;
+  width: 300px;
+}
+
+#sidebar .highlightable {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a4654 transparent;
+}
+
+#sidebar .ps-scrollbar-x-rail,
+#sidebar .ps-scrollbar-y-rail {
+  display: none !important;
+}
+
+#sidebar #header-wrapper {
+  background: var(--MENU-HEADER-BG-color) !important;
+  color: var(--MENU-SEARCH-BOX-color);
+  border-bottom: 3px solid var(--MENU-HEADER-BORDER-color) !important;
+  padding: 1rem !important;
+}
+
+#sidebar .searchbox {
+  border-color: var(--MENU-SEARCH-BOX-color) !important;
+  background: var(--MENU-SEARCH-BG-color) !important;
+  border-radius: 4px;
+}
+
+#sidebar .searchbox input {
+  color: #ffffff !important;
+  font-family: var(--FONT-SANS) !important;
+  font-size: 0.86rem !important;
+}
+
+#sidebar .searchbox * {
+  color: var(--MENU-SEARCH-BOX-ICONS-color);
+}
+
+#sidebar ul.topics {
+  margin: 0.5rem 0.65rem !important;
+}
+
+#sidebar ul.topics > li.parent,
+#sidebar ul.topics > li.active {
+  background: var(--MENU-SECTIONS-ACTIVE-BG-color) !important;
+  border-radius: 6px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#sidebar ul.topics li > a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+  border-radius: 5px;
+  color: var(--MENU-SECTIONS-LINK-color);
+  font-size: 0.89rem !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+}
+
+#sidebar ul.topics > li > a {
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+#sidebar ul.topics > li > a b {
+  opacity: 0.8;
+  font-weight: 600 !important;
+  margin-right: 2px;
+}
+
+#sidebar ul.topics li > a .menu-item-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* Subtle Chevron Toggle */
+#sidebar .submenu-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  margin-left: 4px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+#sidebar .submenu-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+#sidebar .submenu-toggle i {
+  font-size: 0.7rem;
+  margin: 0 !important;
+}
+
+#sidebar ul.topics ul {
+  padding: 2px 0 6px 0.6rem !important;
+  margin: 0 0 2px 0.6rem !important;
+  border-left: 1px solid #2f3a47;
+}
+
+#sidebar ul.topics ul li {
+  padding-left: 0 !important;
+  text-indent: 0 !important;
+}
+
+#sidebar ul.topics ul li > a {
+  font-size: 0.84rem !important;
+  padding: 4px 8px !important;
+  color: #cbd5e1;
+}
+
+#sidebar ul.topics li > a:hover {
+  color: var(--MENU-SECTIONS-LINK-HOVER-color) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Official FCJ Active Highlight (White pill, dark navy text) */
+#sidebar ul.topics li.active > a {
+  background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color) !important;
+  color: var(--MENU-SECTION-ACTIVE-CATEGORY-color) !important;
+  font-weight: 600 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#sidebar ul.topics li.active > a .submenu-toggle {
+  color: var(--MENU-SECTION-ACTIVE-CATEGORY-color);
+}
+
+#sidebar ul li.visited > a .read-icon {
+  color: var(--MENU-VISITED-color);
+  font-size: 0.72rem;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+#sidebar hr {
+  border-color: var(--MENU-SECTION-HR-color);
+}
+
+#sidebar #footer {
+  padding: 16px 14px !important;
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+/* Notices (Official FCJ style) */
+div.notices p:first-child:before {
+  position: absolute;
+  top: 2px;
+  color: #fff;
+  font-family: "Font Awesome\ 5 Free";
+  content: "\f06a";
+  font-weight: 900;
+  left: 10px;
+}
+
+div.notices.info p {
+  border-top: 30px solid #fd9827;
+  background: #fff2db;
+}
+
+/* Mobile Responsive */
+@media only screen and (max-width: 960px) {
   #body {
     margin-left: 0;
   }
 
   #body .padding {
-    padding: 1rem 1rem 2.5rem !important;
+    padding: 1rem 1.25rem 2.5rem !important;
   }
 
-  #body-inner {
-    padding: 1.35rem 1.15rem 1.85rem;
-  }
-
-  #body .nav.nav-prev {
-    left: 10px !important;
+  .student-profile-card {
+    flex-direction: column;
+    text-align: center;
   }
 }
