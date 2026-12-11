@@ -1,118 +1,127 @@
 ---
-title: "Proposal - Đề Xuất Dự Án"
-menuTitle: "Proposal (Đề Xuất)"
+title: "Proposal - GHN Logistics Analytics Platform"
+menuTitle: "Proposal (GHN Lakehouse)"
 date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# Proposal - Đề Xuất Dự Án Thực Tập & Workshop
+# Đề Xuất Dự Án: Nền Tảng Dữ Liệu Logistics Cho GHN (GHN Logistics Analytics Platform)
 
-## 1. Tổng Quan Đề Tài
-
-Trong kỳ thực tập **AWS First Cloud AI Journey (FCAJ)** chuyên ngành **Data Engineering**, nhóm và cá nhân đã nghiên cứu, khảo sát và xây dựng các đề xuất giải pháp kiến trúc dữ liệu & giám sát hạ tầng trên nền tảng AWS:
-
-1. **Đề tài Workshop thực hành chính:** [Hệ thống Monitoring & Observability với Telegraf trên AWS](../5-Workshop/) — Xây dựng pipeline thu thập metrics hệ thống chi tiết từ máy chủ EC2 bằng Telegraf Agent, đẩy dữ liệu thời gian thực lên **Amazon CloudWatch**, lưu trữ dài hạn tại **Amazon S3 Data Lake**, cảnh báo tự động qua **Amazon SNS** và triển khai 100% bằng **Terraform (Infrastructure as Code)**.
-2. **Tài liệu Proposal kiến trúc Data Platform chuyên sâu:**
-   - **Đề xuất 1:** **GHN Logistics Analytics Platform** — Hệ thống thu thập, xử lý và phân tích dữ liệu vận chuyển từ GHN API theo kiến trúc Medallion Data Lakehouse (Bronze / Silver / Gold) kết hợp Machine Learning dự báo hiệu suất giao hàng.
-   - **Đề xuất 2:** **Real-time Social Media Brand Intelligence Platform** — Nền tảng thu thập và phân tích cảm xúc (Sentiment Analysis) dữ liệu mạng xã hội theo thời gian thực trên AWS.
+- **Người đề xuất:** Nguyễn Đình Tấn Lộc (Data Engineering – Member 3: Data Lakehouse & Athena Iceberg Engineer)
+- **Vai trò hệ thống:** Nền tảng dữ liệu phía doanh nghiệp / đối tác tích hợp (Merchant Data Platform), kết nối dịch vụ vận chuyển Giao Hàng Nhanh (GHN)
+- **Mã nguồn dự án:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- **Trạng thái:** Kiến trúc đã chốt, hoàn thiện kiểm thử Local Docker (Trino + MinIO + Iceberg REST + LocalStack) & đang triển khai AWS CDK lên môi trường AWS Staging
 
 ---
 
-## 2. Mục Tiêu Dự Án
+## 1. Tóm Tắt Điều Hành (Executive Summary)
 
-### Mục tiêu kỹ thuật (Technical Objectives)
-- **Tự động hóa thu thập dữ liệu (Data & Metrics Ingestion):** Thu thập tự động metrics hệ thống (CPU, RAM, Disk I/O, Network) và dữ liệu nghiệp vụ theo thời gian thực với độ trễ thấp (< 60 giây).
-- **Lưu trữ phân tầng tối ưu (Medallion Data Lake):** Tổ chức dữ liệu trên **Amazon S3** theo phân vùng thời gian (`year/month/day`), định dạng nén cột **Apache Parquet** và áp dụng **S3 Lifecycle Policy** để tối ưu chi phí lưu trữ dài hạn.
-- **Giám sát & Cảnh báo chủ động (Proactive Monitoring & Alerting):** Trực quan hóa dữ liệu trên **CloudWatch Dashboard / Amazon QuickSight** và tự động gửi cảnh báo qua **Amazon SNS** ngay khi vượt ngưỡng.
-- **Infrastructure as Code (IaC):** Tự động hóa 100% việc khởi tạo và hủy hạ tầng bằng **Terraform** nhằm đảm bảo tính nhất quán và khả năng tái lập.
+Hệ thống thu thập, xử lý thời gian thực và phân tích dữ liệu vận đơn **Giao Hàng Nhanh (GHN)** trên AWS bằng hai đường dữ liệu tách biệt:
 
-### Mục tiêu kinh doanh & vận hành (Business Objectives)
-- Giảm thời gian phát hiện sự cố hạ tầng và bất thường dữ liệu (MTTD) từ hàng giờ xuống dưới **1–2 phút**.
-- Kiểm soát chặt chẽ chi phí vận hành đám mây nhờ kiến trúc Serverless / Managed Services và cơ chế cảnh báo ngân sách (**AWS Budgets**).
+| Tiêu chí | Đường phục vụ vận hành (Serving) | Đường phục vụ phân tích (Analytics Lakehouse) |
+|----------|----------------------------------|-----------------------------------------------|
+| **Nguồn chính** | Webhook (GHN đẩy sang) | Webhook + đối soát bù giờ hằng ngày (03:00) |
+| **Lưu trữ phục vụ** | Amazon DynamoDB (tra cứu 1 đơn) | **Apache Iceberg trên S3** (Bronze → Staging → Silver → Gold) |
+| **Engine xử lý** | AWS Lambda | **Amazon Athena Engine v3 Serverless** (`MERGE INTO`) |
+| **Độ tươi dữ liệu** | `< 5 giây` | `<= 60 phút` |
+| **Người dùng** | CSKH, Vận hành | BI / Phân tích (Amazon QuickSight) |
 
----
+### Ba quyết định kiến trúc cốt lõi
+1. **Webhook-first, polling chỉ để đối soát:** Polling toàn bộ 60.000–90.000 đơn mở mỗi 5 phút sẽ tạo 17–26 triệu API call/ngày (~200–300 call/giây) và chắc chắn bị GHN rate-limit (`429`). Do đó, hệ thống nhận Webhook làm luồng chính, còn Polling chỉ chạy 1 lần/ngày lúc `03:00` để bù các webhook bị rớt.
+2. **Apache Iceberg + Athena v3 Serverless thay vì AWS Glue PySpark (ADR 005):** Đơn hàng đổi trạng thái 5–7 lần trong vòng đời nên cần upsert theo dòng. **Athena v3 `MERGE INTO`** serverless giải quyết trọn vẹn với chi phí **dưới $2/tháng**, thay vì bật cụm Glue Spark hằng giờ (`$30–$60/tháng`).
+3. **Không ghi đè trạng thái đã kết thúc (Two-Level State Machine):** Đơn đã `delivered` (hoặc thuộc 7 nhóm terminal states) không bao giờ bị một event cũ đến muộn ghi đè, đồng thời vẫn cho phép vòng lặp giao lại hợp lệ (`delivery_attempt = 2`).
 
-## 3. Phạm Vi Dự Án (Scope)
-
-| Hạng mục | Trong phạm vi (In-Scope) | Ngoài phạm vi (Out-of-Scope) |
-|----------|--------------------------|------------------------------|
-| **Hạ tầng & Mạng** | Amazon VPC, Public/Private Subnets, Security Groups, IAM Roles (Least Privilege) | Kết nối phần cứng Direct Connect vật lý tại Data Center |
-| **Thu thập & Giám sát** | EC2, Telegraf Agent, CloudWatch Custom Metrics, CloudWatch Logs, CloudWatch Alarms, Amazon SNS | Các công cụ APM thương mại trả phí bên thứ ba (Datadog, New Relic) |
-| **Lưu trữ & Phân tích** | Amazon S3 Data Lake (Bronze/Silver/Gold), S3 Lifecycle, AWS Glue Data Catalog, Amazon Athena, QuickSight | Hệ thống Data Warehouse on-premises truyền thống |
-| **Tự động hóa (IaC)** | Terraform scripts (`main.tf`, `variables.tf`, `outputs.tf`) tự động dựng và dọn dẹp tài nguyên | Đa đám mây (Multi-cloud GCP/Azure) |
+Chi phí ước tính toàn hệ thống: **~$40/tháng**, nằm gọn trong hạn mức credit `$200` cho 3 tháng.
 
 ---
 
-## 4. Kiến Trúc Hệ Thống
+## 2. Bối Cảnh & Vấn Đề Cần Giải Quyết
 
-### 4.1 Kiến trúc Tổng thể Data & Analytics Platform
+Ba đặc điểm của dữ liệu vận đơn GHN quyết định toàn bộ kiến trúc:
+- **Quy mô:** ~30.000 đơn/ngày, 60.000–90.000 đơn đang mở tại mọi thời điểm.
+- **Biến động trạng thái (Mutable):** Mỗi đơn chuyển qua 5–7 trạng thái (`ready_to_pick` → `picking` → `storing` → `delivering` → `delivered`), không phải dữ liệu append-only thuần.
+- **API không hỗ trợ list-orders:** Phải biết `order_code` mới gọi được chi tiết đơn, nên danh sách đơn đang mở (Watchlist) phải được quản lý như một **state của pipeline** trên DynamoDB.
+
+---
+
+## 3. Mục Tiêu & Phạm Vi
+
+### Mục tiêu
+- Thu thập **100% sự kiện trạng thái** của mỗi đơn hàng, kể cả khi webhook bị rớt mạng.
+- Tra cứu trạng thái 1 đơn hàng trên DynamoDB trong **`< 15 ms`**.
+- Cập nhật báo cáo KPI vận hành (FADR, Return Rate, OTDR, Lead Time) trong **`<= 60 phút`**.
+- Tuân thủ **Luật Bảo vệ Dữ liệu Cá nhân 91/2025/QH15**: tầng BI không nhìn thấy PII thô (sử dụng View che mờ `orders_masked` và quy trình `REDACTED`).
+
+### Ngoài phạm vi (Out-of-Scope)
+- Không quản lý danh mục sản phẩm, tồn kho, đối soát tiền mặt.
+- Không thay thế hệ thống OMS nội bộ của doanh nghiệp.
+
+---
+
+## 4. Kiến Trúc Tổng Thể (5 Modules)
+
 ![Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
 
 ![Edge & Ingestion Architecture](/images/2-Proposal/edge_architecture.jpeg)
 
-### 4.2 Kiến trúc Workshop Monitoring & Observability với Telegraf trên AWS
+### Tầng dữ liệu & Nguồn sự thật (Single Source of Truth)
+
+| Tầng | Lưu trữ | Vai trò nguồn sự thật | Thời gian lưu giữ |
+|------|---------|-----------------------|-------------------|
+| **Raw** | S3 `raw/` | Sao lưu nguyên bản mọi payload Webhook/API | 30 ngày Standard → Glacier, hết hạn 365 ngày |
+| **Bronze & Staging** | S3 `bronze_staging/` (JSON + Iceberg) | Dữ liệu đầu vào chuẩn hóa & bảng cách ly lỗi `quarantine_records` | Rolling buffer 7–30 ngày |
+| **Silver** | Iceberg `ghn_analytics.orders` & `order_events` | Trạng thái hiện hành + nhật ký chuyển trạng thái bất biến | Không giới hạn |
+| **Gold** | Iceberg `ghn_analytics.delivery_kpis`, `shop_daily_kpis`, `route_kpis` | KPI vận hành tổng hợp (0 cột PII) | Không giới hạn |
+| **Serving** | DynamoDB (`orders`, `watchlist`, `state`) | Tra cứu điểm 1 đơn (`< 15 ms`) & khóa phân tán | Không giới hạn |
+| **Lỗi (DLQ)** | SQS DLQ | Lưu mọi bản ghi malformed để replay qua `replay_dlq.py` | 14 ngày |
+
+---
+
+## 5. Thiết Kế Cốt Lõi: Two-Level State Machine & Lakehouse (Phần Phụ Trách Member 3)
+
+Thứ tự ưu tiên chống lệch đồng hồ (clock skew) và chống event cũ ghi đè được áp dụng đồng nhất trên cả DynamoDB (`ddb_writer.py`) và Apache Iceberg (`sql/03_merge_orders.sql`):
+
+```text
+is_terminal DESC > delivery_attempt DESC > phase_rank DESC > updated_at DESC
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        AWS Cloud (ap-southeast-1)               │
-│                                                                 │
-│  ┌─────────────┐      ┌──────────────┐      ┌─────────────┐    │
-│  │   EC2       │      │  CloudWatch  │      │     SNS     │    │
-│  │  (Telegraf) │─────►│   Metrics    │─────►│   Alerts    │    │
-│  └──────┬──────┘      └──────┬───────┘      └──────┬──────┘    │
-│         │                    │                     │            │
-│         │             ┌──────┴───────┐             │            │
-│         ▼             ▼              ▼             ▼            │
-│  ┌─────────────┐  ┌──────────┐  ┌──────────┐ ┌───────────┐     │
-│  │  Amazon S3  │◄─│CloudWatch│  │CloudWatch│ │   Email   │     │
-│  │ (Data Lake) │  │   Logs   │  │Dashboard │ │   Alert   │     │
-│  └─────────────┘  └──────────┘  └──────────┘ └───────────┘     │
-└─────────────────────────────────────────────────────────────────┘
-```
+
+1. **Trạng thái kết thúc là bất biến:** 7 trạng thái terminal (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) không bị ghi đè bởi sự kiện cũ đến muộn.
+2. **Đếm số lượt giao (`delivery_attempt`):** Tính từ mảng `log` lịch sử (`1 + số lần delivery_fail trước đó`). Nhờ `delivery_fail` không phải terminal state, lần giao lại (`attempt = 2`) ghi đè hợp lệ lên lần giao lỗi (`attempt = 1`).
+3. **Bảo trì Lakehouse tách khung giờ (chống lỗi Iceberg OCC):** Step Functions chạy `MERGE` mỗi giờ, còn `OPTIMIZE REWRITE DATA USING BIN_PACK` và `VACUUM` chạy tách biệt lúc `02:00 AM ICT` hàng ngày.
 
 ---
 
-## 5. Lộ Trình Thực Hiện (Timeline 12 Tuần)
+## 6. Bảo Mật, Kiểm Thử & Ước Tính Chi Phí
 
-| Giai đoạn | Thời gian | Nội dung thực hiện | Trạng thái |
-|-----------|-----------|--------------------|------------|
-| **Giai đoạn 1: Nền tảng & Khảo sát** | Tuần 1 – Tuần 3 | Học nền tảng AWS (Budgets, IAM, VPC, EC2, S3, RDS, CloudWatch); khảo sát bài toán và thảo luận ý tưởng với mentor tại văn phòng | ✅ Hoàn thành |
-| **Giai đoạn 2: Thiết kế & Chốt Proposal** | Tuần 4 – Tuần 5 | Học Migration, Operate, Security, Reliability; hoàn thiện sơ đồ kiến trúc, ước tính chi phí và chốt đề cương 11 phần của Workshop | ✅ Hoàn thành |
-| **Giai đoạn 3: Thử nghiệm PoC & Xây dựng Workshop** | Tuần 6 – Tuần 8 | Học Performance, Cost Optimization, Modernize App, Containers, Data & Analytics; dựng PoC Telegraf, viết code Terraform và hoàn thành 11 chương Workshop | ✅ Hoàn thành |
-| **Giai đoạn 4: Kiểm thử E2E & Tổng kết** | Tuần 9 – Tuần 12 | Học QuickSight & SageMaker; kiểm thử End-to-End, đánh giá Well-Architected, đồng bộ song ngữ và hoàn tất báo cáo thực tập | ✅ Hoàn thành |
+### Bảo mật & Tuân thủ Luật 91/2025/QH15
+- **Mã hóa at-rest:** S3 Raw/Curated dùng AWS KMS CMK (có key rotation); DynamoDB và SQS dùng AWS-managed KMS.
+- **Masking ở tầng BI:** View `ghn_analytics.orders_masked` che mờ `to_phone` (`090*****89`) và `to_name` (`N***`).
+- **Right to be Forgotten:** Script `scripts/redact_order.py` cập nhật PII sang `'REDACTED'` đồng bộ trên cả DynamoDB và Iceberg `silver.orders`.
 
----
+### Kiểm thử tự động
+- **69/69 Unit Tests** pass 100% không cần mạng (`python3 run_tests.py`).
+- **6 kịch bản Chaos Tests (`TC-01` → `TC-06`)** chạy trên Docker Harness (Trino 435 + MinIO + Iceberg REST + LocalStack) kiểm chứng FIFO sequencing, giao lại lần 2, chống out-of-order stale, idempotent event log, bung mảng `log` và Athena/Trino SQL parity.
 
-## 6. Ước Tính Chi Phí (Cost Estimation)
+### Ước tính chi phí hàng tháng
 
-Chi phí ước tính hàng tháng tại region **ap-southeast-1 (Singapore)** cho môi trường thực hành / PoC:
-
-| Dịch vụ AWS | Cấu hình sử dụng | Chi phí ước tính / tháng (USD) | Ghi chú |
-|-------------|------------------|--------------------------------|---------|
-| **Amazon EC2** | 1 x `t2.micro` / `t3.micro` (Linux) | $0.00 – $8.50 | Miễn phí 750 giờ/tháng trong AWS Free Tier |
-| **Amazon CloudWatch Metrics** | ~10 Custom Metrics từ Telegraf (`interval = 60s`) | ~$3.00 | $0.30 / custom metric / tháng |
-| **Amazon CloudWatch Logs & Dashboards** | < 5 GB logs ingested, 1 Dashboard (≤ 50 metrics) | $0.00 – $1.50 | Nằm trong hạn mức Free Tier (5 GB logs + 3 Dashboards) |
-| **Amazon S3 (Data Lake)** | < 5 GB lưu trữ metrics & logs + Lifecycle sang Glacier | ~$0.12 | $0.023 / GB (S3 Standard) |
-| **Amazon SNS** | Email notifications (< 1,000 emails/tháng) | $0.00 | Miễn phí 1,000 email notifications đầu tiên |
-| **AWS Glue & Amazon Athena** | Truy vấn phân tích dữ liệu trên S3 Data Lake | ~$1.00 – $2.50 | $5.00 / TB dữ liệu quét (tối ưu nhờ nén Parquet) |
-| **Tổng cộng** | | **~$4.12 – $15.62 / tháng** | Tối ưu trong ngân sách sinh viên thực tập |
-
----
-
-## 7. Rủi Ro & Giải Pháp Giảm Thiểu (Risks & Mitigation)
-
-| Rủi ro | Mức độ | Nguyên nhân | Giải pháp giảm thiểu |
-|--------|--------|-------------|----------------------|
-| **Phát sinh chi phí CloudWatch Custom Metrics cao** | Trung bình | Cấu hình Telegraf gửi quá nhiều metrics không cần thiết hoặc chu kỳ gửi quá dày (`10s`) | Đặt `interval = "60s"`, dùng `fieldpass` chỉ giữ lại metrics quan trọng và cài đặt **AWS Budgets** cảnh báo ở ngưỡng 50%, 80%, 100% |
-| **Lỗi phân quyền khi đẩy dữ liệu lên CloudWatch / S3** | Trung bình | EC2 thiếu quyền hoặc cấu hình sai Access Key | Sử dụng **IAM Role & Instance Profile** gắn trực tiếp vào EC2 theo nguyên tắc Least Privilege, không hard-code Access Key |
-| **Quên tắt tài nguyên sau khi thực hành lab** | Cao | Khởi tạo thủ công nhiều dịch vụ trên Console rồi bỏ sót | Quản lý hạ tầng bằng **Terraform** (`terraform destroy`) và kiểm tra định kỳ bằng AWS Cost Explorer / Tag Editor |
+| Dịch vụ AWS | Quy cách & tải dự kiến | Chi phí / tháng (USD) |
+|-------------|------------------------|-----------------------|
+| **API Gateway + Lambda** | Webhook Receiver (~100k req/tháng) + Processor + Reconciler | ~$1.20 |
+| **SQS FIFO + DLQ** | Hàng đợi đảm bảo thứ tự theo `order_code` | ~$0.40 |
+| **Amazon S3** | 10 GB Raw (Glacier) + 20 GB Silver/Gold Iceberg | ~$1.20 |
+| **Amazon DynamoDB** | On-demand (~1M writes + 2M reads/tháng) | ~$2.50 |
+| **Amazon Athena v3 Serverless** | `MERGE INTO` 24 lần/ngày (~50 MB scan/lần) + truy vấn BI | ~$1.50 |
+| **Amazon QuickSight** | 1 Author + Reader sessions | ~$29.00 |
+| **KMS, CloudWatch, Secrets Manager** | Key rotation, log retention 14 ngày, budget alerts | ~$4.50 |
+| **Tổng cộng** | **Toàn bộ nền tảng End-to-End** | **~$40.30 / tháng** |
 
 ---
 
 ## References
 
-- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
-- [Telegraf Documentation](https://docs.influxdata.com/telegraf/)
-- [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/)
-- [AWS Pricing Calculator](https://calculator.aws/)
+- [GitHub Repository: GHN Logistics Analytics Platform](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
+- [Amazon Athena Iceberg Tables Guide](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)
+- [AWS CDK Python Reference](https://docs.aws.amazon.com/cdk/api/v2/python/)

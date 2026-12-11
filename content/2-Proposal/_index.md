@@ -1,118 +1,127 @@
 ---
-title: "Proposal - Project Proposal"
-menuTitle: "Project Proposal"
+title: "Proposal - GHN Logistics Analytics Platform"
+menuTitle: "Proposal (GHN Lakehouse)"
 date: 2024-10-01
 weight: 3
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# Proposal - Internship & Workshop Project Proposal
+# Technical Proposal: GHN Logistics Analytics Platform
 
-## 1. Project Overview
-
-During the **AWS First Cloud AI Journey (FCAJ)** internship in the **Data Engineering** track, our team and I researched and designed cloud data analytics and infrastructure observability solutions on AWS:
-
-1. **Primary Hands-on Workshop Project:** [Monitoring & Observability System with Telegraf on AWS](../5-Workshop/) — Building an end-to-end observability pipeline that collects granular OS/application metrics from EC2 instances using the Telegraf Agent, streams real-time metrics to **Amazon CloudWatch**, archives long-term logs into an **Amazon S3 Data Lake**, triggers automated alerts via **Amazon SNS**, and provisions 100% of the infrastructure using **Terraform (Infrastructure as Code)**.
-2. **In-depth Data Platform Architecture Proposals:**
-   - **Proposal 1:** **GHN Logistics Analytics Platform** — Ingesting, transforming, and analyzing delivery logistics data from GHN APIs using a Medallion Data Lakehouse architecture (Bronze / Silver / Gold) integrated with Machine Learning for delivery performance prediction.
-   - **Proposal 2:** **Real-time Social Media Brand Intelligence Platform** — Real-time social media ingestion and sentiment analysis platform on AWS.
+- **Author:** Nguyen Dinh Tan Loc (Data Engineering – Member 3: Data Lakehouse & Athena Iceberg Engineer)
+- **System Role:** Merchant Data Platform integrating with Giao Hang Nhanh (GHN) shipping services
+- **Project Repository:** [https://github.com/nguyendinhtanloc-Org/aws-workshop/](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- **Status:** Finalized architecture, verified on Local Docker Harness (Trino 435 + MinIO + Iceberg REST + LocalStack), currently deploying AWS CDK stacks to AWS Staging
 
 ---
 
-## 2. Project Objectives
+## 1. Executive Summary
 
-### Technical Objectives
-- **Automated Data & Metrics Ingestion:** Collect granular system metrics (CPU, Memory, Disk I/O, Network) and operational datasets continuously with low latency (< 60 seconds).
-- **Tiered Data Lake Storage (Medallion Architecture):** Organize datasets on **Amazon S3** using time-based partitioning (`year/month/day`), columnar **Apache Parquet** compression, and **S3 Lifecycle Policies** for cost-effective long-term retention.
-- **Proactive Monitoring & Alerting:** Visualize operational health on **CloudWatch Dashboards / Amazon QuickSight** and dispatch automated threshold alerts via **Amazon SNS**.
-- **Infrastructure as Code (IaC):** Automate 100% of resource provisioning and teardown using **Terraform** for reproducibility and zero configuration drift.
+The platform ingests, processes in real time, and analyzes **Giao Hang Nhanh (GHN)** shipment events on AWS via two dedicated paths:
 
-### Business & Operational Objectives
-- Reduce Mean Time to Detect (MTTD) infrastructure bottlenecks and data anomalies from hours to under **1–2 minutes**.
-- Maintain strict cloud cost governance through serverless/managed services and **AWS Budgets** threshold alerts.
+| Aspect | Real-Time Serving Path | Analytical Lakehouse Path |
+|--------|------------------------|---------------------------|
+| **Primary Source** | GHN Webhook (push) | Webhook + daily 03:00 reconciliation |
+| **Storage Layer** | Amazon DynamoDB (point lookup) | **Apache Iceberg on S3** (Bronze → Staging → Silver → Gold) |
+| **Compute Engine** | AWS Lambda | **Amazon Athena Engine v3 Serverless** (`MERGE INTO`) |
+| **Data Freshness** | `< 5 seconds` | `<= 60 minutes` |
+| **Consumers** | Customer Support, Operations | BI / Analytics (Amazon QuickSight) |
 
----
+### Three Core Architectural Decisions
+1. **Webhook-first, polling strictly for reconciliation:** Polling 60,000–90,000 open orders every 5 minutes generates 17–26M API calls/day and triggers GHN rate-limiting (`429`). Polling runs once daily at `03:00` solely to heal missed webhooks.
+2. **Apache Iceberg + Athena v3 Serverless over Scheduled Glue PySpark (ADR 005):** Orders transition 5–7 times across their lifecycle, requiring row-level upserts. Serverless **Athena v3 `MERGE INTO`** achieves this for **under $2/month**, avoiding `$30–$60/month` hourly Glue Spark clusters.
+3. **Immutable Terminal States (Two-Level State Machine):** Terminal orders (`delivered`, `returned`, `cancelled`, etc.) are never overwritten by delayed stale events, while valid second delivery attempts (`delivery_attempt = 2`) are cleanly preserved.
 
-## 3. Project Scope
-
-| Category | In-Scope | Out-of-Scope |
-|----------|----------|--------------|
-| **Networking & Security** | Amazon VPC, Public/Private Subnets, Security Groups, IAM Roles (Least Privilege) | Physical on-premises AWS Direct Connect circuits |
-| **Ingestion & Observability** | EC2, Telegraf Agent, CloudWatch Custom Metrics, CloudWatch Logs, CloudWatch Alarms, Amazon SNS | Paid third-party commercial APM SaaS (Datadog, New Relic) |
-| **Storage & Analytics** | Amazon S3 Data Lake (Bronze/Silver/Gold), S3 Lifecycle, AWS Glue Data Catalog, Amazon Athena, QuickSight | Legacy on-premises Data Warehouse appliances |
-| **Automation (IaC)** | Terraform scripts (`main.tf`, `variables.tf`, `outputs.tf`) for automated deployment and cleanup | Multi-cloud deployments (GCP/Azure) |
+Estimated total monthly cost: **~$40/month**, comfortably within the `$200` 3-month AWS credit budget.
 
 ---
 
-## 4. System Architecture
+## 2. Context & Business Problem
 
-### 4.1 Data & Analytics Platform Architecture
+Three domain characteristics drive the platform architecture:
+- **Scale:** ~30,000 orders/day with 60,000–90,000 active open orders at any given time.
+- **Mutable Lifecycle:** Orders undergo 5–7 status transitions (`ready_to_pick` → `picking` → `storing` → `delivering` → `delivered`), requiring ACID upsert semantics rather than append-only Parquet files.
+- **No List-Orders API:** GHN requires an explicit `order_code` to fetch order details, making the active Watchlist a stateful pipeline table in DynamoDB.
+
+---
+
+## 3. Objectives & Scope
+
+### Objectives
+- Capture **100% of shipment status transitions**, including recovery from webhook network drops.
+- Deliver single-order point lookups in DynamoDB under **`15 ms`**.
+- Refresh operational BI KPIs (FADR, Return Rate, OTDR, Lead Time) within **`<= 60 minutes`**.
+- Comply with **Vietnam Personal Data Protection Law 91/2025/QH15**: BI consumers query masked views (`orders_masked`) with zero raw PII exposure.
+
+### Out-of-Scope
+- Product catalog, inventory management, and cash-on-delivery accounting reconciliation.
+- Replacing the merchant's internal OMS.
+
+---
+
+## 4. System Architecture (5 Independent Modules)
+
 ![Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
 
 ![Edge & Ingestion Architecture](/images/2-Proposal/edge_architecture.jpeg)
 
-### 4.2 Workshop Architecture: Monitoring & Observability with Telegraf on AWS
+### Data Layers & Single Source of Truth
+
+| Layer | Storage | Single Source of Truth For | Retention |
+|-------|---------|----------------------------|-----------|
+| **Raw** | S3 `raw/` | Immutable backup of all incoming Webhook/API payloads | 30 days Standard → Glacier, expires at 365 days |
+| **Bronze & Staging** | S3 `bronze_staging/` (JSON + Iceberg) | Normalized analytical staging & `quarantine_records` | 7–30 day rolling buffer |
+| **Silver** | Iceberg `ghn_analytics.orders` & `order_events` | Current order state + append-only event audit log | Unlimited |
+| **Gold** | Iceberg `ghn_analytics.delivery_kpis`, `shop_daily_kpis`, `route_kpis` | Aggregated operational KPIs (zero PII columns) | Unlimited |
+| **Serving** | DynamoDB (`orders`, `watchlist`, `state`) | Sub-15ms single-order lookup & distributed fencing lease | Unlimited |
+| **Dead-Letter** | SQS DLQ | Failed/malformed payloads replayable via `replay_dlq.py` | 14 days |
+
+---
+
+## 5. Core Design: Two-Level State Machine & Lakehouse (Member 3 Ownership)
+
+The deterministic priority rule preventing clock-skew and out-of-order corruption is enforced identically across DynamoDB (`ddb_writer.py`) and Apache Iceberg (`sql/03_merge_orders.sql`):
+
+```text
+is_terminal DESC > delivery_attempt DESC > phase_rank DESC > updated_at DESC
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        AWS Cloud (ap-southeast-1)               │
-│                                                                 │
-│  ┌─────────────┐      ┌──────────────┐      ┌─────────────┐    │
-│  │   EC2       │      │  CloudWatch  │      │     SNS     │    │
-│  │  (Telegraf) │─────►│   Metrics    │─────►│   Alerts    │    │
-│  └──────┬──────┘      └──────┬───────┘      └──────┬──────┘    │
-│         │                    │                     │            │
-│         │             ┌──────┴───────┐             │            │
-│         ▼             ▼              ▼             ▼            │
-│  ┌─────────────┐  ┌──────────┐  ┌──────────┐ ┌───────────┐     │
-│  │  Amazon S3  │◄─│CloudWatch│  │CloudWatch│ │   Email   │     │
-│  │ (Data Lake) │  │   Logs   │  │Dashboard │ │   Alert   │     │
-│  └─────────────┘  └──────────┘  └──────────┘ └───────────┘     │
-└─────────────────────────────────────────────────────────────────┘
-```
+
+1. **Terminal Immunity:** The 7 terminal states (`delivered`, `returned`, `cancelled`, `lost`, `damage`, `scrap`, `exception`) cannot be overwritten by stale events.
+2. **Delivery Attempt Tracking:** Computed from the `log` history array (`1 + prior delivery_fail count`). Since `delivery_fail` is non-terminal, retry attempts (`attempt = 2`) validly supersede failed attempts (`attempt = 1`).
+3. **OCC-Safe Maintenance Scheduling:** Hourly `MERGE` jobs and daily `02:00 AM ICT` `OPTIMIZE BIN_PACK` + `VACUUM` jobs are orchestrated in non-overlapping Step Functions windows to avoid Iceberg commit conflicts.
 
 ---
 
-## 5. Implementation Timeline (12 Weeks)
+## 6. Security, Testing & Monthly Cost Estimation
 
-| Phase | Timeline | Key Activities | Status |
-|-------|----------|----------------|--------|
-| **Phase 1: Foundations & Discovery** | Week 1 – Week 3 | Completed AWS Foundation labs (Budgets, IAM, VPC, EC2, S3, RDS, CloudWatch); researched business problems and discussed concepts with mentors at the AWS office | ✅ Completed |
-| **Phase 2: Architecture Design & Proposal** | Week 4 – Week 5 | Studied Migration, Operate, Security, Reliability pillars; finalized architecture diagrams, cost estimates, and the 11-chapter Workshop outline | ✅ Completed |
-| **Phase 3: PoC & Workshop Development** | Week 6 – Week 8 | Studied Performance, Cost Optimization, Application Modernization, Containers, Data & Analytics; built Telegraf PoC, authored Terraform scripts, and wrote all 11 Workshop chapters | ✅ Completed |
-| **Phase 4: E2E Verification & Wrap-up** | Week 9 – Week 12 | Studied QuickSight & SageMaker; executed End-to-End testing, Well-Architected review, bilingual synchronization, and final report submission | ✅ Completed |
+### Security & Compliance (Law 91/2025/QH15)
+- **Encryption at-rest:** KMS Customer Managed Keys (with rotation) on S3 Raw/Curated; AWS-managed KMS on DynamoDB & SQS.
+- **BI Masking View:** `ghn_analytics.orders_masked` masks `to_phone` (`090*****89`) and `to_name` (`N***`).
+- **Right to be Forgotten:** `scripts/redact_order.py` atomically replaces PII with `'REDACTED'` across DynamoDB and Iceberg `silver.orders`.
 
----
+### Automated Verification
+- **69/69 Unit Tests** passing offline (`python3 run_tests.py`).
+- **6 Chaos Scenarios (`TC-01` → `TC-06`)** verified on Docker (Trino 435 + MinIO + Iceberg REST + LocalStack) covering FIFO ordering, 2nd-attempt retries, out-of-order protection, idempotent event logs, `log` array explosion, and Athena/Trino SQL parity.
 
-## 6. Estimated Cost
+### Monthly Cost Estimate
 
-Monthly cost estimation in **ap-southeast-1 (Singapore)** for the PoC / Workshop environment:
-
-| AWS Service | Configuration | Estimated Monthly Cost (USD) | Notes |
-|-------------|---------------|------------------------------|-------|
-| **Amazon EC2** | 1 x `t2.micro` / `t3.micro` (Linux) | $0.00 – $8.50 | Free up to 750 hours/month under AWS Free Tier |
-| **Amazon CloudWatch Metrics** | ~10 Custom Metrics from Telegraf (`interval = 60s`) | ~$3.00 | $0.30 / custom metric / month |
-| **Amazon CloudWatch Logs & Dashboards** | < 5 GB logs ingested, 1 Dashboard (≤ 50 metrics) | $0.00 – $1.50 | Covered by AWS Free Tier (5 GB logs + 3 Dashboards) |
-| **Amazon S3 (Data Lake)** | < 5 GB metric/log storage + Lifecycle transition to Glacier | ~$0.12 | $0.023 / GB (S3 Standard) |
-| **Amazon SNS** | Email notifications (< 1,000 emails/month) | $0.00 | First 1,000 email notifications are free |
-| **AWS Glue & Amazon Athena** | Ad-hoc analytical SQL queries over S3 Data Lake | ~$1.00 – $2.50 | $5.00 / TB scanned (minimized via Parquet compression) |
-| **Total Estimated Cost** | | **~$4.12 – $15.62 / month** | Well within student internship budget |
-
----
-
-## 7. Risks and Mitigation
-
-| Risk | Severity | Root Cause | Mitigation Strategy |
-|------|----------|------------|---------------------|
-| **Unexpected CloudWatch Custom Metric charges** | Medium | High-frequency collection (`10s`) or unfiltered OS metrics from Telegraf | Configure `interval = "60s"`, use `fieldpass` to whitelist essential metrics, and enforce **AWS Budgets** alerts at 50%, 80%, and 100% thresholds |
-| **Permission errors pushing data to CloudWatch / S3** | Medium | Missing IAM permissions or misconfigured static credentials | Attach a Least-Privilege **IAM Role & Instance Profile** directly to EC2 instead of hard-coding Access Keys |
-| **Orphaned resources left running after practice** | High | Manual console provisioning without tracking | Provision and tear down all resources via **Terraform** (`terraform destroy`) and audit regularly with AWS Cost Explorer |
+| AWS Service | Estimated Specification & Load | Monthly Cost (USD) |
+|-------------|--------------------------------|--------------------|
+| **API Gateway + Lambda** | Webhook Receiver (~100k req/mo) + Processor + Reconciler | ~$1.20 |
+| **SQS FIFO + DLQ** | Per-order FIFO sequencing queue | ~$0.40 |
+| **Amazon S3** | 10 GB Raw (Glacier) + 20 GB Silver/Gold Iceberg | ~$1.20 |
+| **Amazon DynamoDB** | On-demand (~1M writes + 2M reads/month) | ~$2.50 |
+| **Amazon Athena v3 Serverless** | 24 hourly `MERGE INTO` runs (~50 MB scan each) + BI queries | ~$1.50 |
+| **Amazon QuickSight** | 1 Author + Reader sessions | ~$29.00 |
+| **KMS, CloudWatch, Secrets Manager** | Key rotation, 14-day log retention, budget alerts | ~$4.50 |
+| **Total** | **Full End-to-End Platform** | **~$40.30 / month** |
 
 ---
 
 ## References
 
-- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
-- [Telegraf Documentation](https://docs.influxdata.com/telegraf/)
-- [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/)
-- [AWS Pricing Calculator](https://calculator.aws/)
+- [GitHub Repository: GHN Logistics Analytics Platform](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
+- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
+- [Amazon Athena Iceberg Tables Guide](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html)
+- [AWS CDK Python Reference](https://docs.aws.amazon.com/cdk/api/v2/python/)
