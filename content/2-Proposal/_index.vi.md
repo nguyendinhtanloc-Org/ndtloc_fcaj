@@ -62,8 +62,8 @@ Ba đặc điểm của dữ liệu vận đơn GHN quyết định toàn bộ k
 
 ## 4. Kiến Trúc Tổng Thể (5 Modules)
 
-![Kiến trúc Tổng thể GHN Logistics Analytics Platform](/images/2-Proposal/ghn_platform_architecture.svg)
-*Hình 1: Kiến trúc Tổng thể 5 Modules – GHN Logistics Analytics Platform trên AWS*
+![Kiến trúc Tổng thể GHN Logistics Analytics Platform trên AWS](/images/5-Workshop/aws-architecture.png)
+*Hình 1: Kiến trúc Tổng thể Serverless Dual-Path — GHN Logistics Analytics Platform trên AWS (`ap-southeast-1`) — [Tải file sơ đồ draw.io (.xml)](/files/aws-architecture.drawio.xml)*
 
 ![Kiến trúc Chi tiết Module 03 – Apache Iceberg Medallion Lakehouse](/images/2-Proposal/ghn_lakehouse_medallion.svg)
 *Hình 2: Kiến trúc Chi tiết Module 03 – Medallion Data Lakehouse trên Apache Iceberg (Member 3 phụ trách)*

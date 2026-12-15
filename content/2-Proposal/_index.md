@@ -62,8 +62,8 @@ Three domain characteristics drive the platform architecture:
 
 ## 4. System Architecture (5 Independent Modules)
 
-![GHN Logistics Analytics Platform Architecture](/images/2-Proposal/ghn_platform_architecture.svg)
-*Figure 1: End-to-End 5-Module Architecture — GHN Logistics Analytics Platform on AWS*
+![GHN Logistics Analytics Platform — AWS Architecture](/images/5-Workshop/aws-architecture.png)
+*Figure 1: End-to-End Serverless Dual-Path Architecture — GHN Logistics Analytics Platform on AWS (`ap-southeast-1`) — [Download draw.io XML](/files/aws-architecture.drawio.xml)*
 
 ![Module 03 Apache Iceberg Medallion Lakehouse Architecture](/images/2-Proposal/ghn_lakehouse_medallion.svg)
 *Figure 2: Detailed Module 03 Architecture — Apache Iceberg Medallion Lakehouse (Member 3 Ownership)*
