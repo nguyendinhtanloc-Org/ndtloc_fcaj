@@ -19,7 +19,7 @@ Trong suốt thời gian thực tập 3 tháng tại chương trình **AWS First
 
 | STT | Tiêu chí | Mô tả | Tốt | Khá | TB |
 |-----|----------|--------|-----|-----|-----|
-| 1 | **Kiến thức và kỹ năng chuyên môn** | Nắm vững nền tảng AWS (IAM, VPC, EC2, S3, RDS, CloudWatch), Data & Analytics (S3 Data Lake, Glue, Athena, QuickSight), AI/ML (SageMaker) và Infrastructure as Code (Terraform, CloudFormation) | ☑ | ☐ | ☐ |
+| 1 | **Kiến thức và kỹ năng chuyên môn** | Nắm vững nền tảng AWS (IAM, VPC, EC2, S3, RDS, CloudWatch), Data & Analytics (S3 Data Lake, Glue, Athena, QuickSight), AI/ML (SageMaker) và Infrastructure as Code (AWS CDK Python, CloudFormation) | ☑ | ☐ | ☐ |
 | 2 | **Khả năng học hỏi** | Chủ động tiếp thu khối lượng kiến thức lớn trải dài qua 7 chuyên đề của chương trình FCJ Workforce | ☑ | ☐ | ☐ |
 | 3 | **Tính chủ động** | Tự giác nghiên cứu tài liệu, thử nghiệm PoC, khắc phục lỗi cấu hình và đặt câu hỏi chuyên sâu cho mentor | ☑ | ☐ | ☐ |
 | 4 | **Tinh thần trách nhiệm** | Hoàn thành đầy đủ 12 tuần Worklog, Proposal, 11 chương Workshop song ngữ và 3/3 bài Blog đúng tiến độ | ☑ | ☐ | ☐ |
@@ -32,8 +32,8 @@ Trong suốt thời gian thực tập 3 tháng tại chương trình **AWS First
 
 ## Điểm Mạnh
 
-1. **Tinh thần tự học (Self-learning) và thực hành thực tế cao:** Kiên trì hoàn thành từ các bài lab nền tảng đến các chuyên đề nâng cao (Data Lake, Serverless, Containers, Terraform IaC) trên tài khoản AWS cá nhân.
-2. **Tư duy kiểm soát chi phí và bảo mật tốt:** Luôn thiết lập AWS Budgets, sử dụng IAM Role theo nguyên tắc Least Privilege và chủ động `terraform destroy` / dọn dẹp tài nguyên sau mỗi buổi thực hành.
+1. **Tinh thần tự học (Self-learning) và thực hành thực tế cao:** Kiên trì hoàn thành từ các bài lab nền tảng đến các chuyên đề nâng cao (Data Lake, Serverless, Containers, AWS CDK (Python) IaC) trên tài khoản AWS cá nhân.
+2. **Tư duy kiểm soát chi phí và bảo mật tốt:** Luôn thiết lập AWS Budgets, sử dụng IAM Role theo nguyên tắc Least Privilege và chủ động `cdk destroy --all` / `docker compose down -v` / dọn dẹp tài nguyên sau mỗi buổi thực hành.
 3. **Kết hợp tốt giữa Data Engineering Lakehouse và Cloud IaC:** Tự tay thiết kế tầng Medallion trên **Apache Iceberg** (`Bronze` → `Staging` → `Silver` → `Gold`), áp dụng **Athena v3 Serverless `MERGE INTO`**, Two-Level State Machine và đóng gói hạ tầng bằng **AWS CDK (Python)** (`AnalyticsStack` + Step Functions).
 
 ---
