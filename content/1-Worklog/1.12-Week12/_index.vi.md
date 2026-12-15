@@ -31,7 +31,7 @@ pre: " <b> 1.12. </b> "
 ### Công việc đã làm
 1. Tổng hợp kết quả học tập và rèn luyện trong suốt 12 tuần thực tập để hoàn thiện mục **6. Self-evaluation (Tự đánh giá)** (`content/6-Self-evaluation/`):
    - Đánh giá mức độ hoàn thành các học phần AWS (Explore AWS Services, Migrate to AWS, Optimizing the System, Modernize the Application, Container Services, Data & Analytics, AI/ML).
-   - Tự đánh giá kỹ năng thực hành kiến trúc Cloud, kỹ năng viết Infrastructure as Code (Terraform/CloudFormation), khả năng giải quyết vấn đề và tinh thần chia sẻ cộng đồng qua 3 bài blog.
+   - Tự đánh giá kỹ năng thực hành kiến trúc Cloud, kỹ năng viết Infrastructure as Code (AWS CDK Python / CloudFormation), khả năng giải quyết vấn đề và tinh thần chia sẻ cộng đồng qua 3 bài blog.
 
 ### Kết quả
 - Hoàn thành nội dung mục `6-Self-evaluation` đầy đủ và trung thực.
@@ -116,7 +116,7 @@ pre: " <b> 1.12. </b> "
 ### Kết quả đạt được sau 12 tuần
 - **Lên văn phòng AWS:** Tham gia đầy đủ 10 buổi học và thảo luận trực tiếp tại văn phòng AWS (`06/10`, `16/10`, `21/10`, `23/10`, `30/10`, `03/11`, `10/11`, `25/11`, `27/11` và buổi tổng kết Tuần 10) cùng sự kiện cộng đồng AWS (`24/09`).
 - **Kiến thức & Thực hành Lab:** Hoàn thành toàn bộ hơn 60 bài lab thực hành trải dài qua 7 chuyên đề của **FCJ Workforce** (Explore AWS Services, Migrate to AWS, Optimizing the System 5 trụ cột, Modernize the Application, Container Services, Data & Analytics, và AI/ML với SageMaker).
-- **Dự án & Workshop:** Hoàn thành tài liệu **Proposal** chuyên ngành Data Engineering và xây dựng trọn vẹn 11 chương của bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (kết hợp EC2, IAM, CloudWatch, S3 Data Lake, SNS và Terraform IaC).
+- **Dự án & Workshop:** Hoàn thành tài liệu **Proposal** chuyên ngành Data Engineering và xây dựng trọn vẹn 11 chương của bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (Member 3: Apache Iceberg Medallion Lakehouse, Trino/Athena v3, Step Functions & AWS CDK Python — đang triển khai lên AWS Staging).
 - **Đóng góp cộng đồng:** Viết và đăng thành công **3 bài blog kỹ thuật** chia sẻ lên cộng đồng AWS.
 
 ---

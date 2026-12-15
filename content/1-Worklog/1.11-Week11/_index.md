@@ -29,8 +29,8 @@ pre: " <b> 1.11. </b> "
 **Location:** Home
 
 ### Work Done
-1. Audited the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop against the first 3 pillars of the **AWS Well-Architected Framework**:
-   - **Operational Excellence:** 100% automated infrastructure provisioning via Terraform (`5.8-Terraform`), centralized observability via CloudWatch Dashboards (`5.7-Dashboard`), and documented runbooks for testing and troubleshooting (`5.9-Testing`).
+1. Audited the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop against the first 3 pillars of the **AWS Well-Architected Framework**:
+   - **Operational Excellence:** 100% automated infrastructure via **AWS CDK Python** (`AnalyticsStack` + Step Functions), standardized operational runbooks (`docs/runbook.md`), and automated 69 Unit Tests + 6 Chaos Tests.
    - **Security:** Replaced static credentials with EC2 IAM Instance Profiles following Least Privilege principles, enforced S3 Data Lake encryption, and restricted Security Group rules.
    - **Reliability:** Durable long-term metrics archival on Amazon S3 (`99.999999999%` durability) paired with automated real-time threshold notifications via CloudWatch Alarms and Amazon SNS.
 
@@ -47,7 +47,7 @@ pre: " <b> 1.11. </b> "
 ### Work Done
 1. Audited the **Proposal** and **Workshop** designs against the remaining 2 pillars of the **AWS Well-Architected Framework**:
    - **Performance Efficiency:** Leveraged the lightweight Go-based Apache Iceberg & Athena v3 Lakehouse for minimal CPU/RAM overhead on EC2, and used Apache Parquet columnar formatting with `year/month/day` partitioning on S3 for high-speed Amazon Athena queries.
-   - **Cost Optimization:** Maximized AWS Free Tier usage, tuned metric collection intervals (`interval = 60s`), filtered essential fields (`fieldpass`), and configured S3 Lifecycle Policies to transition historical archives to S3 Glacier.
+   - **Cost Optimization:** Applied **ADR 005** (Serverless Athena v3 Iceberg `< $2/month` over Glue PySpark), enforced `bytes_scanned_cutoff = 10 GB`, eliminated NAT Gateways, and configured S3 Lifecycle transitions to Glacier after 30 days.
 
 ### Results
 - Finalized performance and cost optimization justifications in both the Proposal and Section `5.10-Cost` of the Workshop.
@@ -103,7 +103,7 @@ pre: " <b> 1.11. </b> "
 **Location:** Home
 
 ### Work Done
-1. Prepared the final internship presentation outline and live demo script for the Monitoring & Observability Workshop (covering architectural decisions, Terraform deployment, CloudWatch Dashboard walkthrough, cost breakdown, and lessons learned).
+1. Prepared the final internship presentation outline and live demo script for the GHN Logistics Analytics Platform (Lakehouse) Workshop (covering architectural decisions, Local Docker Lakehouse demo (Trino 435 + Iceberg), `MERGE INTO`, Chaos Tests, AWS CDK `AnalyticsStack`, cost breakdown, and lessons learned).
 
 ### Results
 - Completed the final presentation script ahead of Week 12 submission.

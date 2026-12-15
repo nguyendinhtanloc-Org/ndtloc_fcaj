@@ -122,7 +122,7 @@ pre: " <b> 1.2. </b> "
    - Tìm hiểu hai bài toán thực tế cho phần **Proposal**:
      1. **GHN Logistics Analytics Platform**: Phân tích dữ liệu vận chuyển từ GHN API để tối ưu tỷ lệ giao hàng thành công và dự báo chi phí vận chuyển.
      2. **Module 03: Data Lakehouse & Apache Iceberg (Member 3)**: Thu thập và phân tích cảm xúc (Sentiment Analysis) dữ liệu mạng xã hội theo thời gian thực.
-   - Tìm hiểu song song đề tài **Workshop cá nhân**: Xây dựng hệ thống **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (kết hợp EC2, IAM Role, CloudWatch, S3 Data Lake, SNS và Terraform).
+   - Tìm hiểu song song đề tài **Workshop cá nhân**: Xây dựng hệ thống **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (Member 3: Apache Iceberg Medallion Lakehouse, Trino/Athena v3, Step Functions & AWS CDK Python).
 2. Tổng hợp danh sách các dịch vụ AWS dự kiến sử dụng và chuẩn bị tài liệu để lên văn phòng ngày 16/10 trao đổi trực tiếp với mentor.
 
 ### Kết quả

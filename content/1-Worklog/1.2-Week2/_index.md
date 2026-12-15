@@ -122,7 +122,7 @@ pre: " <b> 1.2. </b> "
    - Evaluated two practical business use cases for the **Proposal**:
      1. **GHN Logistics Analytics Platform**: Analyzing delivery data from GHN APIs to improve delivery success rates and optimize shipping costs.
      2. **Module 03: Data Lakehouse & Apache Iceberg (Member 3)**: Designing the Bronze → Staging → Silver → Gold Lakehouse on Apache Iceberg with Trino/Athena v3 SQL `MERGE INTO`.
-   - Outlined the individual **Workshop** topic: Building a **Monitoring & Observability System with Apache Iceberg & Athena v3 Lakehouse on AWS** (integrating EC2, IAM Roles, CloudWatch, S3 Data Lake, SNS, and Terraform).
+   - Outlined the individual **Workshop** topic: Building a **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (Member 3: Apache Iceberg Medallion Lakehouse, Trino/Athena v3, Step Functions & AWS CDK Python).
 2. Compiled proposed AWS services and questions to review with mentors during the office visit on 16/10.
 
 ### Results

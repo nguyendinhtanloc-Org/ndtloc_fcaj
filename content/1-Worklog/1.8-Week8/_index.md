@@ -18,7 +18,7 @@ pre: " <b> 1.8. </b> "
 ## Week 8 Objectives
 
 - Complete all 5 labs in **Container Services - Container Orchestration Mastery** (Lightsail Containers, Amazon EKS, AWS Fargate, CI/CD with CodePipeline & GitHub).
-- Complete the remaining 5 chapters of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop (**Sections 5.7 through 5.11**: Dashboard, Terraform IaC, Testing, Cost Estimation, Clean-up).
+- Complete the remaining 5 chapters of the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop (**Sections 5.7 through 5.11**: Masking View & QuickSight BI, AWS CDK `AnalyticsStack`, Unit & Chaos Testing, Cost Estimation, Clean-up).
 - Attend the on-site session at the AWS office on **25/11** to study **Data & Analytics** (Data Lakes & Analytics Services on AWS) and demo the Workshop to mentors.
 
 ---
@@ -64,7 +64,7 @@ pre: " <b> 1.8. </b> "
 **Time:** Weekend off  
 **Location:** Home
 
-- Took the weekend off and prepared Terraform templates for the Workshop.
+- Took the weekend off and reviewed `cdk/stacks/analytics_stack.py` (AWS CDK Python).
 
 ---
 
@@ -75,11 +75,11 @@ pre: " <b> 1.8. </b> "
 
 ### Work Done
 1. **Implemented and authored Workshop Documentation (Sections 5.7 – 5.8)** in `content/5-Workshop/`:
-   - [5.7 - Dashboard](../../5-Workshop/5.7-Dashboard/): Built a real-time **CloudWatch Dashboard** visualizing CPU Usage, Memory Utilization, Disk Usage, and Network Traffic metrics collected by GHN Lakehouse (Apache Iceberg).
-   - [5.8 - IaC Terraform](../../5-Workshop/5.8-Terraform/): Authored **Terraform** configuration files (`main.tf`, `variables.tf`, `outputs.tf`) to automate 100% of the EC2, Security Group, IAM Role, S3 Bucket, SNS Topic, and CloudWatch Alarm provisioning via `terraform apply`.
+   - [5.7 - Masking View & QuickSight BI](../../5-Workshop/5.7-Masking-BI/): Connected zero-PII Gold tables and `ghn_analytics.orders_masked` (Law 91/2025/QH15) to 7 operational BI KPIs (`FADR`, `Return Rate`, `OTDR`, `Lead Time`, `Shop Leaderboard`, `Route Heatmap`).
+   - [5.8 - AWS CDK & Step Functions](../../5-Workshop/5.8-AWS-CDK/): Completed `cdk/stacks/analytics_stack.py` provisioning AWS Glue Data Catalog, Athena v3 Workgroup (`bytes_scanned_cutoff = 10 GB`), and 2 Step Functions (`LakehouseCurationStateMachine`, `LakehouseMaintenanceStateMachine`).
 
 ### Results
-- Finalized the CloudWatch Dashboard JSON definition and Terraform Infrastructure as Code scripts for the Workshop.
+- Completed zero-PII BI KPI queries and passed all CDK template assertions (`tests/test_analytics_stack.py`) plus `cdk synth`.
 
 ---
 
@@ -90,12 +90,12 @@ pre: " <b> 1.8. </b> "
 
 ### Work Done
 1. **Implemented and authored Workshop Documentation (Sections 5.9 – 5.11)** in `content/5-Workshop/`:
-   - [5.9 - Testing](../../5-Workshop/5.9-Testing/): Executed synthetic load tests (`stress-ng` for CPU/Memory spikes) to verify CloudWatch Alarm transitions to `IN ALARM` and SNS email delivery; compiled a comprehensive Troubleshooting guide.
+   - [5.9 - Testing & Chaos Suite](../../5-Workshop/5.9-Testing/): Verified **69/69 Unit Tests** (`python3 run_tests.py`), Lakehouse projection tests (`tests/test_lakehouse_projection.py`), and **6 Chaos Test scenarios (`TC-01` → `TC-06`)** on the Docker Harness.
    - [5.10 - Cost Estimation](../../5-Workshop/5.10-Cost/): Created a monthly cost breakdown across EC2, CloudWatch Metrics/Logs, S3, and SNS along with optimization best practices.
-   - [5.11 - Clean-up](../../5-Workshop/5.11-Cleanup/): Documented step-by-step resource teardown instructions using the AWS Console, AWS CLI, and `terraform destroy` to prevent unexpected billing.
+   - [5.11 - Clean-up](../../5-Workshop/5.11-Cleanup/): Documented teardown steps for local Docker (`docker compose down -v`) and AWS CDK stacks (`cdk destroy --all`).
 
 ### Results
-- Completed all 11/11 chapters of the **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS** ahead of tomorrow's mentor review at the office (25/11).
+- Completed all 11/11 chapters of the **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** ahead of tomorrow's mentor review at the office (25/11).
 
 ---
 
@@ -114,9 +114,9 @@ pre: " <b> 1.8. </b> "
    - Ingested custom datasets into an **Amazon S3 Data Lake**, organized multi-zone storage (Raw / Processed / Curated), and converted records into columnar Apache Parquet format.
    - Used **AWS Glue ETL Jobs** to clean and transform data, updated schemas in the **AWS Glue Data Catalog**, and executed analytical queries using **Amazon Athena**.
 3. **Project Demo & Review with Mentors at the Office (Afternoon):**
-   - Demonstrated all 11 sections of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop and reviewed the **Proposal** Data Lake architecture with mentors.
+   - Demonstrated all 11 sections of the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop and reviewed the **Proposal** Data Lake architecture with mentors.
    - Discussed extending the Workshop's S3 Data Lake archive (Section 5.5) with **AWS Glue + Amazon Athena + Amazon QuickSight** for long-term historical trend analysis.
-   - Received positive mentor feedback on the completeness of the 11 Workshop chapters (including Terraform IaC, Testing, and Cost Estimation) and noted next steps: polish bilingual pages and publish the 3rd community blog post.
+   - Received positive mentor feedback on the completeness of the 11 Workshop chapters (including AWS CDK Python `AnalyticsStack`, 69 Unit Tests / 6 Chaos Tests, and ~$40/month Cost Estimation) and noted next steps: polish bilingual pages and publish the 3rd community blog post.
 
 ### Results
 - Completed 3/4 core labs in **Data & Analytics**.

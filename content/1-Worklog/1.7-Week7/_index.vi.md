@@ -115,10 +115,10 @@ pre: " <b> 1.7. </b> "
 1. **Triển khai và biên soạn nội dung Workshop (Mục 5.1 – 5.6)** trong thư mục `content/5-Workshop/`:
    - [5.1 - Tổng quan Workshop](../../5-Workshop/5.1-Workshop-overview/): Mô tả kiến trúc, use-case và lợi ích của Apache Iceberg & Athena v3 Lakehouse trên AWS.
    - [5.2 - Chuẩn bị (Prerequisite)](../../5-Workshop/5.2-Prerequisite/): Hướng dẫn chi tiết tạo VPC, Security Group, IAM Role (`GHN Lakehouse (Apache Iceberg)CloudWatchS3Role`) và khởi tạo EC2 instance.
-   - [5.3 - Cài đặt GHN Lakehouse (Apache Iceberg)](../../5-Workshop/5.3-GHN Lakehouse (Apache Iceberg)-setup/): Hướng dẫn cài đặt GHN Lakehouse (Apache Iceberg) repository trên Linux và cấu hình các input plugins thu thập metrics hệ thống.
-   - [5.4 - CloudWatch Integration](../../5-Workshop/5.4-CloudWatch/): Cấu hình `[[outputs.cloudwatch]]` để đẩy custom metrics vào namespace riêng trên CloudWatch.
-   - [5.5 - S3 Data Lake](../../5-Workshop/5.5-S3-Datalake/): Cấu hình xuất metrics logs dài hạn về Amazon S3 Data Lake kèm phân vùng thời gian và S3 Lifecycle Policy.
-   - [5.6 - SNS Alerts](../../5-Workshop/5.6-SNS-Alerts/): Tạo SNS Topic, đăng ký Email Subscription và thiết lập CloudWatch Alarms tự động bắn cảnh báo khi CPU/Memory vượt ngưỡng.
+   - [5.3 - Khởi Tạo Lakehouse & Bảng Apache Iceberg (DDL)](../../5-Workshop/5.3-Iceberg-DDL/): Tạo schema `bronze_staging`, `ghn_analytics` và các bảng Iceberg phân vùng (`days(created_date)`, `bucket(order_code, 16)`).
+   - [5.4 - Luồng Bronze & Bronze Staging Projection](../../5-Workshop/5.4-Bronze-Staging/): Lưu JSON bất biến (`raw_uri`), cách ly dữ liệu lỗi (`quarantine_records`) và chiếu dữ liệu Parquet sang Staging.
+   - [5.5 - Tầng Silver & Two-Level State Machine (`MERGE INTO`)](../../5-Workshop/5.5-Silver-Merge/): Viết SQL `MERGE INTO` chống trùng lặp cho `order_events` và Pre-dedup `ROW_NUMBER()` chống clock-skew / stale out-of-order cho `orders`.
+   - [5.6 - Gold KPIs & Bảo trì Iceberg](../../5-Workshop/5.6-Gold-Maintenance/): Viết SQL tổng hợp tầng Gold (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`) không chứa PII và script bảo trì `OPTIMIZE BIN_PACK` + `VACUUM`.
 
 ### Kết quả
 - Hoàn thành triển khai thực tế và viết xong tài liệu song ngữ (VI & EN) cho 6/11 phần đầu tiên của bài Workshop.
@@ -133,7 +133,7 @@ pre: " <b> 1.7. </b> "
 
 ### Kế hoạch Tuần 8
 - Học học phần **Container Services** (Lightsail Containers, Amazon EKS, Fargate, CI/CD trên EKS).
-- Hoàn thiện 5 phần còn lại của bài Workshop (`5.7` Dashboard, `5.8` IaC Terraform, `5.9` Testing, `5.10` Cost Estimation, `5.11` Clean-up).
+- Hoàn thiện 5 phần còn lại của bài Workshop (`5.7` Masking View & BI, `5.8` AWS CDK `AnalyticsStack`, `5.9` Unit & Chaos Testing, `5.10` Cost Estimation, `5.11` Clean-up).
 - Lên văn phòng AWS vào ngày **25/11** để học chuyên đề **Data & Analytics** và báo cáo/demo bản nháp Workshop với mentor.
 
 ---

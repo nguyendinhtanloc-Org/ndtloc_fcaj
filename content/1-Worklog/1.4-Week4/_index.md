@@ -58,7 +58,7 @@ pre: " <b> 1.4. </b> "
    - Integrated **Amazon CloudWatch** with **Grafana** to visualize infrastructure metrics on unified dashboards.
    - Implemented a **Tagging Strategy** (`Environment`, `Project`, `Owner`), organized assets with **AWS Resource Groups**, and enforced **Attribute-Based Access Control (ABAC)** in IAM policies based on resource tags.
 3. **Project Discussion at the Office (Afternoon):**
-   - Discussed with mentors how to apply lessons from `000029` (CloudWatch Monitoring) and `000027` (Resource Tagging) to the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop.
+   - Discussed with mentors how to apply lessons from `000029` (CloudWatch Monitoring) and `000027` (Resource Tagging) to the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop.
    - Reviewed data ingestion flows and S3 Parquet partitioning strategies for the **Proposal (GHN Logistics Analytics Platform (Webhook-first + SQS FIFO + Apache Iceberg))**.
 
 ### Results
@@ -103,7 +103,7 @@ pre: " <b> 1.4. </b> "
 1. Completed the final module of the **Operate** pillar—declarative infrastructure automation:
    - [Initialize Infrastructure as Code with AWS CloudFormation](https://000037.awsfcaj.com/)
 2. Studied **AWS CloudFormation** template anatomy (`Parameters`, `Resources`, `Outputs`), stack creation, Change Sets, and automated rollback behavior.
-3. Compared AWS CloudFormation with **Terraform** in preparation for authoring the Infrastructure as Code section (Section 5.8) of the Workshop.
+3. Compared raw AWS CloudFormation YAML with **AWS CDK (Python)** in preparation for authoring `AnalyticsStack` (Section 5.8) of the GHN Lakehouse project.
 
 ### Results
 - Completed all 7/7 labs in the **Operate** pillar of *Optimizing the System*.

@@ -87,7 +87,7 @@ pre: " <b> 1.3. </b> "
 
 ### Results
 - Understood dynamic scaling policies and CloudWatch metric collection.
-- Mastered CloudWatch and SNS fundamentals—two core building blocks for the *Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS* Workshop.
+- Mastered CloudWatch and SNS fundamentals—two core building blocks for the *GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg* Workshop.
 
 ---
 
@@ -129,7 +129,7 @@ pre: " <b> 1.3. </b> "
 ### Results
 - Completed all 16/16 modules of **Explore AWS Services - Building Your AWS Foundation**.
 - Learned virtual server migration techniques using AWS VM Import/Export.
-- Finalized the technical architecture for the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop.
+- Finalized the technical architecture for the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop.
 
 ---
 

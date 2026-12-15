@@ -19,7 +19,7 @@ pre: " <b> 1.5. </b> "
 
 - Complete all modules in the **Security** pillar (6 labs) and **Reliability** pillar (3 labs) of **Optimizing the System - Mastering Cloud Excellence**.
 - Attend 2 on-site sessions at the AWS office (**30/10** and **03/11**) for hands-on security and multi-VPC networking practice as well as mentor reviews.
-- Finalize the security architecture, reliability design, **Proposal** documents, and the 11-part outline for the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop.
+- Finalize the security architecture, reliability design, **Proposal** documents, and the 11-part outline for the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop.
 
 ---
 
@@ -111,7 +111,7 @@ pre: " <b> 1.5. </b> "
    - Finalized the two Proposal documents in `content/2-Proposal/`:
      - [PROPOSAL: GHN Logistics Analytics Platform](../../2-Proposal/../2-Proposal/)
      - [PROPOSAL: Module 03: Data Lakehouse & Apache Iceberg (Member 3)](../../2-Proposal/../2-Proposal/)
-   - Approved the 11-section structure for the **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS** (Sections 5.1 Overview through 5.11 Clean-up) with mentors.
+   - Approved the 11-section structure for the **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (Sections 5.1 Overview through 5.11 Clean-up) with mentors.
 
 ### Results
 - Completed all 3/3 labs in the **Reliability** pillar.

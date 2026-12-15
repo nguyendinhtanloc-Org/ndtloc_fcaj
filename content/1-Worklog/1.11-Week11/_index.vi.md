@@ -30,7 +30,7 @@ pre: " <b> 1.11. </b> "
 
 ### Công việc đã làm
 1. Đối chiếu thiết kế của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** với 3 trụ cột đầu của **AWS Well-Architected Framework**:
-   - **Operational Excellence:** Tự động hóa triển khai hạ tầng 100% bằng Terraform (`5.8-Terraform`), cấu hình giám sát tập trung qua CloudWatch Dashboard (`5.7-Dashboard`) và tài liệu hóa quy trình kiểm thử / xử lý sự cố (`5.9-Testing`).
+   - **Operational Excellence:** Tự động hóa 100% hạ tầng bằng **AWS CDK Python** (`AnalyticsStack` + Step Functions), chuẩn hóa Runbook vận hành (`docs/runbook.md`) và kiểm thử tự động 69 Unit Tests + 6 Chaos Tests.
    - **Security:** Sử dụng IAM Role gắn vào EC2 Instance Profile thay vì hard-code Access Key, giới hạn quyền theo nguyên tắc Least Privilege, mã hóa S3 Data Lake và khóa chặt Security Group.
    - **Reliability:** Lưu trữ bền vững dữ liệu metrics dài hạn trên Amazon S3 (độ bền `99.999999999%`) kết hợp cảnh báo tự động theo thời gian thực qua CloudWatch Alarms & Amazon SNS.
 
@@ -47,7 +47,7 @@ pre: " <b> 1.11. </b> "
 ### Công việc đã làm
 1. Đối chiếu thiết kế của **Proposal** và **Workshop** với 2 trụ cột còn lại của **AWS Well-Architected Framework**:
    - **Performance Efficiency:** Lựa chọn Apache Iceberg & Athena v3 Lakehouse viết bằng Go có mức tiêu thụ CPU/RAM cực thấp trên EC2, sử dụng định dạng lưu trữ cột Parquet và phân vùng (partitioning) theo `year/month/day` trên S3 để tăng tốc truy vấn Athena.
-   - **Cost Optimization:** Tận dụng tối đa gói AWS Free Tier, tinh chỉnh chu kỳ thu thập metrics (`interval = 60s`), lọc chỉ các chỉ số cần thiết (`fieldpass`) và áp dụng S3 Lifecycle Policy chuyển dữ liệu cũ sang S3 Glacier.
+   - **Cost Optimization:** Áp dụng **ADR 005** (Athena v3 Serverless Iceberg `< $2/tháng` thay Glue PySpark), giới hạn `bytes_scanned_cutoff = 10 GB`, bỏ NAT Gateway và áp dụng S3 Lifecycle chuyển `S3 Raw` sang Glacier sau 30 ngày.
 
 ### Kết quả
 - Hoàn thiện phần phân tích tối ưu hiệu năng và chi phí trong cả Proposal và Mục `5.10-Cost` của bài Workshop.
@@ -103,7 +103,7 @@ pre: " <b> 1.11. </b> "
 **Địa điểm:** Nhà
 
 ### Công việc đã làm
-1. Soạn thảo đề cương thuyết trình tổng kết thực tập và kịch bản demo nhanh hệ thống Monitoring & Observability (giải thích lý do chọn đề tài, kiến trúc, demo Terraform & Dashboard, phân tích chi phí và bài học kinh nghiệm).
+1. Soạn thảo đề cương thuyết trình tổng kết thực tập và kịch bản demo nhanh hệ thống Data Lakehouse & Analytics (giải thích lý do chọn đề tài, kiến trúc, demo Local Docker Lakehouse (Trino 435 + Iceberg), `MERGE INTO`, Chaos Tests & AWS CDK `AnalyticsStack`, phân tích chi phí và bài học kinh nghiệm).
 
 ### Kết quả
 - Hoàn thành kịch bản trình bày dự án cuối kỳ, sẵn sàng cho tuần tổng kết và bàn giao.

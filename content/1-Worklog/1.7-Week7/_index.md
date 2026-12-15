@@ -18,7 +18,7 @@ pre: " <b> 1.7. </b> "
 ## Week 7 Objectives
 
 - Complete all 17 labs in **Modernize the Application - Cloud-Native Application Transformation** (Monolith to Microservices decomposition, Event-Driven Architecture, AWS Step Functions, and the comprehensive Serverless lab series).
-- Implement and write bilingual documentation for the first half of the **Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS** Workshop (**Sections 5.1 through 5.6**).
+- Implement and write bilingual documentation for the first half of the **GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** Workshop (**Sections 5.1 through 5.6**).
 
 ---
 
@@ -115,10 +115,10 @@ pre: " <b> 1.7. </b> "
 1. **Implemented and authored Workshop Documentation (Sections 5.1 – 5.6)** in `content/5-Workshop/`:
    - [5.1 - Workshop Overview](../../5-Workshop/5.1-Workshop-overview/): Defined system architecture, use cases, and Apache Iceberg & Athena v3 Lakehouse capabilities on AWS.
    - [5.2 - Prerequisites](../../5-Workshop/5.2-Prerequisite/): Documented VPC, Security Group, IAM Role (`GHN Lakehouse (Apache Iceberg)CloudWatchS3Role`), and EC2 provisioning steps.
-   - [5.3 - GHN Lakehouse (Apache Iceberg) Setup](../../5-Workshop/5.3-GHN Lakehouse (Apache Iceberg)-setup/): Detailed Linux package installation and input plugin configuration for OS metrics.
-   - [5.4 - CloudWatch Integration](../../5-Workshop/5.4-CloudWatch/): Configured `[[outputs.cloudwatch]]` to publish custom metrics into a dedicated CloudWatch namespace.
-   - [5.5 - S3 Data Lake](../../5-Workshop/5.5-S3-Datalake/): Configured long-term metrics log archiving to Amazon S3 with time partitioning and Lifecycle Policies.
-   - [5.6 - SNS Alerts](../../5-Workshop/5.6-SNS-Alerts/): Set up SNS Topics, Email Subscriptions, and CloudWatch Alarms for proactive threshold notifications.
+   - [5.3 - Lakehouse Initialization & Apache Iceberg DDL](../../5-Workshop/5.3-Iceberg-DDL/): Created `bronze_staging`, `ghn_analytics`, and partitioned Iceberg tables (`days(created_date)`, `bucket(order_code, 16)`).
+   - [5.4 - Bronze Ingestion & Staging Projection](../../5-Workshop/5.4-Bronze-Staging/): Stored immutable raw JSON (`raw_uri`), quarantined malformed records (`quarantine_records`), and projected Parquet files into Staging.
+   - [5.5 - Silver Layer & Two-Level State Machine (`MERGE INTO`)](../../5-Workshop/5.5-Silver-Merge/): Authored idempotent `MERGE INTO` for `order_events` and `ROW_NUMBER()` pre-dedup against clock-skew / stale out-of-order updates for `orders`.
+   - [5.6 - Gold KPIs & Iceberg Maintenance](../../5-Workshop/5.6-Gold-Maintenance/): Authored zero-PII Gold KPI aggregation SQL (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`) and daily `OPTIMIZE BIN_PACK` + `VACUUM` maintenance scripts.
 
 ### Results
 - Completed technical implementation and bilingual documentation (VI & EN) for the first 6/11 chapters of the Workshop.
@@ -129,11 +129,11 @@ pre: " <b> 1.7. </b> "
 
 ### Results Achieved
 - Completed all 17 labs in **Modernize the Application** (`000047`, `000050`–`000056`, `000078`–`000086`).
-- Completed the first 6 chapters (`5.1` to `5.6`) of the **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS**.
+- Completed the first 6 chapters (`5.1` to `5.6`) of the **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**.
 
 ### Week 8 Plan
 - Complete the **Container Services** module (Lightsail Containers, Amazon EKS, AWS Fargate, CI/CD on EKS).
-- Author the remaining 5 chapters of the Workshop (`5.7` Dashboard, `5.8` Terraform IaC, `5.9` Testing, `5.10` Cost Estimation, `5.11` Clean-up).
+- Author the remaining 5 chapters of the Workshop (`5.7` Masking View & BI, `5.8` AWS CDK `AnalyticsStack`, `5.9` Unit & Chaos Testing, `5.10` Cost Estimation, `5.11` Clean-up).
 - Attend the on-site session at the AWS office on **25/11** to study **Data & Analytics** and demo the Workshop draft to mentors.
 
 ---

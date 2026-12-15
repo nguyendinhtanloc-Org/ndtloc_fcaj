@@ -94,7 +94,7 @@ pre: " <b> 1.9. </b> "
 **Location:** Home
 
 ### Work Done
-1. Reviewed all 11 chapters of `5-Workshop` (**Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS**).
+1. Reviewed all 11 chapters of `5-Workshop` (**GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg**).
 2. Cross-checked the `MERGE INTO` SQL scripts, projection logic (`project_bronze_to_staging.py`), and AWS CDK Python (`cdk/stacks/analytics_stack.py`) against the [aws-workshop](https://github.com/nguyendinhtanloc-Org/aws-workshop/) repository for full accuracy.
 
 ### Results

@@ -54,7 +54,7 @@ pre: " <b> 1.10. </b> "
    - Cùng mentor và các bạn thực tập sinh nhìn lại các yêu cầu năng lực của chương trình **FCJ Workforce** (từ mức Junior/Middle: Serverless, CI/CD, Monitoring với custom metrics & alerts, 100% IaC với khả năng rollback, bảo mật theo CIS Benchmark).
    - Trao đổi về lộ trình phát triển nghề nghiệp sau kỳ thực tập: hoàn thiện portfolio dự án, định hướng thi chứng chỉ AWS (SAA-C03 / DEA-C01) và cơ hội tham gia cộng đồng **AWS Study Group / AWS Community Builder**.
 2. **Bàn luận & Tổng duyệt Project / Workshop với Mentor (Buổi chiều):**
-   - Trình bày bản hoàn chỉnh của **Proposal** và **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (đã đáp ứng đầy đủ các tiêu chí của Junior/Middle Project: Monitoring system với custom metrics & alerts, S3 Data Lake, và 100% Infrastructure as Code bằng Terraform).
+   - Trình bày bản hoàn chỉnh của **Proposal** và **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (đã đáp ứng đầy đủ các tiêu chí của Junior/Middle Project: Monitoring system với custom metrics & alerts, S3 Data Lake, và 100% Infrastructure as Code bằng AWS CDK (Python)).
    - Nhận góp ý chi tiết từ mentor cho bước hoàn thiện cuối cùng trước khi đóng gói báo cáo thực tập.
 
 ### Kết quả
@@ -79,12 +79,12 @@ pre: " <b> 1.10. </b> "
 
 ### Công việc đã làm
 1. Thực hiện **Kiểm thử End-to-End (Phần 1 - Triển khai hạ tầng & GHN Lakehouse (Apache Iceberg))**:
-   - Chạy bộ script Terraform trong mục `5.8-Terraform` để tự động dựng VPC, Security Group, IAM Role, EC2 instance, S3 Bucket và SNS Topic.
+   - Chạy kiểm chứng toàn bộ luồng Local Docker (`init_local_env.py` → `init_lakehouse_local.py` → `smoke_local_pipeline.py` → `project_bronze_to_staging.py` → `run_lakehouse_local.py --gold`) và tổng hợp template AWS CDK (`cdk synth`) chuẩn bị deploy AWS Staging.
    - Kiểm tra toàn vẹn luồng dữ liệu trên môi trường Local Docker (`validate_lakehouse.py`, `run_chaos_suite.py`, `reconcile_pipeline.py`) và chạy `cdk synth --app "python cdk/app.py"` chuẩn bị triển khai lên AWS Staging.
    - Xác nhận custom metrics xuất hiện đầy đủ trên CloudWatch Metrics và raw logs được đẩy định kỳ vào đúng phân vùng trên S3 Data Lake.
 
 ### Kết quả
-- Quy trình khởi tạo hạ tầng bằng Terraform và thu thập dữ liệu qua GHN Lakehouse (Apache Iceberg) hoạt động mượt mà, không phát sinh lỗi cấu hình.
+- Quy trình khởi tạo hạ tầng bằng AWS CDK (Python) và thu thập dữ liệu qua GHN Lakehouse (Apache Iceberg) hoạt động mượt mà, không phát sinh lỗi cấu hình.
 
 ---
 
@@ -95,9 +95,9 @@ pre: " <b> 1.10. </b> "
 
 ### Công việc đã làm
 1. Thực hiện **Kiểm thử End-to-End (Phần 2 - Alerting, Dashboard & Clean-up)**:
-   - Kiểm tra hiển thị biểu đồ thời gian thực trên CloudWatch Dashboard (Mục `5.7-Dashboard`).
+   - Chạy `verify_bi_kpis.py` và `scan_pii.py` để xác nhận đủ 7 KPI BI và 0 rò rỉ PII trên các bảng Gold / `orders_masked` (Mục `5.7-Masking-BI`).
    - Chạy bài test giả lập tải cao (Mục `5.9-Testing`) để kiểm chứng thời gian phản hồi của CloudWatch Alarm và email cảnh báo từ Amazon SNS.
-   - Thực hiện quy trình dọn dẹp tài nguyên bằng `terraform destroy` (Mục `5.11-Cleanup`) và kiểm tra lại trên AWS Billing Console để đảm bảo không còn tài nguyên ngầm nào chạy sót.
+   - Thực hiện quy trình dọn dẹp tài nguyên bằng `docker compose down -v` và quy trình `cdk destroy --all` (Mục `5.11-Cleanup`) và kiểm tra lại trên AWS Billing Console để đảm bảo không còn tài nguyên ngầm nào chạy sót.
 
 ### Kết quả
 - Toàn bộ 11 bước trong bài Workshop đều đã được kiểm chứng thực tế từ lúc khởi tạo đến lúc xóa sạch tài nguyên.
@@ -135,4 +135,4 @@ pre: " <b> 1.10. </b> "
 - [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
 - [GHN Logistics Analytics Platform (aws-workshop)](https://github.com/nguyendinhtanloc-Org/aws-workshop/)
 - [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
-- [Terraform AWS Provider Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+- [AWS CDK Python Documentation](https://docs.aws.amazon.com/cdk/api/v2/python/)

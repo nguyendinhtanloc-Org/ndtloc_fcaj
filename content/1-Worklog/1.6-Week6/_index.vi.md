@@ -103,7 +103,7 @@ pre: " <b> 1.6. </b> "
    - Xuất báo cáo **AWS Cost and Usage Report (CUR)** vào S3, dùng **AWS Glue Crawler** đánh mục lục và chạy truy vấn SQL trên **Amazon Athena** để phân tích chi phí chi tiết đến từng tài nguyên và từng giờ.
 3. **Bàn luận về Project & Thử nghiệm PoC tại văn phòng (Buổi chiều):**
    - Thực hiện bản thử nghiệm (Proof of Concept) cho Module 03 (Lakehouse) ngay tại văn phòng: chạy Docker Compose (Trino 435 + MinIO + Iceberg REST + LocalStack), khởi tạo bảng Apache Iceberg (`sql/06_create_local_lakehouse.sql`) và thử nghiệm `MERGE INTO` từ `bronze_staging` sang `silver.orders`.
-   - Thảo luận với mentor về cách tối ưu chi phí CloudWatch Custom Metrics: chọn `interval = "60s"` thay vì `10s`, chỉ lọc (`fieldpass`) những metrics quan trọng để giảm số lượng custom metrics phát sinh phí, đồng thời đẩy raw logs về S3 kèm S3 Lifecycle Policy chuyển sang Glacier.
+   - Thảo luận với mentor về **ADR 005** (tối ưu chi phí Lakehouse): chọn **Amazon Athena v3 Serverless `MERGE INTO`** trên Apache Iceberg thay cho cụm AWS Glue PySpark định kỳ, giúp giảm chi phí compute từ `$30–$60/tháng` xuống **dưới `$2/tháng`**, kết hợp S3 Lifecycle Policy chuyển `S3 Raw` sang Glacier sau 30 ngày.
 
 ### Kết quả
 - Hoàn thành toàn bộ học phần lớn **Optimizing the System - Mastering Cloud Excellence** (đủ cả 5 trụ cột: Operate, Security, Reliability, Performance, Optimizing Costs).

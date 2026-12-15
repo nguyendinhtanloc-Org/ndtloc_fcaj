@@ -103,7 +103,7 @@ pre: " <b> 1.6. </b> "
    - Exported the **AWS Cost and Usage Report (CUR)** to Amazon S3, cataloged it with **AWS Glue**, and executed granular SQL cost queries in **Amazon Athena**.
 3. **Project Discussion & PoC Testing at the Office (Afternoon):**
    - Built a working Proof of Concept (PoC) for Module 03 (Lakehouse) at the office: started the Docker Compose harness (Trino 435 + MinIO + Iceberg REST + LocalStack), initialized Apache Iceberg tables (`sql/06_create_local_lakehouse.sql`), and tested `MERGE INTO` from `bronze_staging` into `silver.orders`.
-   - Discussed CloudWatch Custom Metrics cost optimization with mentors: setting `interval = "60s"` instead of `10s`, filtering only essential metrics (`fieldpass`) to reduce custom metric charges, and archiving raw logs to S3 with Lifecycle Policies transitioning to Glacier.
+   - Discussed **ADR 005** (Lakehouse cost optimization) with mentors: choosing serverless **Amazon Athena v3 `MERGE INTO`** on Apache Iceberg over scheduled AWS Glue PySpark clusters—reducing Lakehouse compute from `$30–$60/month` to **under `$2/month`**—paired with S3 Lifecycle Policies transitioning `S3 Raw` to Glacier after 30 days.
 
 ### Results
 - Completed the entire **Optimizing the System - Mastering Cloud Excellence** module across all 5 pillars (Operate, Security, Reliability, Performance, Optimizing Costs).
@@ -133,7 +133,7 @@ pre: " <b> 1.6. </b> "
 ### Results Achieved
 - Attended Session 7 at the AWS office (10/11/2026).
 - Completed 12 labs across the **Performance** (`000015`, `000016`, `000017`, `000023`, `000024`, `000025`, `000035`, `000039`) and **Optimizing Costs** (`000042`, `000032`, `000034`, `000040`) pillars.
-- Validated the technical PoC for the *Monitoring & Observability with GHN Lakehouse (Apache Iceberg) on AWS* Workshop and published **Blog Post 2/3**.
+- Validated the technical PoC for the *GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg* Workshop and published **Blog Post 2/3**.
 
 ### Week 7 Plan
 - Study **Modernize the Application - Cloud-Native Application Transformation** (17 labs covering Microservices, Step Functions, and Serverless architectures with Lambda, API Gateway, SAM, Cognito, SQS/SNS, X-Ray, and AppSync).

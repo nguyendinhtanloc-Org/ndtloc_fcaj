@@ -31,7 +31,7 @@ pre: " <b> 1.12. </b> "
 ### Work Done
 1. Synthesized learning outcomes across all 12 weeks to complete **Section 6. Self-evaluation** (`content/6-Self-evaluation/`):
    - Evaluated mastery across the AWS curriculum tracks (Explore AWS Services, Migrate to AWS, Optimizing the System, Modernize the Application, Container Services, Data & Analytics, AI/ML).
-   - Assessed practical skills in cloud architecture design, Infrastructure as Code (Terraform/CloudFormation), troubleshooting, and community knowledge sharing through 3 published blog posts.
+   - Assessed practical skills in cloud architecture design, Infrastructure as Code (AWS CDK Python / CloudFormation), troubleshooting, and community knowledge sharing through 3 published blog posts.
 
 ### Results
 - Completed `6-Self-evaluation` documentation accurately and thoroughly.
@@ -89,7 +89,7 @@ pre: " <b> 1.12. </b> "
    - `2. Proposal`: Data Analytics Platform project proposals.
    - `3. Blogs Posted`: All 3/3 blog posts published to the AWS community.
    - `4. Events Participated`: Documented attended AWS events.
-   - `5. Workshop`: All 11 chapters of the *Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS* guide.
+   - `5. Workshop`: All 11 chapters of the *GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg* guide.
    - `6. Self-evaluation` & `7. Feedback`: Completed final reflections.
 
 ### Results
@@ -116,7 +116,7 @@ pre: " <b> 1.12. </b> "
 ### Key Achievements Across 12 Weeks
 - **AWS Office Sessions:** Attended 10 on-site learning and project review sessions at the AWS office (`06/10`, `16/10`, `21/10`, `23/10`, `30/10`, `03/11`, `10/11`, `25/11`, `27/11`, and the Week 10 final session) in addition to the AWS community event (`24/09`).
 - **Curriculum & Hands-on Labs:** Completed over 60 practical labs spanning all 7 tracks of the **FCJ Workforce** curriculum (Explore AWS Services, Migrate to AWS, Optimizing the System across 5 pillars, Modernize the Application, Container Services, Data & Analytics, and AI/ML with SageMaker).
-- **Project Proposal & Workshop:** Authored comprehensive Data Engineering **Proposal** documents and built the complete 11-chapter **Workshop: Monitoring & Observability System with GHN Lakehouse (Apache Iceberg) on AWS** (integrating EC2, IAM, CloudWatch, S3 Data Lake, SNS, and Terraform IaC).
+- **Project Proposal & Workshop:** Authored comprehensive Data Engineering **Proposal** documents and built the complete 11-chapter **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (Member 3: Apache Iceberg Medallion Lakehouse, Trino/Athena v3, Step Functions & AWS CDK Python — currently deploying to AWS Staging).
 - **Community Contributions:** Authored and published **3 technical blog posts** to the AWS community.
 
 ---

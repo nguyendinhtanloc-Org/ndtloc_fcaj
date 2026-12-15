@@ -103,7 +103,7 @@ pre: " <b> 1.4. </b> "
 1. Hoàn thành bài cuối trong trụ cột **Operate** — tự động hóa hạ tầng với Infrastructure as Code (IaC):
    - [Initialize Infrastructure as Code with AWS CloudFormation](https://000037.awsfcaj.com/)
 2. Tìm hiểu cấu trúc template YAML/JSON của **AWS CloudFormation** (`Parameters`, `Resources`, `Outputs`), cách khởi tạo Stack, cập nhật Change Sets và tự động rollback khi gặp lỗi.
-3. So sánh cách tiếp cận giữa AWS CloudFormation và **Terraform** để chuẩn bị viết phần IaC (Mục 5.8) cho bài Workshop.
+3. So sánh cách tiếp cận giữa AWS CloudFormation YAML và **AWS CDK (Python)** để chuẩn bị viết hạ tầng `AnalyticsStack` (Mục 5.8) cho dự án GHN Lakehouse.
 
 ### Kết quả
 - Hoàn thành trọn vẹn 7/7 bài lab thuộc trụ cột **Operate** trong học phần *Optimizing the System*.

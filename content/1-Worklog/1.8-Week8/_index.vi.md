@@ -18,7 +18,7 @@ pre: " <b> 1.8. </b> "
 ## Mục Tiêu Tuần 8
 
 - Hoàn thành toàn bộ 5 bài lab trong học phần **Container Services - Container Orchestration Mastery** (Lightsail Containers, Amazon EKS, AWS Fargate, CI/CD với CodePipeline & GitHub).
-- Hoàn thiện 5 phần còn lại của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (từ **Mục 5.7 đến Mục 5.11**: Dashboard, Terraform IaC, Testing, Cost Estimation, Clean-up).
+- Hoàn thiện 5 phần còn lại của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** (từ **Mục 5.7 đến Mục 5.11**: Masking View & QuickSight BI, AWS CDK `AnalyticsStack`, Unit & Chaos Testing, Cost Estimation, Clean-up).
 - Lên văn phòng AWS ngày **25/11** để học chuyên đề trọng tâm **Data & Analytics** (Data Lake & Analytics Services trên AWS) và demo/review dự án cùng mentor.
 
 ---
@@ -64,7 +64,7 @@ pre: " <b> 1.8. </b> "
 **Thời gian:** Nghỉ cuối tuần  
 **Địa điểm:** Nhà
 
-- Nghỉ cuối tuần và chuẩn bị các kịch bản Terraform cho bài Workshop.
+- Nghỉ cuối tuần và rà soát cấu trúc `cdk/stacks/analytics_stack.py` (AWS CDK Python).
 
 ---
 
@@ -75,11 +75,11 @@ pre: " <b> 1.8. </b> "
 
 ### Công việc đã làm
 1. **Triển khai và biên soạn nội dung Workshop (Mục 5.7 – 5.8)** trong thư mục `content/5-Workshop/`:
-   - [5.7 - Dashboard](../../5-Workshop/5.7-Dashboard/): Xây dựng **CloudWatch Dashboard** trực quan hóa theo thời gian thực các chỉ số CPU Usage, Memory Utilization, Disk Usage và Network Traffic do GHN Lakehouse (Apache Iceberg) thu thập.
-   - [5.8 - IaC Terraform](../../5-Workshop/5.8-Terraform/): Viết bộ code **Terraform** (`main.tf`, `variables.tf`, `outputs.tf`) để tự động hóa 100% việc khởi tạo EC2, Security Group, IAM Role, S3 Bucket, SNS Topic và CloudWatch Alarms chỉ với `terraform apply`.
+   - [5.7 - Masking View & QuickSight BI](../../5-Workshop/5.7-Masking-BI/): Kết nối tầng Gold (0 PII) và View che mờ `ghn_analytics.orders_masked` (Luật 91/2025/QH15) với bộ 7 KPI BI (`FADR`, `Return Rate`, `OTDR`, `Lead Time`, `Shop Leaderboard`, `Route Heatmap`).
+   - [5.8 - AWS CDK & Step Functions](../../5-Workshop/5.8-AWS-CDK/): Hoàn thiện `cdk/stacks/analytics_stack.py` khai báo AWS Glue Data Catalog, Athena v3 Workgroup (`bytes_scanned_cutoff = 10 GB`) và 2 Step Functions (`LakehouseCurationStateMachine`, `LakehouseMaintenanceStateMachine`).
 
 ### Kết quả
-- Thiết kế xong CloudWatch Dashboard dưới dạng JSON widget và hoàn thành bộ mã nguồn Terraform cho bài Workshop.
+- Hoàn thiện bộ truy vấn KPI BI không chứa PII và vượt qua toàn bộ CDK assertion tests (`tests/test_analytics_stack.py`) + `cdk synth`.
 
 ---
 
@@ -90,9 +90,9 @@ pre: " <b> 1.8. </b> "
 
 ### Công việc đã làm
 1. **Triển khai và biên soạn nội dung Workshop (Mục 5.9 – 5.11)** trong thư mục `content/5-Workshop/`:
-   - [5.9 - Testing](../../5-Workshop/5.9-Testing/): Thực hiện kiểm thử tải giả lập (stress test CPU/Memory bằng công cụ `stress-ng`) để xác nhận CloudWatch Alarm chuyển sang trạng thái `IN ALARM` và gửi email cảnh báo qua SNS; tổng hợp các lỗi thường gặp (Troubleshooting).
+   - [5.9 - Testing & Chaos Suite](../../5-Workshop/5.9-Testing/): Chạy thành công **69/69 Unit Tests** (`python3 run_tests.py`), bộ kiểm thử Lakehouse (`tests/test_lakehouse_projection.py`) và **6 kịch bản Chaos Tests (`TC-01` → `TC-06`)** trên Docker Harness.
    - [5.10 - Cost Estimation](../../5-Workshop/5.10-Cost/): Lập bảng ước tính chi phí chi tiết hàng tháng cho toàn bộ hệ thống (EC2, CloudWatch Metrics/Logs, S3, SNS) và các mẹo tối ưu chi phí.
-   - [5.11 - Clean-up](../../5-Workshop/5.11-Cleanup/): Viết hướng dẫn dọn dẹp sạch tài nguyên qua AWS Console, AWS CLI và lệnh `terraform destroy` để tránh phát sinh chi phí ngoài ý muốn.
+   - [5.11 - Clean-up](../../5-Workshop/5.11-Cleanup/): Viết hướng dẫn dọn dẹp sạch môi trường Docker local (`docker compose down -v`) và thu hồi tài nguyên AWS CDK (`cdk destroy --all`).
 
 ### Kết quả
 - Hoàn thành bản thảo đầy đủ cả 11/11 mục của bài **Workshop: GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** để sẵn sàng mang lên văn phòng review vào ngày mai (25/11).
@@ -116,7 +116,7 @@ pre: " <b> 1.8. </b> "
 3. **Bàn luận & Review Project với Mentor tại văn phòng (Buổi chiều):**
    - Trình bày và demo toàn bộ 11 phần của bài **Workshop GHN Logistics Analytics Platform – Data Lakehouse & Apache Iceberg** cùng kiến trúc Data Pipeline của **Proposal** cho mentor xem.
    - Thảo luận cách kết nối dữ liệu metrics logs đã đẩy về S3 Data Lake (Mục 5.5 của Workshop) với **AWS Glue + Amazon Athena + Amazon QuickSight** để phân tích xu hướng hạ tầng dài hạn.
-   - Nhận nhận xét từ mentor: cấu trúc 11 phần của Workshop rất đầy đủ, có cả Terraform IaC, Testing và Cost Estimation; cần rà soát kỹ lại song ngữ (VI/EN) và hoàn thiện thêm bài blog chia sẻ thứ 3.
+   - Nhận nhận xét từ mentor: cấu trúc 11 phần của Workshop rất đầy đủ, có cả AWS CDK Python (`AnalyticsStack`), 69 Unit Tests / 6 Chaos Tests và Cost Estimation (`~$40/tháng`); cần rà soát kỹ lại song ngữ (VI/EN) và hoàn thiện thêm bài blog chia sẻ thứ 3.
 
 ### Kết quả
 - Hoàn thành 3/4 bài lab cốt lõi của học phần **Data & Analytics**.
