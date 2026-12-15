@@ -34,7 +34,7 @@ Phần này ghi lại những phản hồi chân thực của tôi về chương
 
 ### Kinh nghiệm học AWS hiệu quả trong kỳ thực tập
 1. **Luôn bắt đầu bằng Quản lý Chi phí (Cost Management) và IAM:** Bài học đầu tiên về **AWS Budgets** (`000007`) và **AWS IAM** (`000002`) là quan trọng nhất. Thiết lập cảnh báo ngân sách ngay từ tuần 1 giúp bạn yên tâm thực hành mà không sợ phát sinh hóa đơn ngoài ý muốn.
-2. **Hiểu kiến trúc trước khi bấm Console, và tự động hóa bằng IaC:** Khi làm bất kỳ bài lab nào hay khi dựng Workshop, việc vẽ sơ đồ luồng dữ liệu trước rồi dùng **Terraform / CloudFormation** giúp hiểu sâu mối liên hệ giữa VPC, Security Group, IAM Role và các dịch vụ AWS.
+2. **Hiểu kiến trúc trước khi bấm Console, và tự động hóa bằng IaC:** Khi làm bất kỳ bài lab nào hay khi dựng Workshop, việc vẽ sơ đồ luồng dữ liệu trước rồi dùng **AWS CDK (Python) / CloudFormation** giúp hiểu sâu mối liên hệ giữa VPC, Security Group, IAM Role và các dịch vụ AWS.
 3. **Học đi đôi với ghi chép Worklog và viết Blog:** Việc ghi lại kết quả, lỗi gặp phải sau mỗi buổi học và đúc kết thành 3 bài blog đăng lên cộng đồng giúp kiến thức đọng lại lâu hơn rất nhiều.
 
 ### Bài học lớn nhất đã rút ra
@@ -42,7 +42,7 @@ Phần này ghi lại những phản hồi chân thực của tôi về chương
 
 ### Lời khuyên dành cho các bạn FCAJers khóa tiếp theo
 - Hãy chủ động lên văn phòng AWS đúng lịch và chuẩn bị sẵn câu hỏi hoặc bản nháp kiến trúc trước mỗi buổi gặp mentor — bạn sẽ nhận được rất nhiều góp ý thực tế mà sách vở không có.
-- Đừng quên chạy `terraform destroy` hoặc kiểm tra **AWS Cost Explorer / Resource Groups** cuối mỗi ngày làm lab để dọn sạch các tài nguyên tính phí theo giờ (như NAT Gateway, Elastic IP, RDS, EKS).
+- Đừng quên chạy `cdk destroy --all` / `docker compose down -v` hoặc kiểm tra **AWS Cost Explorer / Resource Groups** cuối mỗi ngày làm lab để dọn sạch các tài nguyên tính phí theo giờ (như NAT Gateway, Elastic IP, RDS, EKS).
 
 ---
 

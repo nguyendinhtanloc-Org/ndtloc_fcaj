@@ -20,7 +20,7 @@ This section captures my honest feedback on the **AWS First Cloud AI Journey (FC
 ### Best Aspects of the Program
 1. **Structured, Hands-on Curriculum:** The 60+ hands-on labs on **The First Cloud Journey** progress logically from account setup and cost control (AWS Budgets) through core infrastructure (IAM, VPC, EC2, S3, RDS) to advanced specializations (Migration, 5-Pillar Optimization, Serverless, Containers, Data & Analytics, and AI/ML).
 2. **Inspiring Office Environment at AWS (Bitexco Financial Tower):** Attending 10 on-site sessions at the AWS office offered first-hand exposure to a professional cloud engineering culture, peer collaboration across universities, and direct architectural mentorship.
-3. **Project-Based Evaluation:** Evaluating interns through real engineering deliverables—Proposal design, a functional Workshop with Terraform IaC, and community blog posts—builds genuine portfolio value.
+3. **Project-Based Evaluation:** Evaluating interns through real engineering deliverables—Proposal design, a functional Workshop with AWS CDK (Python) IaC, and community blog posts—builds genuine portfolio value.
 
 ### Areas That Could Be Improved
 - Because the AWS Management Console UI evolves rapidly, a few older lab screenshots differ slightly from the latest console layout, requiring beginners to spend extra time locating updated menu options.
@@ -34,7 +34,7 @@ This section captures my honest feedback on the **AWS First Cloud AI Journey (FC
 
 ### Effective Strategies for Learning AWS
 1. **Start with Cost Governance and IAM:** The very first lessons on **AWS Budgets** (`000007`) and **AWS IAM** (`000002`) are the most critical. Setting up automated budget alerts in Week 1 gives you peace of mind while experimenting across services.
-2. **Understand the Architecture First, Automate with IaC:** Drawing data flow diagrams before provisioning resources—and codifying infrastructure with **Terraform / CloudFormation**—deepens your understanding of how VPCs, Security Groups, IAM Roles, and managed services interact.
+2. **Understand the Architecture First, Automate with IaC:** Drawing data flow diagrams before provisioning resources—and codifying infrastructure with **AWS CDK (Python) / CloudFormation**—deepens your understanding of how VPCs, Security Groups, IAM Roles, and managed services interact.
 3. **Document Daily and Share with the Community:** Maintaining a detailed weekly Worklog and distilling lessons into 3 community blog posts significantly reinforces long-term technical retention.
 
 ### Key Takeaway
@@ -42,7 +42,7 @@ This section captures my honest feedback on the **AWS First Cloud AI Journey (FC
 
 ### Advice for Future FCAJ Interns
 - Attend office sessions consistently and bring prepared architecture drafts or specific technical questions to mentor reviews—the feedback you receive in person is invaluable.
-- Always run `terraform destroy` or audit **AWS Cost Explorer / Resource Groups** at the end of every lab session to ensure hourly-billed resources (NAT Gateways, Elastic IPs, RDS, EKS) are properly cleaned up.
+- Always run `cdk destroy --all` / `docker compose down -v` or audit **AWS Cost Explorer / Resource Groups** at the end of every lab session to ensure hourly-billed resources (NAT Gateways, Elastic IPs, RDS, EKS) are properly cleaned up.
 
 ---
 
