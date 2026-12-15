@@ -48,16 +48,14 @@ cdk deploy --all --app "python cdk/app.py"
 
 ## 3. AWS Management Console Verification
 
-> **Pending Deployment Screenshots:** Once the staging deployment completes, save the screenshots into `static/images/5-Workshop/` and uncomment the image lines below.
+Below are live screenshots captured from the deployed AWS `ap-southeast-1` environment:
 
-- **CloudFormation Stacks (`CREATE_COMPLETE`):**
-  <!-- ![AWS CloudFormation 5 Stacks](/images/5-Workshop/aws-console-cloudformation.png) -->
-  *TODO: Add `static/images/5-Workshop/aws-console-cloudformation.png` showing all 5 CDK stacks (`base`, `ingestion`, `processing`, `analytics`, `monitoring`) in `CREATE_COMPLETE` state.*
+- **CloudFormation Stacks (`CREATE_COMPLETE` / `UPDATE_COMPLETE`):**
+  ![AWS CloudFormation 5 Stacks](/images/5-Workshop/aws-console-cloudformation.png)
 
-- **AWS Step Functions (`LakehouseCurationStateMachine` & `LakehouseMaintenanceStateMachine`):**
-  <!-- ![AWS Step Functions Execution](/images/5-Workshop/aws-console-stepfunctions.png) -->
-  *TODO: Add `static/images/5-Workshop/aws-console-stepfunctions.png` showing a green `Succeeded` execution.*
+- **AWS Step Functions (`LakehouseCurationStateMachine` & `LakehouseMaintenanceStateMachine` — Succeeded):**
+  ![AWS Step Functions State Machines](/images/5-Workshop/aws-console-stepfunctions-list.png)
+  ![AWS Step Functions Curation Execution Succeeded](/images/5-Workshop/aws-console-stepfunctions.png)
 
-- **Amazon Athena v3 & Apache Iceberg (`orders_masked`):**
-  <!-- ![Amazon Athena v3 Query Result](/images/5-Workshop/aws-console-athena-iceberg.png) -->
-  *TODO: Add `static/images/5-Workshop/aws-console-athena-iceberg.png` showing Athena v3 query results with PII masked (`090*****89`) and Data Scanned `< 50 MB`.*
+- **Amazon Athena v3 & Apache Iceberg (`orders_masked` — `0.25 KB` scanned, 8 Iceberg tables + 1 masked view):**
+  ![Amazon Athena v3 Query Result](/images/5-Workshop/aws-console-athena-iceberg.png)
