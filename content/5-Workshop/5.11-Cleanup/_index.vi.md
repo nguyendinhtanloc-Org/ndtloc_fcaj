@@ -1,5 +1,5 @@
 ---
-title: "Dọn Dẹp Tài Nguyên (Local Docker & AWS CDK)"
+title: "Dọn Dẹp Tài Nguyên (AWS CDK & Local Docker)"
 menuTitle: "Dọn Dẹp Tài Nguyên"
 date: 2024-10-01
 weight: 11
@@ -7,30 +7,125 @@ chapter: false
 pre: " <b> 5.11. </b> "
 ---
 
-# Dọn Dẹp Tài Nguyên (Clean-up)
+# Hướng Dẫn Dọn Dẹp Tài Nguyên (Clean-up)
 
-Sau khi hoàn thành kiểm thử hoặc kết thúc phiên demo, thực hiện dọn dẹp sạch tài nguyên để giải phóng bộ nhớ máy cục bộ và tránh phát sinh chi phí trên AWS.
+Sau khi hoàn thành kiểm thử hoặc kết thúc phiên demo, thực hiện đầy đủ các bước dưới đây để thu hồi triệt để toàn bộ tài nguyên trên **AWS** và **Local Docker**, tránh phát sinh chi phí ngoài ý muốn.
+
+> **Lưu ý quan trọng:** Các tài nguyên lưu trữ dữ liệu cốt lõi trong CDK (S3 Buckets, DynamoDB Tables, KMS CMKs, SQS DLQs và Secrets Manager) được cấu hình `RemovalPolicy.RETAIN` để bảo vệ dữ liệu production. Do đó, chạy `cdk destroy --all` chỉ xóa phần tính toán — bạn **bắt buộc** thực hiện thêm **Bước 2** để dọn sạch các tài nguyên giữ lại.
 
 ---
 
-## 1. Dọn Dẹp Môi Trường Local Docker
+## Phần A — Dọn Dẹp Tài Nguyên Trên AWS
+
+### Bước 1: Hủy Toàn Bộ 5 AWS CDK Stacks
+
+```bash
+export AWS_DEFAULT_REGION="ap-southeast-1"
+export PROJECT="ghn-analytics"
+export ENV_NAME="dev"
+
+cd cdk
+cdk destroy --all --force -c alert_email="<your-email>"
+cd ..
+```
+
+*(Nếu dùng PowerShell trên Windows, thay `cdk` bằng `cdk.cmd`.)*
+
+<!-- ![AWS CloudFormation 5 Stacks Đã Xóa](/images/5-Workshop/aws-console-cleanup-cfn.png) -->
+*TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cleanup-cfn.png` xác nhận cả 5 stack đều đạt `DELETE_COMPLETE`.*
+
+---
+
+### Bước 2: Xóa Các Tài Nguyên Có `RemovalPolicy.RETAIN`
+
+#### 2.1. Làm rỗng và xóa S3 Buckets (`raw`, `curated`, `athena-results`)
+
+```bash
+aws s3 ls | grep "${PROJECT}-${ENV_NAME}"
+
+# Với mỗi bucket trả về:
+aws s3 rm s3://<BUCKET_NAME> --recursive
+
+# Nếu bucket có bật Versioning, xóa sạch Object Versions và Delete Markers:
+aws s3api delete-objects \
+  --bucket <BUCKET_NAME> \
+  --delete "$(aws s3api list-object-versions --bucket <BUCKET_NAME> \
+  --query '{Objects: Versions[].{Key:Key,VersionId:VersionId}}' --output json)" 2>/dev/null || true
+
+aws s3api delete-objects \
+  --bucket <BUCKET_NAME> \
+  --delete "$(aws s3api list-object-versions --bucket <BUCKET_NAME> \
+  --query '{Objects: DeleteMarkers[].{Key:Key,VersionId:VersionId}}' --output json)" 2>/dev/null || true
+
+aws s3 rb s3://<BUCKET_NAME> --force
+```
+
+#### 2.2. Xóa các bảng DynamoDB (`orders`, `watchlist`, `recon-state`)
+
+```bash
+aws dynamodb list-tables --query "TableNames[?contains(@, '${PROJECT}-${ENV_NAME}')]" --output text
+aws dynamodb delete-table --table-name <TABLE_NAME>
+```
+
+#### 2.3. Xóa các SQS Dead-Letter Queues (`ingest-dlq`, `webhook-dlq`, `processing-dlq`)
+
+```bash
+aws sqs list-queues --queue-name-prefix "${PROJECT}-${ENV_NAME}" --output text
+aws sqs delete-queue --queue-url <QUEUE_URL>
+```
+
+#### 2.4. Xóa Secrets trong AWS Secrets Manager (`$0.40/secret/tháng`)
+
+```bash
+aws secretsmanager list-secrets \
+  --query "SecretList[?contains(Name, '${PROJECT}-${ENV_NAME}')].Name" --output text
+aws secretsmanager delete-secret --secret-id <SECRET_NAME> --force-delete-without-recovery
+```
+
+#### 2.5. Lên lịch xóa khóa AWS KMS CMK (`$1.00/key/tháng`)
+
+```bash
+aws kms list-aliases --query "Aliases[?contains(AliasName, '${PROJECT}')].[AliasName,TargetKeyId]" --output table
+aws kms schedule-key-deletion --key-id <KEY_ID> --pending-window-in-days 7
+```
+
+#### 2.6. Xóa AWS Glue Database & CloudWatch Log Groups
+
+```bash
+aws glue delete-database --name ghn_analytics 2>/dev/null || true
+
+for lg in $(aws logs describe-log-groups \
+  --log-group-name-prefix "/aws/lambda/${PROJECT}-${ENV_NAME}" \
+  --query "logGroups[].logGroupName" --output text); do
+  aws logs delete-log-group --log-group-name "$lg"
+done
+```
+
+---
+
+### Bước 3: Hủy Amazon QuickSight (Nếu Đã Kích Hoạt Cho Demo)
+
+Amazon QuickSight (`~$24/Author/tháng`) không nằm trong CDK stack:
+1. Mở **Amazon QuickSight Console** → biểu tượng tài khoản góc trên bên phải → **Manage QuickSight**.
+2. Vào **Account settings** → **Manage** → tắt *Account termination protection* và chọn **Delete account** (hoặc hủy gói Author).
+
+---
+
+### Bước 4: Kiểm Tra Lại Trên AWS Billing & Cost Explorer
+
+Sau 24 giờ, mở **AWS Billing & Cost Management → Cost Explorer** để xác nhận không còn chi phí phát sinh.
+
+<!-- ![Minh Chứng Dọn Dẹp Tài Nguyên & Billing](/images/5-Workshop/aws-console-cleanup-billing.png) -->
+*TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cleanup-billing.png`.*
+
+---
+
+## Phần B — Dọn Dẹp Môi Trường Local Docker
 
 ```bash
 # Dừng và xóa toàn bộ 4 container (LocalStack, MinIO, Iceberg REST, Trino) kèm volume dữ liệu tạm
 docker compose down -v
+
+# Xóa thư mục build tạm và cache kiểm thử
+rm -rf build/ cdk.out/ cdk/cdk.out/ .pytest_cache/ coverage.xml
 ```
-
----
-
-## 2. Thu Hồi Toàn Bộ Hạ Tầng AWS (Khi Đã Deploy CDK)
-
-```bash
-# Xóa toàn bộ 5 stack AWS CDK theo thứ tự phụ thuộc an toàn
-cdk destroy --all --app "python cdk/app.py"
-```
-
-### Checklist kiểm tra sau khi dọn dẹp trên AWS Console
-- [ ] **AWS CloudFormation:** Xác nhận 5 stack (`BaseStack`, `IngestionStack`, `ProcessingStack`, `AnalyticsStack`, `MonitoringStack`) đã chuyển sang `DELETE_COMPLETE`.
-- [ ] **Amazon S3:** Kiểm tra và làm rỗng (empty) các bucket `raw`, `curated` và `athena-results` nếu giữ chính sách `RETAIN`.
-- [ ] **AWS Secrets Manager & KMS:** Xác nhận secret token GHN và khóa KMS đã được lên lịch xóa (nếu không còn sử dụng).
-- [ ] **AWS Cost Explorer / AWS Budgets:** Kiểm tra không còn chi phí phát sinh theo giờ sau khi dọn dẹp.

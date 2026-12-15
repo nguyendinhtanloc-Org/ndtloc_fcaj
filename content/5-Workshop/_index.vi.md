@@ -33,12 +33,12 @@ Hệ thống thu thập, xử lý thời gian thực và phân tích dữ liệu
 
 1. [5.1 - Tổng Quan Kiến Trúc & ADR 005](./5.1-Workshop-overview/) — Kiến trúc 5 module & lý do chọn Athena v3 Serverless Iceberg thay Glue PySpark
 2. [5.2 - Chuẩn Bị Môi Trường Local Docker](./5.2-Prerequisite/) — Cài đặt Python, Docker Compose (LocalStack, MinIO, Iceberg REST, Trino 435)
-3. [5.3 - Khởi Tạo Lakehouse & Bảng Apache Iceberg (DDL)](./5.3-Telegraf-setup/) — Tạo schema `bronze_staging`, `ghn_analytics` và các bảng Iceberg phân vùng
-4. [5.4 - Luồng Bronze & Bronze Staging Projection](./5.4-CloudWatch/) — Lưu JSON bất biến (`raw_uri`), cách ly dữ liệu lỗi (`quarantine_records`) & chiếu dữ liệu sang Staging
-5. [5.5 - Tầng Silver & Two-Level State Machine (`MERGE INTO`)](./5.5-S3-Datalake/) — Xử lý `order_events` bất biến & `orders` chống clock-skew / stale out-of-order
-6. [5.6 - Tầng Gold KPIs & Bảo Trì (`OPTIMIZE` / `VACUUM`)](./5.6-SNS-Alerts/) — Tổng hợp `delivery_kpis`, `shop_daily_kpis`, `route_kpis` và nén file `BIN_PACK`
-7. [5.7 - Masking View (Luật 91/2025) & QuickSight BI](./5.7-Dashboard/) — Che mờ PII qua `orders_masked` và bộ 7 KPI BI không chứa PII
-8. [5.8 - Hạ Tầng AWS CDK (Python) & Step Functions](./5.8-Terraform/) — Triển khai `AnalyticsStack`: Glue Catalog, Athena v3 Workgroup & 2 State Machines
+3. [5.3 - Khởi Tạo Lakehouse & Bảng Apache Iceberg (DDL)](./5.3-Iceberg-DDL/) — Tạo schema `bronze_staging`, `ghn_analytics` và các bảng Iceberg phân vùng
+4. [5.4 - Luồng Bronze & Bronze Staging Projection](./5.4-Bronze-Staging/) — Lưu JSON bất biến (`raw_uri`), cách ly dữ liệu lỗi (`quarantine_records`) & chiếu dữ liệu sang Staging
+5. [5.5 - Tầng Silver & Two-Level State Machine (`MERGE INTO`)](./5.5-Silver-Merge/) — Xử lý `order_events` bất biến & `orders` chống clock-skew / stale out-of-order
+6. [5.6 - Tầng Gold KPIs & Bảo Trì (`OPTIMIZE` / `VACUUM`)](./5.6-Gold-Maintenance/) — Tổng hợp `delivery_kpis`, `shop_daily_kpis`, `route_kpis` và nén file `BIN_PACK`
+7. [5.7 - Masking View (Luật 91/2025) & QuickSight BI](./5.7-Masking-BI/) — Che mờ PII qua `orders_masked` và bộ 7 KPI BI không chứa PII
+8. [5.8 - Hạ Tầng AWS CDK (Python) & Step Functions](./5.8-AWS-CDK/) — Triển khai `AnalyticsStack`: Glue Catalog, Athena v3 Workgroup & 2 State Machines
 9. [5.9 - Kiểm Thử Tự Động & Chaos Testing](./5.9-Testing/) — Chạy 69 Unit Tests, `validate_lakehouse.py`, `verify_webhook_replay.py` & 6 Chaos Tests
 10. [5.10 - Ước Tính Chi Phí (~$40/tháng)](./5.10-Cost/) — Bảng chi phí chi tiết từng dịch vụ & tối ưu chi phí Lakehouse dưới $2/tháng
 11. [5.11 - Dọn Dẹp Tài Nguyên (Clean-up)](./5.11-Cleanup/) — Tắt môi trường Docker local và thu hồi tài nguyên AWS CDK

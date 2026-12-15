@@ -31,3 +31,12 @@ pre: " <b> 5.10. </b> "
 3. **Không dùng NAT Gateway hay Firehose:** Thiết kế Serverless hoàn toàn, triển khai không tốn phí cố định theo giờ của NAT Gateway (`~$32/tháng`).
 4. **S3 Lifecycle Policy:** Chuyển `S3 Raw` sang Glacier sau 30 ngày và tự động xóa sau 365 ngày; cắt buffer `bronze_staging` sau 7 ngày.
 5. **AWS Budgets Alert ở ngưỡng 80%:** Bảo vệ hoàn toàn hạn mức `$200` credit cho 3 tháng thực tập.
+
+---
+
+## 3. Bảng Dự Toán Từ AWS Pricing Calculator
+
+- **Đường dẫn chia sẻ AWS Pricing Calculator:** `[TODO: Dán link Share từ https://calculator.aws/ vào đây]`
+
+<!-- ![Bảng dự toán chi phí AWS Pricing Calculator](/images/5-Workshop/aws-pricing-calculator.png) -->
+*TODO: Thêm ảnh chụp `static/images/5-Workshop/aws-pricing-calculator.png` từ công cụ [AWS Pricing Calculator](https://calculator.aws/).*

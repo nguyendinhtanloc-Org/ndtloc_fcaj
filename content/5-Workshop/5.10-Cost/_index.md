@@ -31,3 +31,12 @@ pre: " <b> 5.10. </b> "
 3. **Zero NAT Gateway / Zero Firehose:** Fully serverless architecture eliminates ~$32/month fixed hourly NAT Gateway costs.
 4. **S3 Lifecycle & Buffer Pruning:** Transitions `S3 Raw` to Glacier after 30 days (expires at 365 days) and prunes `bronze_staging` after 7 days.
 5. **AWS Budgets 80% Alerting:** Keeps total spend safely within the `$200` 3-month credit allocation.
+
+---
+
+## 3. AWS Pricing Calculator Estimate
+
+- **AWS Pricing Calculator Share Link:** `[TODO: Paste https://calculator.aws/ share link here]`
+
+<!-- ![AWS Pricing Calculator Breakdown](/images/5-Workshop/aws-pricing-calculator.png) -->
+*TODO: Add screenshot `static/images/5-Workshop/aws-pricing-calculator.png` exported from [AWS Pricing Calculator](https://calculator.aws/).*

@@ -46,3 +46,20 @@ python3 scripts/reconcile_pipeline.py
 | **TC-04** | Idempotent event log | Re-running the same batch produces zero duplicate rows in `order_events` |
 | **TC-05** | Historical `log` array explosion | 5-step `log` array expands cleanly into 5 rows in `order_events` |
 | **TC-06** | Athena/Trino SQL parity & Compaction | `MERGE INTO` and `OPTIMIZE` execute cleanly on Trino 435 |
+
+---
+
+## 3. Live Demo Video & AWS Monitoring Evidence
+
+> **Pending Live Demo & Console Screenshots:** Replace the placeholders below once the team finishes recording the end-to-end AWS demo.
+
+- **End-to-End Live Demo Video:** `[TODO: Insert YouTube (Unlisted) / Google Drive Demo Video URL]`
+- **Operational Serving (DynamoDB `Orders` `<15ms` Lookup):**
+  <!-- ![Amazon DynamoDB Orders Table](/images/5-Workshop/aws-console-dynamodb.png) -->
+  *TODO: Add `static/images/5-Workshop/aws-console-dynamodb.png`.*
+- **Observability (CloudWatch Logs, Metrics, DLQ/5xx Alarms & SNS):**
+  <!-- ![Amazon CloudWatch Alarms & SNS](/images/5-Workshop/aws-console-cloudwatch-alarms.png) -->
+  *TODO: Add `static/images/5-Workshop/aws-console-cloudwatch-alarms.png`.*
+- **BI Visualization (Amazon QuickSight Dashboard):**
+  <!-- ![Amazon QuickSight KPI Dashboard](/images/5-Workshop/aws-console-quicksight.png) -->
+  *TODO: Add `static/images/5-Workshop/aws-console-quicksight.png`.*

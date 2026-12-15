@@ -18,6 +18,9 @@ Trong dự án **GHN Logistics Analytics Platform** ([aws-workshop](https://gith
 
 Với vai trò **Member 3 – Data Lakehouse & Athena Iceberg Engineer**, tôi phụ trách toàn bộ tầng **Medallion Lakehouse** trên chuẩn bảng mở **Apache Iceberg**: chuyển hóa dữ liệu từ **Bronze** → **Bronze Staging** → **Silver** (`order_events`, `orders`) → **Gold** (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`).
 
+![Kiến trúc AWS — GHN Logistics Analytics Platform](/images/5-Workshop/aws-architecture.png)
+*Hình 1: Kiến trúc Tổng thể Serverless Dual-Path Data Lakehouse trên AWS (`ap-southeast-1`) — [Tải file sơ đồ draw.io (.xml)](/files/aws-architecture.drawio.xml)*
+
 ---
 
 ## 2. Quyết Định Kiến Trúc ADR 005: Tại Sao Chọn Athena v3 Serverless Iceberg Thay Cho Glue PySpark?

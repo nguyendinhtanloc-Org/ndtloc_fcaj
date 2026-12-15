@@ -43,3 +43,21 @@ pytest tests/test_analytics_stack.py -v
 # Deploy all stacks to AWS Staging
 cdk deploy --all --app "python cdk/app.py"
 ```
+
+---
+
+## 3. AWS Management Console Verification
+
+> **Pending Deployment Screenshots:** Once the staging deployment completes, save the screenshots into `static/images/5-Workshop/` and uncomment the image lines below.
+
+- **CloudFormation Stacks (`CREATE_COMPLETE`):**
+  <!-- ![AWS CloudFormation 5 Stacks](/images/5-Workshop/aws-console-cloudformation.png) -->
+  *TODO: Add `static/images/5-Workshop/aws-console-cloudformation.png` showing all 5 CDK stacks (`base`, `ingestion`, `processing`, `analytics`, `monitoring`) in `CREATE_COMPLETE` state.*
+
+- **AWS Step Functions (`LakehouseCurationStateMachine` & `LakehouseMaintenanceStateMachine`):**
+  <!-- ![AWS Step Functions Execution](/images/5-Workshop/aws-console-stepfunctions.png) -->
+  *TODO: Add `static/images/5-Workshop/aws-console-stepfunctions.png` showing a green `Succeeded` execution.*
+
+- **Amazon Athena v3 & Apache Iceberg (`orders_masked`):**
+  <!-- ![Amazon Athena v3 Query Result](/images/5-Workshop/aws-console-athena-iceberg.png) -->
+  *TODO: Add `static/images/5-Workshop/aws-console-athena-iceberg.png` showing Athena v3 query results with PII masked (`090*****89`) and Data Scanned `< 50 MB`.*

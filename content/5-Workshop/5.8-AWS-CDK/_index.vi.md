@@ -43,3 +43,21 @@ pytest tests/test_analytics_stack.py -v
 # Triển khai toàn bộ stack lên AWS (khi deploy chính thức)
 cdk deploy --all --app "python cdk/app.py"
 ```
+
+---
+
+## 3. Minh Chứng Triển Khai Trên AWS Management Console
+
+> **Khung chờ ảnh chụp AWS Console:** Sau khi nhóm deploy xong lên AWS Staging, bạn lưu ảnh vào `static/images/5-Workshop/` và bỏ dấu comment `<!-- ... -->` bên dưới.
+
+- **AWS CloudFormation (5 CDK Stacks `CREATE_COMPLETE`):**
+  <!-- ![AWS CloudFormation 5 Stacks](/images/5-Workshop/aws-console-cloudformation.png) -->
+  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cloudformation.png` xác nhận 5 stack (`base`, `ingestion`, `processing`, `analytics`, `monitoring`) ở trạng thái `CREATE_COMPLETE`.*
+
+- **AWS Step Functions (`LakehouseCurationStateMachine` & `LakehouseMaintenanceStateMachine`):**
+  <!-- ![AWS Step Functions Execution](/images/5-Workshop/aws-console-stepfunctions.png) -->
+  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-stepfunctions.png` xác nhận các bước chạy xanh `Succeeded`.*
+
+- **Amazon Athena v3 & Apache Iceberg (`orders_masked`):**
+  <!-- ![Amazon Athena v3 Query Result](/images/5-Workshop/aws-console-athena-iceberg.png) -->
+  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-athena-iceberg.png` hiển thị kết quả truy vấn đã che mờ PII (`090*****89`) và dung lượng quét `< 50 MB`.*

@@ -46,3 +46,20 @@ python3 scripts/reconcile_pipeline.py
 | **TC-04** | Idempotent event log | Chạy lại cùng batch → số dòng `order_events` không tăng |
 | **TC-05** | Bung mảng `log` lịch sử | Payload có 5 bước trong `log` → bung đủ 5 dòng vào `order_events` |
 | **TC-06** | Athena/Trino SQL parity & Compaction | `MERGE INTO` và `OPTIMIZE` chạy thành công 100% cú pháp trên Trino |
+
+---
+
+## 3. Video Demo Thực Tế & Minh Chứng Giám Sát Trên AWS
+
+> **Khung chờ Video Demo & Ảnh AWS Console:** Sau khi nhóm quay xong video chạy thực tế end-to-end, thay đường link và bỏ comment ảnh bên dưới.
+
+- **Video Demo End-to-End:** `[TODO: Chèn link Video YouTube (Unlisted) / Google Drive]`
+- **Tầng Phục Vụ Thực Thời (DynamoDB `Orders` `<15ms`):**
+  <!-- ![Amazon DynamoDB Orders Table](/images/5-Workshop/aws-console-dynamodb.png) -->
+  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-dynamodb.png`.*
+- **Giám Sát & Cảnh Báo (CloudWatch Logs, Metrics, DLQ/5xx Alarms & SNS):**
+  <!-- ![Amazon CloudWatch Alarms & SNS](/images/5-Workshop/aws-console-cloudwatch-alarms.png) -->
+  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cloudwatch-alarms.png`.*
+- **Trực Quan Hóa BI (Amazon QuickSight Dashboard):**
+  <!-- ![Amazon QuickSight KPI Dashboard](/images/5-Workshop/aws-console-quicksight.png) -->
+  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-quicksight.png`.*

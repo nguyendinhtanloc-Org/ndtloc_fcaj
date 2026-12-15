@@ -18,6 +18,9 @@ In the **GHN Logistics Analytics Platform** ([aws-workshop](https://github.com/n
 
 As **Member 3 – Data Lakehouse & Athena Iceberg Engineer**, I owned the **Apache Iceberg Medallion Lakehouse** converting data across **Bronze** → **Bronze Staging** → **Silver** (`order_events`, `orders`) → **Gold** (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`).
 
+![GHN Logistics Analytics Platform — AWS Architecture](/images/5-Workshop/aws-architecture.png)
+*Figure 1: End-to-End Serverless Dual-Path Data Lakehouse Architecture on AWS (`ap-southeast-1`) — [Download draw.io XML](/files/aws-architecture.drawio.xml)*
+
 ---
 
 ## 2. ADR 005: Amazon Athena v3 Serverless Iceberg over Scheduled Glue PySpark

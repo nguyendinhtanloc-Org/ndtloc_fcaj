@@ -33,12 +33,12 @@ The platform ingests, processes in real time, and analyzes **Giao Hang Nhanh (GH
 
 1. [5.1 - Architecture Overview & ADR 005](./5.1-Workshop-overview/) — 5-module architecture & why Athena v3 Serverless Iceberg replaces Glue PySpark
 2. [5.2 - Local Docker Environment Setup](./5.2-Prerequisite/) — Python setup & Docker Compose (LocalStack, MinIO, Iceberg REST, Trino 435)
-3. [5.3 - Lakehouse Initialization & Apache Iceberg DDL](./5.3-Telegraf-setup/) — Creating `bronze_staging`, `ghn_analytics`, and partitioned Iceberg tables
-4. [5.4 - Bronze Ingestion & Staging Projection](./5.4-CloudWatch/) — Immutable raw JSON (`raw_uri`), `quarantine_records`, and idempotent Staging projection
-5. [5.5 - Silver Layer & Two-Level State Machine (`MERGE INTO`)](./5.5-S3-Datalake/) — Append-only `order_events` and clock-skew-resistant `orders` upsert
-6. [5.6 - Gold KPIs & Maintenance (`OPTIMIZE` / `VACUUM`)](./5.6-SNS-Alerts/) — Daily KPI aggregation (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`) and `BIN_PACK` compaction
-7. [5.7 - Masking Views (Law 91/2025) & QuickSight BI](./5.7-Dashboard/) — PII masking via `orders_masked` and 7 zero-PII BI KPIs
-8. [5.8 - AWS CDK (Python) & Step Functions (`AnalyticsStack`)](./5.8-Terraform/) — Glue Data Catalog, Athena v3 Workgroup, and 2 non-overlapping Step Functions
+3. [5.3 - Lakehouse Initialization & Apache Iceberg DDL](./5.3-Iceberg-DDL/) — Creating `bronze_staging`, `ghn_analytics`, and partitioned Iceberg tables
+4. [5.4 - Bronze Ingestion & Staging Projection](./5.4-Bronze-Staging/) — Immutable raw JSON (`raw_uri`), `quarantine_records`, and idempotent Staging projection
+5. [5.5 - Silver Layer & Two-Level State Machine (`MERGE INTO`)](./5.5-Silver-Merge/) — Append-only `order_events` and clock-skew-resistant `orders` upsert
+6. [5.6 - Gold KPIs & Maintenance (`OPTIMIZE` / `VACUUM`)](./5.6-Gold-Maintenance/) — Daily KPI aggregation (`delivery_kpis`, `shop_daily_kpis`, `route_kpis`) and `BIN_PACK` compaction
+7. [5.7 - Masking Views (Law 91/2025) & QuickSight BI](./5.7-Masking-BI/) — PII masking via `orders_masked` and 7 zero-PII BI KPIs
+8. [5.8 - AWS CDK (Python) & Step Functions (`AnalyticsStack`)](./5.8-AWS-CDK/) — Glue Data Catalog, Athena v3 Workgroup, and 2 non-overlapping Step Functions
 9. [5.9 - Automated Unit & Chaos Testing](./5.9-Testing/) — Running 69 Unit Tests, `validate_lakehouse.py`, `verify_webhook_replay.py` & 6 Chaos Tests
 10. [5.10 - Cost Estimation (~$40/month)](./5.10-Cost/) — Full cost breakdown & keeping Lakehouse compute under $2/month
 11. [5.11 - Resource Clean-up](./5.11-Cleanup/) — Stopping local Docker containers and tearing down AWS CDK stacks
