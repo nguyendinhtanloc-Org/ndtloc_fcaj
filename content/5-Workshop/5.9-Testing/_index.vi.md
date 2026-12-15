@@ -54,12 +54,10 @@ python3 scripts/reconcile_pipeline.py
 > **Khung chờ Video Demo & Ảnh AWS Console:** Sau khi nhóm quay xong video chạy thực tế end-to-end, thay đường link và bỏ comment ảnh bên dưới.
 
 - **Video Demo End-to-End:** `[TODO: Chèn link Video YouTube (Unlisted) / Google Drive]`
-- **Tầng Phục Vụ Thực Thời (DynamoDB `Orders` `<15ms`):**
-  <!-- ![Amazon DynamoDB Orders Table](/images/5-Workshop/aws-console-dynamodb.png) -->
-  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-dynamodb.png`.*
-- **Giám Sát & Cảnh Báo (CloudWatch Logs, Metrics, DLQ/5xx Alarms & SNS):**
-  <!-- ![Amazon CloudWatch Alarms & SNS](/images/5-Workshop/aws-console-cloudwatch-alarms.png) -->
-  *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cloudwatch-alarms.png`.*
+- **Tầng Phục Vụ Thực Thời (DynamoDB `Orders` `<15ms` — `pk=ORDER#LYPB9X` khớp 100% với bảng Athena Silver):**
+  ![Amazon DynamoDB Orders Table](/images/5-Workshop/aws-console-dynamodb.png)
+- **Giám Sát & Cảnh Báo (12/12 CloudWatch Alarms trạng thái `OK`, đã bật SNS Actions):**
+  ![Amazon CloudWatch Alarms & SNS](/images/5-Workshop/aws-console-cloudwatch-alarms.png)
 - **Trực Quan Hóa BI (Amazon QuickSight Dashboard):**
   <!-- ![Amazon QuickSight KPI Dashboard](/images/5-Workshop/aws-console-quicksight.png) -->
   *TODO: Thêm ảnh `static/images/5-Workshop/aws-console-quicksight.png`.*
