@@ -57,5 +57,5 @@ Below are live screenshots captured from the deployed AWS `ap-southeast-1` envir
   ![AWS Step Functions State Machines](/images/5-Workshop/aws-console-stepfunctions-list.png)
   ![AWS Step Functions Curation Execution Succeeded](/images/5-Workshop/aws-console-stepfunctions.png)
 
-- **Amazon Athena v3 & Apache Iceberg (`orders_masked` — `0.25 KB` scanned, 8 Iceberg tables + 1 masked view):**
+- **Amazon Athena v3 & Apache Iceberg (`orders_masked` — `2.12 KB` scanned across 3,901 orders, multi-shop, `delivery_attempt` 1 & 2, PII masked `K***` / `098*****55`):**
   ![Amazon Athena v3 Query Result](/images/5-Workshop/aws-console-athena-iceberg.png)

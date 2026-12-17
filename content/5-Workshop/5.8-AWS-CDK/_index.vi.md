@@ -57,5 +57,5 @@ Dưới đây là các ảnh chụp thực tế tài nguyên đã triển khai t
   ![Danh sách AWS Step Functions State Machines](/images/5-Workshop/aws-console-stepfunctions-list.png)
   ![AWS Step Functions Curation Execution Succeeded](/images/5-Workshop/aws-console-stepfunctions.png)
 
-- **Amazon Athena v3 & Apache Iceberg (`orders_masked` — quét chỉ `0.25 KB`, 8 bảng Iceberg + 1 masked view):**
+- **Amazon Athena v3 & Apache Iceberg (`orders_masked` — chỉ quét `2.12 KB` trên 3.901 đơn, đa shop, `delivery_attempt` 1 & 2, che mờ PII `K***` / `098*****55`):**
   ![Amazon Athena v3 Query Result](/images/5-Workshop/aws-console-athena-iceberg.png)
