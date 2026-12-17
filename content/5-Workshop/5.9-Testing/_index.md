@@ -51,13 +51,15 @@ python3 scripts/reconcile_pipeline.py
 
 ## 3. Live Demo Video & AWS Monitoring Evidence
 
-> **Pending Live Demo & Console Screenshots:** Replace the placeholders below once the team finishes recording the end-to-end AWS demo.
+Below is the recorded end-to-end AWS demo together with live screenshots from the deployed `ap-southeast-1` environment:
 
-- **End-to-End Live Demo Video:** `[TODO: Insert YouTube (Unlisted) / Google Drive Demo Video URL]`
+- **End-to-End Live Demo Video:** [Watch AWS Pipeline Demo Video (Google Drive)](https://drive.google.com/file/d/1dhVB-bGcnkiNKpHfWtj2x_kJcyd5wAnU/view?usp=sharing)
 - **Operational Serving (DynamoDB `Orders` `<15ms` Lookup — `pk=ORDER#LYPB9X` matching Athena Silver):**
   ![Amazon DynamoDB Orders Table](/images/5-Workshop/aws-console-dynamodb.png)
-- **Observability (12/12 CloudWatch Alarms `OK` with SNS Actions enabled):**
+- **Ingestion & Buffering (Amazon SQS FIFO & DLQs — `0` messages in DLQ):**
+  ![Amazon SQS FIFO & DLQ](/images/5-Workshop/aws-console-ingestion.png)
+- **Observability (12/12 CloudWatch Alarms `OK` + `GHN-Pipeline-Ops` Dashboard: `6.68K` webhook invocations, `6.66K` processor runs, `0` errors):**
   ![Amazon CloudWatch Alarms & SNS](/images/5-Workshop/aws-console-cloudwatch-alarms.png)
-- **BI Visualization (Amazon QuickSight Dashboard):**
-  <!-- ![Amazon QuickSight KPI Dashboard](/images/5-Workshop/aws-console-quicksight.png) -->
-  *TODO: Add `static/images/5-Workshop/aws-console-quicksight.png`.*
+  ![Amazon CloudWatch Dashboard GHN-Pipeline-Ops](/images/5-Workshop/aws-console-cloudwatch-dashboard.png)
+- **BI Visualization (Amazon QuickSight — 3,901 Orders, FADR 62.94%, Return Rate 12.98%, Avg Lead Time 28.37h, SLA Compliance 75.52%, Zero PII):**
+  ![Amazon QuickSight KPI Dashboard](/images/5-Workshop/aws-console-quicksight.png)
