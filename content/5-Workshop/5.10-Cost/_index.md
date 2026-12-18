@@ -34,9 +34,16 @@ pre: " <b> 5.10. </b> "
 
 ---
 
-## 3. AWS Pricing Calculator Estimate
+## 3. Actual AWS Staging Spend & Credits Verification
 
-- **AWS Pricing Calculator Share Link:** `[TODO: Paste https://calculator.aws/ share link here]`
+During the full AWS Staging deployment, testing (`6.68K` webhook invocations, `3,901` orders across 8 shops, Athena v3 Iceberg queries, and QuickSight dashboard), the platform ran entirely within the **$200.00 AWS Free Tier Credits** (estimated using [AWS Pricing Calculator](https://calculator.aws/) for `ap-southeast-1` at `~$40.30/month` production load):
 
-<!-- ![AWS Pricing Calculator Breakdown](/images/5-Workshop/aws-pricing-calculator.png) -->
-*TODO: Add screenshot `static/images/5-Workshop/aws-pricing-calculator.png` exported from [AWS Pricing Calculator](https://calculator.aws/).*
+- **Total Available Credit:** `$200.00`
+- **Actual Estimated Usage (Staging & Demo):** **`$1.24`** (`$198.76` remaining)
+- **Net Billed Amount (Cost Explorer — 19 AWS services):** **`$0.00`**
+
+![AWS Credits Summary ($1.24 Estimated Used / $198.76 Remaining)](/images/5-Workshop/aws-console-cleanup-credits.jpg)
+*Figure 1: AWS Billing & Credits Console showing only `$1.24` estimated consumption out of `$200.00` available credits.*
+
+![AWS Cost Explorer ($0.00 Net Cost)](/images/5-Workshop/aws-console-cleanup-billing.png)
+*Figure 2: AWS Cost Explorer (`2026-12-01` – `2026-12-18`) confirming `$0.00` net cost across all 19 services.*

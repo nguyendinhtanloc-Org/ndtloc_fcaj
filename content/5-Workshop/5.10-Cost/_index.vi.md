@@ -34,9 +34,16 @@ pre: " <b> 5.10. </b> "
 
 ---
 
-## 3. Bảng Dự Toán Từ AWS Pricing Calculator
+## 3. Minh Chứng Chi Phí Thực Tế Trên AWS Staging & AWS Credits
 
-- **Đường dẫn chia sẻ AWS Pricing Calculator:** `[TODO: Dán link Share từ https://calculator.aws/ vào đây]`
+Trong suốt quá trình triển khai, kiểm thử và demo trên AWS Staging (`6.68K` webhook invocations, `3.901` đơn hàng của 8 shop, Athena v3 Iceberg và QuickSight — dự toán chuẩn tải production `30.000` đơn/ngày khoảng `~$40.30/tháng` theo [AWS Pricing Calculator](https://calculator.aws/) cho Region `ap-southeast-1`), toàn bộ hệ thống chạy gọn trong gói **$200.00 AWS Credits**:
 
-<!-- ![Bảng dự toán chi phí AWS Pricing Calculator](/images/5-Workshop/aws-pricing-calculator.png) -->
-*TODO: Thêm ảnh chụp `static/images/5-Workshop/aws-pricing-calculator.png` từ công cụ [AWS Pricing Calculator](https://calculator.aws/).*
+- **Tổng hạn mức Credit:** `$200.00`
+- **Chi phí ước tính thực tế toàn đợt triển khai & Demo:** **`$1.24`** (còn lại **`$198.76`**)
+- **Tổng tiền thực trả trên Cost Explorer (19 dịch vụ AWS):** **`$0.00`**
+
+![AWS Credits Summary ($1.24 Ước Tính / Còn $198.76)](/images/5-Workshop/aws-console-cleanup-credits.jpg)
+*Hình 1: Màn hình AWS Credits xác nhận chỉ tiêu tốn `$1.24` ước tính trên tổng `$200.00` credit khả dụng.*
+
+![AWS Cost Explorer ($0.00 Net Cost)](/images/5-Workshop/aws-console-cleanup-billing.png)
+*Hình 2: Màn hình AWS Cost Explorer (`2026-12-01` – `2026-12-18`) xác nhận chi phí thực trả `$0.00` trên 19 dịch vụ.*

@@ -31,8 +31,8 @@ cd ..
 
 *(On Windows PowerShell, use `cdk.cmd` instead of `cdk`.)*
 
-<!-- ![AWS CloudFormation Stacks Deleted](/images/5-Workshop/aws-console-cleanup-cfn.png) -->
-*TODO: Add `static/images/5-Workshop/aws-console-cleanup-cfn.png` confirming all 5 stacks reached `DELETE_COMPLETE`.*
+![AWS CloudFormation Stacks Deleted](/images/5-Workshop/aws-console-cleanup-cfn.png)
+*All 5 CDK stacks (`base`, `ingestion`, `processing`, `analytics`, `monitoring`) confirmed removed in `ap-southeast-1`.*
 
 ---
 
@@ -115,8 +115,11 @@ Amazon QuickSight (`~$24/Author/month`) is managed outside CDK:
 
 Check **AWS Billing & Cost Management → Cost Explorer** after 24 hours to confirm no ongoing charges remain.
 
-<!-- ![AWS Cleanup Billing Verification](/images/5-Workshop/aws-console-cleanup-billing.png) -->
-*TODO: Add `static/images/5-Workshop/aws-console-cleanup-billing.png`.*
+![AWS Cost Explorer Post-Cleanup ($0.00 Net Cost)](/images/5-Workshop/aws-console-cleanup-billing.png)
+*AWS Cost Explorer confirming `$0.00` net cost across 19 services after teardown.*
+
+![AWS Credits Summary ($1.24 Estimated Used / $198.76 Remaining)](/images/5-Workshop/aws-console-cleanup-credits.jpg)
+*AWS Credits Console confirming only `$1.24` estimated credit consumed out of `$200.00` (`$198.76` remaining, `$0.00` billed).*
 
 ---
 

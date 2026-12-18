@@ -31,8 +31,8 @@ cd ..
 
 *(Nếu dùng PowerShell trên Windows, thay `cdk` bằng `cdk.cmd`.)*
 
-<!-- ![AWS CloudFormation 5 Stacks Đã Xóa](/images/5-Workshop/aws-console-cleanup-cfn.png) -->
-*TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cleanup-cfn.png` xác nhận cả 5 stack đều đạt `DELETE_COMPLETE`.*
+![AWS CloudFormation 5 Stacks Đã Xóa](/images/5-Workshop/aws-console-cleanup-cfn.png)
+*Xác nhận toàn bộ 5 CDK stacks (`base`, `ingestion`, `processing`, `analytics`, `monitoring`) đã được dọn sạch tại `ap-southeast-1`.*
 
 ---
 
@@ -115,8 +115,11 @@ Amazon QuickSight (`~$24/Author/tháng`) không nằm trong CDK stack:
 
 Sau 24 giờ, mở **AWS Billing & Cost Management → Cost Explorer** để xác nhận không còn chi phí phát sinh.
 
-<!-- ![Minh Chứng Dọn Dẹp Tài Nguyên & Billing](/images/5-Workshop/aws-console-cleanup-billing.png) -->
-*TODO: Thêm ảnh `static/images/5-Workshop/aws-console-cleanup-billing.png`.*
+![AWS Cost Explorer Sau Khi Dọn Dẹp ($0.00 Net Cost)](/images/5-Workshop/aws-console-cleanup-billing.png)
+*AWS Cost Explorer xác nhận chi phí thực trả `$0.00` trên toàn bộ 19 dịch vụ sau khi dọn dẹp.*
+
+![AWS Credits Summary ($1.24 Ước Tính / Còn $198.76)](/images/5-Workshop/aws-console-cleanup-credits.jpg)
+*AWS Credits Console xác nhận tổng chi phí ước tính toàn đợt triển khai chỉ hết `$1.24` trên hạn mức `$200.00` credit (còn `$198.76`, thực trả `$0.00`).*
 
 ---
 
